@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Drowning Deacon Simulator</title>
+<meta name="claude:search" content="Chapter one of an isometric story and puzzle game about a priest who has lost his faith as the continents sink. Walk from his church through a flooding city, climb a lighthouse, and meet an old friend at the top. Moody pixel art of wet stone and lamplight, cutscenes filmed in the game’s own world, joystick or keyboard. Unofficial fan game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<canvas id="view" aria-label="The harbour"></canvas><div id="pad"></div><div id="flash"></div><div id="black"></div><div id="stick"><i></i></div>
+<div id="hud" hidden><div id="goal"><b id="quest"></b><p id="todo"></p></div><button id="menuB">Menu</button><button id="act" hidden>Look</button></div>
+<p id="narr" aria-live="polite"></p><p id="cap" aria-live="polite" hidden></p>
+<div id="talk" hidden><div id="heads"><div id="faceL"></div><div id="faceR"></div></div>
+<div id="say"><p id="name"></p><p id="line"></p><div id="choices"></div><span id="more">Tap to continue</span></div></div>
+<button id="skip" hidden>Skip</button>
+<main id="title"><header><h1>Drowning Deacon Simulator</h1><p class="sub">Chapter one: Thomas</p></header>
+<p id="loading">Loading the harbour</p>
+<nav id="home"><button id="cont" class="main" hidden>Continue<small id="where"></small></button><button id="new" hidden>New game</button><button id="pick" hidden>Chapters</button><div class="row"><button id="about">About</button><button id="adminT" hidden>Admin</button></div></nav>
+<footer>An unofficial fan game, inspired by the audio drama Gospels of the Flood. Not affiliated with or endorsed by its creators. It deals with lost faith, disaster, death and despair.</footer></main>
+<section id="chapters" class="sheet" hidden><h2>Chapters</h2><div id="list"></div><button class="back">Back</button></section>
+<section id="info" class="sheet" hidden><h2>About</h2><p>Drag anywhere to walk, and use the red button to act. On a keyboard, WASD and E. Sound helps.</p><p>An unofficial fan prototype inspired by the audio drama Gospels of the Flood by Jonas Kyratzes and Chris Christodoulou. Not affiliated with or endorsed by them. Hear the real thing, for free, at <a href="https://gospelsoftheflood.com/">gospelsoftheflood.com</a>.</p><p>This chapter deals with lost faith, disaster, death and despair. If any of it sits close to home, please talk to someone you trust.</p><button class="back">Back</button></section>
+<div id="menu" hidden><h2>Paused</h2><button id="resume" class="main">Resume</button><button id="reset">Reset puzzle</button><button id="sound" aria-pressed="true">Sound: on</button><button id="leave">Title screen</button><button id="restart">Start over</button><button id="adminB" hidden>Admin</button><p>If you hear nothing, check the phone isn’t muted.</p></div>
+<div id="admin" hidden></div>
+<div id="end" hidden><p class="sub">End of chapter one</p><h2>Drowning Deacon Simulator</h2><div class="row"><button id="again" class="main">Title screen</button><button id="more1">Chapters</button></div><small>This chapter follows “Epistle to the Faithful”, the first episode of Gospels of the Flood, in new words. What comes after Thomas’s last line is this game’s own. Hear the real thing, for free, at <a href="https://gospelsoftheflood.com/" style="color:var(--gold)">gospelsoftheflood.com</a>.</small><small>If any of it sits close to home, please talk to someone you trust.</small></div>
+<script type="module" src="js/main.js"></script>
+</body></html>

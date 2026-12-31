@@ -1,27 +1,28 @@
-import { ORIGIN } from './stages.js?v=20261231';
-import { SHOTS } from './films.js?v=20261231';
-import { FOLK, createScene, crateMesh, person, HOLD, resting, extra, kit } from './scene.js?v=20261231';
-import { cell, fill, LEVEL, STOPS, LIGHTS, PANS, roomOf } from './level.js?v=20261231';
-import { breakwater } from './breakwater.js?v=20261231';
-import { chapter2 } from './chapter2.js?v=20261231';
-import { chapter3 } from './chapter3.js?v=20261231';
-import { chapter4 } from './chapter4.js?v=20261231';
-import { chapter5 } from './chapter5.js?v=20261231';
-import * as V5 from './story5.js?v=20261231';
-import { chapter6 } from './chapter6.js?v=20261231';
-import * as V6 from './story6.js?v=20261231';
-import { chapter7 } from './chapter7.js?v=20261231';
-import * as V7 from './story7.js?v=20261231';
-import * as Z from './story3.js?v=20261231';
-import * as V4 from './story4.js?v=20261231';
-import * as X from './story.js?v=20261231';
-import * as Y from './story2.js?v=20261231';
-import { whose } from './heard.js?v=20261231'
-import * as audio from './audio.js?v=20261231';
-import * as fx from './foley.js?v=20261231';
-import { admin } from './admin.js?v=20261231';
-import { mouse, menuKey, open as buttons } from './computer.js?v=20261231';
-import * as said from './path.js?v=20261231';
+import { ORIGIN } from './stages.js?v=20261231b';
+import { SHOTS } from './films.js?v=20261231b';
+import { FOLK, createScene, crateMesh, person, HOLD, resting, extra, kit } from './scene.js?v=20261231b';
+import { wayIn } from './joins.js?v=20261231b';
+import { cell, fill, LEVEL, STOPS, LIGHTS, PANS, roomOf } from './level.js?v=20261231b';
+import { breakwater } from './breakwater.js?v=20261231b';
+import { chapter2 } from './chapter2.js?v=20261231b';
+import { chapter3 } from './chapter3.js?v=20261231b';
+import { chapter4 } from './chapter4.js?v=20261231b';
+import { chapter5 } from './chapter5.js?v=20261231b';
+import * as V5 from './story5.js?v=20261231b';
+import { chapter6 } from './chapter6.js?v=20261231b';
+import * as V6 from './story6.js?v=20261231b';
+import { chapter7 } from './chapter7.js?v=20261231b';
+import * as V7 from './story7.js?v=20261231b';
+import * as Z from './story3.js?v=20261231b';
+import * as V4 from './story4.js?v=20261231b';
+import * as X from './story.js?v=20261231b';
+import * as Y from './story2.js?v=20261231b';
+import { whose } from './heard.js?v=20261231b'
+import * as audio from './audio.js?v=20261231b';
+import * as fx from './foley.js?v=20261231b';
+import { admin } from './admin.js?v=20261231b';
+import { mouse, menuKey, open as buttons } from './computer.js?v=20261231b';
+import * as said from './path.js?v=20261231b';
 import { Vector3, Group } from '../vendor/three.min.js';
 
 const $ = id => document.getElementById(id), KEY = 'gotf-fan-ch1f', portrait = who => `<i class="head" style="background-image:url(img/heads/${who}.png)"></i>`;
@@ -167,7 +168,8 @@ function resetPuzzle() { // puts back whatever belongs to the place you are in, 
   const q = puzzleHere(); if (!q) return; const [set, at] = q; if (set === 'dock') { S.dockOn = false; S.dock = -2; } if (set === 'well') { S.wellOn = false; S.well = 3.9; } if (set === 'gear') { S.arm = 0; S.handle = false; setArm(); } if (set === 'mole') mole.reset(); if (set === 'shaft') { S.brake = false; S.pan = 0; } if (set === 'lens' || set === 'shade') { S.safe = 0; S.hide = -1; S.sweep = -1.2; }
   P.carry = P.glide = P.shove = P.tug = null; crates.filter(c => c.set === set).forEach(resetCrate); place(at); goal(goalNow());
 }
-function place([x, z], face) { hero.rotation.z = 0; P.x = x; P.z = z; P.y = surface(x, z); hero.position.set(x, P.y, z); if (face !== undefined) P.face = face; }
+let mode0 = '', leave = null, come = null; // walking out of one place and into the next
+function place([x, z], face) { come = null; hero.rotation.z = 0; P.x = x; P.z = z; P.y = surface(x, z); hero.position.set(x, P.y, z); if (face !== undefined) P.face = face; }
 
 // ---------- input: a stick wherever the thumb lands, or keys
 const keys = {}, stick = { id: null, x: 0, y: 0, ox: 0, oy: 0 };
@@ -396,10 +398,23 @@ function restore(d) {
 const cam = new Vector3(15, 3, 9), want = new Vector3(); let washed = 0, dazed = 0, knock = 0;
 const snap = () => { cam.set(P.x - .5, P.y, P.z - .5); };
 const vista = () => { const V = X.VISTA; S.met.vista = 1; scene([{ cam: [40, 2, 61], lines: V.crowd }, { cam: [45, 1, 51], pause: 3.4, lines: V.waves, do: () => { S.surge = 1; fx.play("crash", .3, .7); } }, { cam: [44, 3, 26], lines: V.cliff, do: () => { S.surge = .4; } }, { cam: [42.5, 2.5, 25], pause: 6.8, lines: V.fall, do: () => { view.fall(); fx.play('collapse', .3, 1); setTimeout(() => { quake = .5; }, 2950); } }, { cam: [14, 8, 5], pause: 2.4, lines: V.light, do: () => { S.surge = 0; } }], () => { goal(goalNow()); save(); }); };
+// going from one place to another he walks out as it goes dark, and is still walking when it comes up again
+function crossing() {
+  const was = mode0, now = S.mode; mode0 = now; if (come && now !== 'play') { P.x = come.x; P.z = come.z; P.y = come.y; come = null; }
+  if (now === 'fade' && S.dark) { const d = near && near.x !== undefined && Math.hypot(near.x - P.x, near.z - P.z); leave = was === 'play' && near && d < 3 && near.label !== 'Let go the brake' ? { a: d > .35 ? Math.atan2(near.x - P.x, near.z - P.z) : P.face, d: d + .8, up: near.label === 'Climb' || near.label === 'Go up' ? 1 : 0 } : null; return; }
+  if (was !== 'fade' || now !== 'play') return; const doors = leave; leave = null; if (S.dead || S.hide >= 0) return; const w = wayIn(P.x, P.z), q = w || (doors ? { x: P.x - Math.sin(P.face) * 1.5, z: P.z - Math.cos(P.face) * 1.5, down: 0 } : null); if (!q) return;
+  if (!w) for (let i = 1; i < 6; i++) if (!canStand(P.x + (q.x - P.x) * i / 5, P.z + (q.z - P.z) * i / 5) || Math.abs(surface(q.x, q.z) - P.y) > .3) return;
+  const d = Math.hypot(P.x - q.x, P.z - q.z); come = { x: P.x, z: P.z, y: P.y, x0: q.x, z0: q.z, y0: P.y - q.down, t: 0, T: d / 2.3 + q.down * .35, face: Math.atan2(P.x - q.x, P.z - q.z) }; P.x = q.x; P.z = q.z; P.y = come.y0; P.face = come.face;
+}
+function walkOver(dt) { // true while his feet are doing it for him
+  if (leave && S.mode === 'fade') { const v = Math.min(leave.d, dt * 2.2); leave.d -= v; P.x += Math.sin(leave.a) * v; P.z += Math.cos(leave.a) * v; P.y += leave.up * dt * .9; let da = leave.a - P.face; P.face += Math.atan2(Math.sin(da), Math.cos(da)) * Math.min(1, dt * 12); return v > 0 || leave.up; }
+  if (!come) return false; const c = come; c.t = Math.min(1, c.t + dt / c.T); P.x = c.x0 + (c.x - c.x0) * c.t; P.z = c.z0 + (c.z - c.z0) * c.t; P.y = c.y0 + (c.y - c.y0) * Math.min(1, c.t * 1.5); P.face = c.face; if (c.t >= 1) come = null; return true;
+}
 function step(dt) {
+  if (S.mode !== mode0) crossing(); const over = walkOver(dt);
   const play = S.mode === 'play'; S.fade += ((S.mode === 'end' && !S.oil || S.dark ? 0 : 1) - S.fade) * Math.min(1, dt * (S.mode === 'end' ? 9 : S.dark ? 5 : 2.4)); let speed = 0; P.pushing = 0;
   resetting(); M.tick(dt); if (!play && !$('pull').hidden) $('pull').hidden = true; if (play) {
-    if (S.ch > 1 && two.locked() && !P.glide) { const m = 0; speed = m; } else if (P.carry) { const c = P.carry; c.t = Math.min(1, c.t + dt / .3); P.x = c.x + c.ax * c.t; P.z = c.z + c.az * c.t; P.y = surface(P.x, P.z); speed = .75; P.pushing = c.back ? -1 : 1; if (c.t >= 1) P.carry = null; }
+    if (over) speed = .7; else if (S.ch > 1 && two.locked() && !P.glide) { const m = 0; speed = m; } else if (P.carry) { const c = P.carry; c.t = Math.min(1, c.t + dt / .3); P.x = c.x + c.ax * c.t; P.z = c.z + c.az * c.t; P.y = surface(P.x, P.z); speed = .75; P.pushing = c.back ? -1 : 1; if (c.t >= 1) P.carry = null; }
     else if (P.glide) { const g = P.glide; g.t = Math.min(1, g.t + dt / .24); P.x = g.x + (g.tx - g.x) * g.t; P.z = g.z + (g.tz - g.z) * g.t; P.y = surface(P.x, P.z); speed = .5; if (g.t >= 1) P.glide = null; }
     else {
       const area0 = view.area(), [dx, dz, m] = P.shove && held() || P.tug && tugging() ? [0, 0, 0] : input(); if (P.tug && !P.tug.t) { const q = tugging() && pullable(); if (q?.c === P.tug) push(q); else P.tug = null; } if (P.shove && !P.shove.t) { const q = held() && pushable(); if (q?.c === P.shove) push(q); else P.shove = null; } if (S.hide >= 0 && m > .45) { S.hide = -1; goal(goalNow()); }
@@ -433,7 +448,7 @@ function step(dt) {
     if (S.mode === 'play' && !S.busy) for (const n of S.ch > 1 ? two.story.NARRATION : X.NARRATION) if (!S.heard[n.id]) { const [a, b, c, d] = n.zone; if (P.x >= a && P.x < c + .01 && P.z >= b && P.z < d + .01) { if (hold > .6) break; S.heard[n.id] = 1; say(n.lines); break; } }
     findNear();
   }
-  if (S.mode === 'play' && S.ch > 1 && !play) findNear();
+  if (over && !play) speed = .7; if (S.mode === 'play' && S.ch > 1 && !play) findNear();
   if (reel && S.mode === 'reel') { const w = reel.s.walk; if (w) { P.x += w[0] * dt; P.z += w[1] * dt; P.y = surface(P.x, P.z); P.face = Math.atan2(w[0], w[1]); speed = .62; } reeling(dt); }
   if (S.mode === 'read') two.reading(dt);
   if (S.mode === 'dead') dying(dt); else if (S.dead) { S.dead = 0; $('black').style.opacity = 0; }
@@ -457,7 +472,7 @@ function step(dt) {
   if (view.area() === 'lamp') { hatch(dt); const g = view.thomas; if (!exit) gait(g, 0, 0, now + 4, Math.sin(now * .3) * .35, 0, 0); g.arms[0].rotation.x = -.1; }
   view.valve.wheel.rotation.y += ((S.wellOn ? 9 : 0) - view.valve.wheel.rotation.y) * Math.min(1, dt * .9);
   view.wheel.rotation.y += ((S.dockOn ? 5 : 0) - view.wheel.rotation.y) * Math.min(1, dt * 1.5);
-  if (S.mode === 'title') want.copy(cam); else if (still || set?.stage || S.mode === 'read') want.copy(cam); else if (shot) want.set(...shot.cam); else if (exit) want.set(34.9, 16, 190.2); else { const up = S.mode === 'talk' ? (innerHeight > innerWidth ? -1.6 : -.6) : areaAt(P.x, P.z) === 'lamp' ? (onDeck() ? .2 : 1.2) : view.area() === 'gold' ? 2.9 : view.area() === 'mole' && P.z < 214 && P.x < 26 ? 2.6 : .5; want.set(P.x - up, P.y, P.z - up); if (P.x < 19 && view.area() === 'tower' && S.ch === 1) { const k = Math.min(.46, Math.max(0, (Math.hypot(P.x - 6, P.z - 162.5) - 1.5) * .09)); want.x += (6.4 - P.x) * k; want.z += (162.5 - P.z) * k; } if (view.area() === 'gallery') want.set(52.5 + (P.x - 53.5) * .5, 16, 334.5 + (P.z - 331.5) * .5); }
+  if (S.mode === 'title') want.copy(cam); else if (still || set?.stage || S.mode === 'read') want.copy(cam); else if (shot) want.set(...shot.cam); else if (exit) want.set(34.9, 16, 190.2); else { const up = S.mode === 'talk' ? (innerHeight > innerWidth ? -1.6 : -.6) : areaAt(P.x, P.z) === 'lamp' ? (onDeck() ? .2 : 1.2) : view.area() === 'gold' ? 2.9 : view.area() === 'mole' && P.z < 214 && P.x < 26 ? 2.6 : .5; const p = come || P; want.set(p.x - up, p.y, p.z - up); if (P.x < 19 && view.area() === 'tower' && S.ch === 1) { const k = Math.min(.46, Math.max(0, (Math.hypot(P.x - 6, P.z - 162.5) - 1.5) * .09)); want.x += (6.4 - P.x) * k; want.z += (162.5 - P.z) * k; } if (view.area() === 'gallery') want.set(52.5 + (P.x - 53.5) * .5, 16, 334.5 + (P.z - 331.5) * .5); }
   if (glance) { glance.t += dt; if (S.mode !== 'play' && !S.dark || P.moving > .25 && glance.t > .3 || glance.t > 3) glance = null; else if (glance.t > .5) want.set(...glance.at); }
   const k = Math.min(1, dt * (shot ? 1.1 : glance ? 2 : 5)); cam.x += (want.x - cam.x) * k; cam.z += (want.z - cam.z) * k; cam.y += (want.y - cam.y) * Math.min(1, dt * (shot ? 1.1 : 4));
 }

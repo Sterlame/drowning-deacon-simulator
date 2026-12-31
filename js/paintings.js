@@ -1,7 +1,7 @@
 // The revolt, and the last picture of each ending. They're paintings: nobody in them moves, only the light does.
 // Each one is laid out the way an altarpiece is, tall, with one light on it, and everybody in it has the face they talk to you with.
 import * as T from '../vendor/three.min.js';
-import { faces } from './faces.js?v=20261231';
+import { faces } from './faces.js?v=20261231b';
 
 // what each is called, whether there's water in it, and the mood it's lit with
 export const PAINTED = { p_said: ['oil_day'], p_wave: ['oil_storm'], p_ramp: ['oil_gold'], p_taken: ['oil_dark'], p_carried: ['oil_door'], p_knock: ['oil_night', 1], p_socks: ['oil_dark'], p_wood: ['oil_candle'], p_push: ['oil_door', 1], p_tiny: ['oil_candle'], p_smile: ['oil_door', 1], p_under: ['oil_deep'], p_table: ['oil_sun'], p_late: ['oil_door', 1], p_sunk: ['oil_deep'], p_raft: ['oil_sea', 1, 1] };

@@ -1,20 +1,21 @@
 // A real 3D world drawn very small: textured in code, lit by a carried lantern, then
 // dithered, scaled up in hard pixels, and finished with glow and soft-focus edges.
 import * as T from '../vendor/three.min.js';
-import { W, H, cell, LEVEL, LOOSE, LIGHTS, PANS, FLOATERS, roomOf } from './level.js?v=20261231';
-import { build, smallThing, COATS, outfit } from './places.js?v=20261231';
-import { estate } from './estate.js?v=20261231';
-import { float } from './float.js?v=20261231';
-import { edges } from './edges.js?v=20261231';
-import { extras } from './extras.js?v=20261231';
-import { valley } from './valley.js?v=20261231';
-import { uni } from './uni.js?v=20261231';
-import { gaol } from './gaol.js?v=20261231';
-import { ark } from './ark.js?v=20261231';
-import { last } from './last.js?v=20261231';
-import { stages, STAGES } from './stages.js?v=20261231';
-import { oil } from './oil.js?v=20261231';
-import { faces } from './faces.js?v=20261231';
+import { W, H, cell, LEVEL, LOOSE, LIGHTS, PANS, FLOATERS, roomOf } from './level.js?v=20261231b';
+import { build, smallThing, COATS, outfit } from './places.js?v=20261231b';
+import { estate } from './estate.js?v=20261231b';
+import { float } from './float.js?v=20261231b';
+import { edges } from './edges.js?v=20261231b';
+import { extras } from './extras.js?v=20261231b';
+import { joins } from './joins.js?v=20261231b';
+import { valley } from './valley.js?v=20261231b';
+import { uni } from './uni.js?v=20261231b';
+import { gaol } from './gaol.js?v=20261231b';
+import { ark } from './ark.js?v=20261231b';
+import { last } from './last.js?v=20261231b';
+import { stages, STAGES } from './stages.js?v=20261231b';
+import { oil } from './oil.js?v=20261231b';
+import { faces } from './faces.js?v=20261231b';
 
 // One tile step is exactly 16 pixels across and 12 down, so every tile edge draws the same clean stair.
 const PPU = 16 * Math.SQRT2, SIN = .75, COS = Math.sqrt(1 - SIN * SIN);
@@ -444,7 +445,7 @@ export function createScene(canvas) {
   const moon = new T.DirectionalLight(0x8fb4e0, .62); moon.castShadow = true; moon.shadow.mapSize.set(1024, 1024); Object.assign(moon.shadow.camera, { left: -15, right: 15, top: 15, bottom: -15, near: 1, far: 60 }); moon.shadow.bias = -.002; moon.shadow.normalBias = .05; S.add(moon, moon.target);
   const lantern = new T.PointLight(0xff9a3c, 17, 11, 1.35); lantern.castShadow = true; lantern.shadow.mapSize.set(256, 256); lantern.shadow.camera.near = .12; lantern.shadow.bias = -.006; lantern.shadow.normalBias = .06; S.add(lantern);
   const fixed = new T.Group(), live = new T.Group(), tall = new T.Group(); S.add(live); let watcher; // somebody up on the lighthouse
-  fixed.add(terrain()); LEVEL.buildings.forEach(b => house(fixed, ...b, null, .24)); LEVEL.drowned.forEach(b => house(fixed, ...b, -3, .12)); LEVEL.fronts.forEach(b => house(fixed, ...b, -1.45, .5)); church(fixed); { const o = new T.Group(); lighthouse(o, live, LEVEL.lighthouse); const m = bake(o); m.frustumCulled = true; m.position.set(-LEVEL.lighthouse.x, -1, -LEVEL.lighthouse.z); tall.add(m); tall.position.set(LEVEL.lighthouse.x, 1, LEVEL.lighthouse.z); live.add(tall); { const w = extra('thomas'); w.scale.setScalar(.7); w.position.set(.92, 10.5, 1.12); w.rotation.y = .62; tall.add(w); watcher = w; } } lighthouse(fixed, null, LEVEL.light2); const sets = build(kit); sets.church(fixed, live); sets.tower(fixed, live); sets.city(fixed, live); sets.films(live); const two = estate(kit), three = valley(kit), four = uni(kit), five = gaol(kit), six = ark(kit), seven = last(kit), afloat = float(kit); afloat.build(fixed, live); const stops = edges(kit); stops.build(fixed, live); const more = extras(kit); more.build(fixed); more.hill(fixed); four.build(fixed, live); five.build(fixed, live); six.build(fixed, live); seven.build(fixed, live); two.build(fixed, live), three.build(fixed, live); const horn = mesh(new T.ConeGeometry(.2, .6, 14).rotateZ(1.57), 0xe8dcc0, 0, 13.6, 1.3, 24.4, live); horn.visible = false; LEVEL.props.forEach(p => prop(fixed, live, p)); dressing(fixed);
+  fixed.add(terrain()); LEVEL.buildings.forEach(b => house(fixed, ...b, null, .24)); LEVEL.drowned.forEach(b => house(fixed, ...b, -3, .12)); LEVEL.fronts.forEach(b => house(fixed, ...b, -1.45, .5)); church(fixed); { const o = new T.Group(); lighthouse(o, live, LEVEL.lighthouse); const m = bake(o); m.frustumCulled = true; m.position.set(-LEVEL.lighthouse.x, -1, -LEVEL.lighthouse.z); tall.add(m); tall.position.set(LEVEL.lighthouse.x, 1, LEVEL.lighthouse.z); live.add(tall); { const w = extra('thomas'); w.scale.setScalar(.7); w.position.set(.92, 10.5, 1.12); w.rotation.y = .62; tall.add(w); watcher = w; } } lighthouse(fixed, null, LEVEL.light2); const sets = build(kit); sets.church(fixed, live); sets.tower(fixed, live); sets.city(fixed, live); sets.films(live); const two = estate(kit), three = valley(kit), four = uni(kit), five = gaol(kit), six = ark(kit), seven = last(kit), afloat = float(kit); afloat.build(fixed, live); const stops = edges(kit); stops.build(fixed, live); const more = extras(kit); more.build(fixed); more.hill(fixed); joins(kit, more.door).build(fixed); four.build(fixed, live); five.build(fixed, live); six.build(fixed, live); seven.build(fixed, live); two.build(fixed, live), three.build(fixed, live); const horn = mesh(new T.ConeGeometry(.2, .6, 14).rotateZ(1.57), 0xe8dcc0, 0, 13.6, 1.3, 24.4, live); horn.visible = false; LEVEL.props.forEach(p => prop(fixed, live, p)); dressing(fixed);
   { const g = new T.Group(); g.position.set(26.5, 1, 30.5); live.add(g); mesh(box(.6, .5, .6), 0x8a7a5e, K.quay, 0, .25, 0, g); mesh(cyl(.09, .12, .8, 10), 0x2c3440, 0, 0, .8, 0, g); wheel = new T.Group(); wheel.position.set(0, 1.2, 0); g.add(wheel); wheel.rotation.x = .35; mesh(new T.TorusGeometry(.5, .07, 8, 24).rotateX(Math.PI / 2), 0xd0382c, 0, 0, 0, 0, wheel); for (let i = 0; i < 3; i++) mesh(box(.95, .07, .07), 0xd0382c, 0, 0, 0, 0, wheel).rotation.y = i * Math.PI / 3; }
   const parts = chunks(fixed); parts.forEach(m => S.add(m)); let room = '';
   let area = 'out', fallT = -1, lastSeen = '', turn = 0;

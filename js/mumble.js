@@ -1,7 +1,7 @@
 // People murmur while their words come up. It isn't words: it's a real-sounding voice humming its way through nonsense, a breath at a time,
 // one breath to each piece of the line, falling at a full stop, hanging at a comma, and going up at a question.
 // The voices are recordings of a synthetic speaker (Piper, trained on the VCTK corpus, CC BY 4.0), made by the script in tools/mumble.
-import BANK from './mumbles.js?v=20261231';
+import BANK from './mumbles.js?v=20261231b';
 // who sounds like whom: [recording, how high, how loud]
 const VOICE = {
   priest: ['priest', .95], matt: ['old', 1], old: ['old', .99], matty: ['old', 1.12], walter: ['north', .9], pell: ['rough', .92], jacob: ['rough', .96], pryce: ['rough', 1.05], officer: ['thomas', .92], pc: ['young', .95], pc2: ['young', .96], soldier: ['young', 1.03], lad: ['young', 1.12], daniel: ['young', 1.05], tom: ['thomas', 1.09], fiddle: ['thomas', 1.02], thomas: ['thomas', 1], barth: ['simon', .9, .85], simon: ['simon', 1], voice2: ['simon', 1], john: ['john', 1], john0: ['john', .97], herald: ['north', 1.05],

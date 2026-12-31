@@ -44,5 +44,5 @@ export function extras(kit) {
     { const g = new T.Group(); g.position.set(-.6, up(-.6), 638); g.rotation.y = .5; root.add(g); mesh(box(.09, 1.9, .09), 0x4a3226, K.wood, 0, .95, 0, g); mesh(box(1.2, .3, .06), 0xd8d0b8, 0, -.4, 1.7, 0, g).rotation.z = .1; mesh(box(.8, .06, .07), 0x26221c, 0, -.4, 1.7, .01, g).rotation.z = .1; }
     LAMPS.push([-2.6, 3, 635, 6, 6, 0x7a94b8]);
   }
-  return { build, bay, hill };
+  return { build, bay, door, hill };
 }

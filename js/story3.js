@@ -26,6 +26,7 @@ export const LOST = [
   ['There was a house, with the front door open and every light on. The telephone was ringing.', 'I didn’t go in. I didn’t know who I would say I was.'],
   ['There was a tree, and somebody had put a rope over it. They’d set out four folding chairs, and a flask of tea.', 'There was nobody there. The tea was still hot.'],
 ];
+export const BACK3 = ['There was nothing back that way but the hill, and the people I’d passed on it.'];
 export const BRIDGE = ['The car died on the bridge. I would have to walk from there.'];
 export const NARRATION = [
   { id: 'lights', zone: [15, 630, 28, 640], lines: ['Every light in the village was on, and all the doors were open. There was nobody there.'] },
@@ -48,7 +49,7 @@ export const TALK = {
     { label: 'a' }, ['mum', 'You know what he did. I’m not saying it out loud with those two in the car.'], ['inner', 'I didn’t know. I nodded. I didn’t want to be the only person in that valley who had to be told.'], { goto: 'z' },
     { label: 'b' }, ['mum', 'Do we? Then you do it. You’re dressed for it. I’ve got to get two children up a hill.'], { goto: 'z' },
     { label: 'c' }, ['mum', 'There was a meeting before he came, about whether we wanted him. They told us he’d been ill. I said that everybody deserves a second chance. I put my hand up.'], ['inner', 'She was looking at her hand, on the steering wheel.'],
-    { label: 'z' }, ['mum', 'He never looked at you when he was talking to you. He’d look just over the top of your head. I thought he was **shy**. I used to feel sorry for him.'], ['mum', 'If you see a shoe in the road, it’s hers. A little red one. We’ve all been dropping things, the whole way up, and nobody dared to stop.'],
+    { label: 'z' }, ['mum', 'He never looked at you when he was talking to you. He’d look just over the top of your head. I thought he was **shy**. I used to feel sorry for him.'], ['mum', 'If you see a shoe in the road, it’s my daughter’s. A little red one. We’ve all been dropping things, the whole way up, and nobody dared to stop.'],
   ],
   // She took him his dinners. What you need from them: which way the birds went
   harold: [
@@ -67,7 +68,7 @@ export const TALK = {
   ],
   // The same constable, an hour later, outside his mother's house, with the water coming up
   pc2: [
-    { show: 'pc' }, ['pc', 'Did you find him, sir?'], ['priest', 'No.'], ['pc', 'I said that I’d go in a minute. And then I thought I’d just come down here first, and turn the light off.'], { wait: 1.6 }, ['pc', 'It’s still on. I couldn’t do it.'],
+    { show: 'pcv' }, ['pc', 'Did you find him, sir?'], ['priest', 'No.'], ['pc', 'I said that I’d go in a minute. And then I thought I’d just come down here first, and turn the light off.'], { wait: 1.6 }, ['pc', 'It’s still on. I couldn’t do it.'],
     { choices: [['Get in the car.', 'a'], ['Where’s your hat?', 'b']] },
     { label: 'b' }, ['pc', 'I left it in the church. I’m not going back in for it.'], { wait: 1.4 }, ['pc', 'Would you?'],
     { label: 'a' }, ['priest', 'Come on. Get in the car.'], ['pc', 'I’m supposed to stay until I’m relieved, sir.'], ['priest', 'I’m relieving you.'],

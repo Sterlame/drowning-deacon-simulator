@@ -71,4 +71,8 @@ The murmuring voices in `audio/mumble/` were made with Piper (`en_GB-vctk-medium
 - `**word**` in a conversation is said harder: brighter, with a short breath after it.
 - Once the lamp is wound the tower shakes until he reaches the trapdoor. That is `shaking()` in `js/main.js`.
 - The title screen stands on the lighthouse and looks at the town (`home()` and `looking()` in `js/main.js`). `PARTS` and `START` are the chapter list; the pictures come from `tools/parts.py`.
-- The list opens once the chapter has been finished. With `?admin` it is always open.
+- A part opens once you've got to it. The ones that aren't open yet are greyed out and don't say what they're called. With `?admin` it is always open.
+
+## Publishing a new version
+
+Run `python3 tools/stamp.py <any name>` on the copy that goes to GitHub Pages. It puts a version number on every script, so that nobody's browser mixes old files with new ones. The last version before this one is kept on the branch `backup-2026-12-30`.

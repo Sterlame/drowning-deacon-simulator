@@ -129,8 +129,8 @@ export const LOOK = {
 export const GOAL = {
   door: 'Someone is at the door.', voice: 'Somebody is still talking in the vestry.', voice_tv: 'The television is still on.', voice_radio: 'The radio is still on.',
   square: 'The road runs down to the harbour.', tank: 'They’ve closed the road.', tow: 'The old towpath, under the wall.', city: 'The road runs down to the harbour.', cart: 'They’ve closed this one as well.',
-  harbour: 'Down to the harbour.', quay: 'There’s a boat in the street.', officer: 'Someone at the barrier has seen the collar.', gap: 'He’s in the lighthouse.', dock: 'He’s in the lighthouse.', cause: 'The causeway has gone. The old breakwater hasn’t.', mole: 'Out to the light.', rock: 'He’s at the top.',
-  t0: 'The foot of the stair has gone.', t1: 'Up.', t1b: 'Up. And a handle that must fit something.', t2: 'Up.', t3: 'Up. Keep out of the light.', t4: '', tw: 'Up.', t5: 'Up. There are two of them in here.',
+  harbour: 'Down to the harbour.', quay: 'There’s a boat in the street.', officer: 'Someone at the barrier has seen the collar.', gap: 'He’s in the lighthouse.', dock: 'He’s in the lighthouse.', cause: 'The old breakwater’s still there. It’s through the gate.', mole: 'Out to the light.', rock: 'He’s at the top.',
+  t0: 'There’s a ladder, up on that ledge.', t1: 'Up.', t1b: 'Up. And a handle that must fit something.', t2: 'Up.', t3: 'Up. Keep out of the light.', t4: '', tw: 'Up.', t5: 'Up. There are two of them in here.',
 };
 
 // Talking heads. [who, line]. who 'inner' is the priest, to himself. In choices, 'a' marks a stock answer and 'h' an honest one.

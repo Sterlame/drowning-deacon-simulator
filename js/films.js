@@ -3,9 +3,9 @@
 // a, b = the camera at the start and end { p: position, t: looking at, fov }; sea = [level at the start, at the end]
 // stage = one of the sets in stages.js instead; then every place is measured from the middle of that set, look = where the light and weather gather
 // set = what is put out for the shot; move = the parts of it that change, [from, to]
-import { ORIGIN } from './stages.js';
+import { ORIGIN } from './stages.js?v=20261231';
 
-import { LOOKED } from './paintings.js';
+import { LOOKED } from './paintings.js?v=20261231';
 export const SHOTS = { ...LOOKED,
   // ---------- chapter four
   // chapter seven
@@ -54,6 +54,7 @@ export const SHOTS = { ...LOOKED,
   farmer: { stage: 'lanewin', len: 22, look: [0, 1, 0], set: { v: 'farmer' }, a: { p: [-.9, 1.85, 3.7], t: [.55, 1.62, -.5], fov: 48 }, b: { p: [-.6, 1.8, 3.4], t: [.45, 1.62, -.5], fov: 45 } },
   mum: { stage: 'lanewin', len: 22, look: [0, 1, 0], set: { v: 'mum' }, a: { p: [-.8, 1.85, 3.7], t: [.5, 1.62, -.5], fov: 46 }, b: { p: [-.4, 1.8, 3.3], t: [.45, 1.62, -.5], fov: 44 } },
   harold: { stage: 'lanewin', len: 22, look: [0, 1, 0], set: { v: 'harold' }, a: { p: [-1, 1.85, 3.7], t: [.2, 1.62, -.7], fov: 47 }, b: { p: [-.7, 1.82, 3.3], t: [.1, 1.62, -.7], fov: 44 } },
+  pcv: { stage: 'lanewin', len: 22, look: [0, 1, 0], set: { v: 'pcv', key: [1.1, 1.8, -2.2, 6, 6, 0xffb468] }, a: { p: [-.9, 1.75, 3.7], t: [.35, 1.75, -.7], fov: 50 }, b: { p: [-.6, 1.75, 3.3], t: [.2, 1.78, -.7], fov: 47 } },
   pc: { stage: 'lanewin', len: 22, look: [0, 1, 0], set: { v: 'pc' }, a: { p: [-.6, 1.75, 3.9], t: [.4, 1.7, -.7], fov: 48 }, b: { p: [-.4, 1.75, 3.5], t: [.2, 1.75, -.7], fov: 45 } },
   // ---------- chapter two. prep = the people and the wall are set out for it by chapter2.js
   risen: { area: 'out', at: [44.6, 78], sea: [1.5, 2.3], set: { hide: 1, alone: 1, sink: 30 }, a: { p: [43.6, 7.4, 64.4], t: [31, .8, 48], fov: 54 }, b: { p: [42.4, 6.4, 63], t: [31.4, 1, 47], fov: 52 } },
@@ -64,15 +65,15 @@ export const SHOTS = { ...LOOKED,
   small: { area: 'out', at: [47.2, 77.2], face: 1.7, sea: [2.2, 2.3], set: { alone: 1, sink: 30 }, a: { p: [59, 8, 71], t: [46.6, 4, 78], fov: 40 }, b: { p: [64, 12, 67], t: [46.4, 4.4, 79.8], fov: 44 } },
   comma: { stage: 'comma', look: [0, 1, 0], a: { p: [2.6, 2.5, 4], t: [-.7, 1.9, -3.4], fov: 50 }, b: { p: [2, 2.3, 2.6], t: [-.75, 1.9, -3.4], fov: 48 } },
   comma2: { stage: 'comma', look: [0, 1, 0], a: { p: [-1.5, 1.7, 2.3], t: [.05, 2.1, -.8], fov: 46 }, b: { p: [-1.1, 1.6, 1.6], t: [.05, 2.15, -.8], fov: 44 } },
-  hands: { area: 'estate', prep: 1, at: [20.4, 436.3], face: 0, sea: [1.1, 1.3], a: { p: [23.2, 3.1, 439.7], t: [20.3, 1.95, 436.4], fov: 46 }, b: { p: [22.8, 2.9, 439.5], t: [20.3, 1.95, 436.4], fov: 45 } },
+  hands: { area: 'estate', prep: 1, at: [20.4, 436.3], face: 0, sea: [1.1, 1.3], a: { p: [23, 3.9, 439.3], t: [20.3, 2.05, 436.4], fov: 46 }, b: { p: [22.6, 3.7, 439.1], t: [20.3, 1.95, 436.4], fov: 45 } },
   flask: { area: 'estate', prep: 1, at: [20.4, 436.3], face: 0, sea: [1.5, 1.6], set: { hide: 1 }, a: { p: [22.4, 2.5, 435], t: [17.9, 1.75, 430.4], fov: 46 }, b: { p: [21.6, 2.3, 434.4], t: [17.9, 1.7, 430.4], fov: 43 } },
-  rent: { area: 'estate', prep: 1, at: [16.4, 436.2], face: 0, sea: [1.7, 1.8], set: { hide: 1 }, a: { p: [26, 3.3, 440.4], t: [22.8, 2, 436.5], fov: 48 }, b: { p: [25.2, 3, 439.8], t: [22.8, 2.05, 436.5], fov: 46 } },
+  rent: { area: 'estate', prep: 1, at: [16.4, 436.2], face: 0, sea: [1.7, 1.8], set: { hide: 1 }, a: { p: [25.4, 4.1, 439.8], t: [22.8, 2.05, 436.5], fov: 48 }, b: { p: [24.8, 3.8, 439.3], t: [22.8, 2.05, 436.5], fov: 46 } },
   third: { area: 'estate', prep: 1, at: [20.4, 436.3], face: 0, sea: [1.9, 2], set: { hide: 1 }, a: { p: [33.4, 5, 419.6], t: [24.6, 8.2, 409.4], fov: 32 }, b: { p: [32.6, 5.4, 418.4], t: [24.7, 8.4, 409.4], fov: 28 } },
   backs: { area: 'estate', prep: 1, at: [20.3, 436.3], face: 0, sea: [2.05, 2.15], a: { p: [19.2, 3, 430.8], t: [19.9, 1.95, 437.6], fov: 50 }, b: { p: [19.5, 2.9, 431.8], t: [19.8, 2, 437.6], fov: 48 } },
   sway: { area: 'estate', prep: 1, at: [20.4, 436.2], face: .3, sea: [2.15, 2.2], a: { p: [17.6, 2.7, 433.6], t: [20.8, 1.85, 436.4], fov: 48 }, b: { p: [18.1, 2.6, 433.9], t: [20.8, 1.9, 436.4], fov: 45 } },
   chairs: { area: 'float', len: 16, look: [46, 0, 1470], sea: [-.12, -.06], set: { hide: 1, key: [40.6, 2.1, 1471.4, 9, 7] }, a: { p: [45.1, 1.95, 1474.5], t: [40.4, .6, 1470.9], fov: 48 }, b: { p: [44.6, 1.85, 1473.9], t: [40.4, .62, 1470.9], fov: 45 } },
   bus41: { area: 'float', prep: 1, len: 16, look: [47, 0, 1484], sea: [-.1, -.02], set: { hide: 1 }, a: { p: [50.2, 1.5, 1475.8], t: [44.9, .75, 1482.6], fov: 48 }, b: { p: [49.3, 1.45, 1476.9], t: [44.9, .8, 1482.6], fov: 46 } },
-  bags: { area: 'estate', prep: 1, at: [20, 435.9], face: 0, sea: [1.3, 1.4], set: { hide: 1 }, a: { p: [24.2, 2.7, 434.6], t: [27, 2.1, 431.2], fov: 50 }, b: { p: [24.6, 2.5, 434.1], t: [27, 2.1, 431.2], fov: 47 } },
+  bags: { area: 'estate', prep: 1, at: [20, 435.9], face: 0, sea: [1.3, 1.4], set: { hide: 1 }, a: { p: [21.4, 2.7, 434.6], t: [24.2, 2.1, 431.2], fov: 50 }, b: { p: [21.8, 2.5, 434.1], t: [24.2, 2.1, 431.2], fov: 47 } },
   steps: { area: 'estate', len: 26, look: [18.5, 1, 430], sea: [2.3, 2.35], set: { dim: .15 }, a: { p: [20.9, 2.5, 435], t: [18.4, 1.75, 429.8], fov: 46 }, b: { p: [20.1, 2.2, 434], t: [18.4, 1.75, 429.8], fov: 44 } },
   block: { area: 'estate', len: 18, look: [22, 1, 424], sea: [2.3, 2.35], set: {}, a: { p: [29.8, 1.8, 428.6], t: [21.6, 9.4, 409], fov: 56 }, b: { p: [29.6, 1.8, 427.4], t: [21.8, 10.2, 409], fov: 54 } },
   face: { area: 'estate', len: 20, look: [18.5, 1, 430], sea: [2.3, 2.35], set: { dim: .15 }, a: { p: [18, 2.3, 434.4], t: [19.1, 2, 429.8], fov: 40 }, b: { p: [18.2, 2.25, 433.7], t: [19.05, 2.05, 429.8], fov: 38 } },

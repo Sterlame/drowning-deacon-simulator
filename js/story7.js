@@ -47,7 +47,7 @@ export const TALK = {
     { label: 'z' }, ['clip', 'I don’t sleep very well, if that’s what you were going to ask me.'],
   ],
   key1: [
-    ['cleaner', 'Hello, Father. I thought that was you. I didn’t know you without the collar.'], ['priest', 'You got away! I left you standing at that bus stop.'], ['cleaner', 'That Jacob came and got me. He got everybody in the street up on his roof. I do these cabins now. Nobody’s ever slept in them, but I’ve still got to change the sheets.'],
+    ['cleaner', 'Hello, Father. I thought that was you. I didn’t know you without the collar.'], ['priest', 'You got away! The last time I saw you, you were bringing Jacob his flask.'], ['cleaner', 'That Jacob came and got me. He got everybody in the street up on his roof. I do these cabins now. Nobody’s ever slept in them, but I’ve still got to change the sheets.'],
     ['cleaner', 'Listen. The water got into the bottom row last night. There’s thirty-one people down there with nowhere to lie down, and some of them are only little. And there are all these rooms. I’ve not got a key. **You** have.'], ['priest', 'They’d be found.'], ['cleaner', 'I’d have them out by six, before anybody’s up. I’d mop the floor. Nobody would ever know.'],
     { choices: [['Give her the key.', 'go'], ['Keep working.', 'stay']] },
     { label: 'go' }, { tag: 'w_key' }, ['cleaner', 'God bless you. Am I allowed to say that to you?'], { goto: 'z' },
@@ -135,8 +135,8 @@ export const TALK = {
   ],
   nurse7: [
     ['nurse', 'Show me your hands.'], ['inner', 'I showed her my hands.'], ['nurse', 'Those want cleaning. Sit down.'], ['priest', 'Are you busy?'], ['nurse', 'I’ve got four thousand people and one tin of plasters. I haven’t stopped since I got here.'],
-    { choices: [['Are you managing?', 'a'], ['Do you still dream about the doors?', 'b']] },
-    { label: 'a' }, ['nurse', 'I delivered a baby in row two last night. She came out shouting. So, yes. I’m managing.'], { goto: 'z' }, { label: 'b' }, ['nurse', 'Most nights. Only sometimes now, they open.'],
+    { choices: [['Are you managing?', 'a'], ['Do you still think about the locked doors?', 'b']] },
+    { label: 'a' }, ['nurse', 'I delivered a baby in row two last night. She came out shouting. So, yes. I’m managing.'], { goto: 'z' }, { label: 'b' }, ['nurse', 'Most nights. Only now I dream that they’re open.'],
     { label: 'z' }, ['nurse', 'It’s the damp that worries me. If people don’t get something dry to sleep under, we’re going to start losing them. There. Keep that clean.'],
   ],
   priya7: [
@@ -285,7 +285,7 @@ export const LAST = {
   p_table: 'It was the first morning without any rain. He’s going to show us what to do about the water. He wanted to finish the game first.',
   p_socks: 'Nobody will talk to him yet. But he’s in here, and he’s warm, and he knows how to stop it.',
   p_late: 'He knows how to stop it. But they all nearly drowned because of the two of us, and nobody will do anything that he says.',
-  p_sunk: 'He was there when he first knocked. If I’d opened it then, we could have shut it again.',
+  p_sunk: 'He was right outside the first time that he knocked. If I’d opened it then, we could have shut it again.',
   p_wood: 'Without him, it might never stop raining. The food won’t last very long. After that, all we’ve got is the wood.',
   p_raft: 'I’d lied to them too many times for them to believe me about him. Now there’s nobody on that ship who knows that it can be stopped.',
   p_under: 'I told people what they wanted to hear. So did Simon, and so did John. When I needed them to believe me, they’d stopped.',

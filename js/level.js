@@ -12,7 +12,7 @@ fill(2, 78, 24, 84, 3, 'pave', true); fill(2, 85, 12, 98, 3, 'pave', true);     
 fill(13, 85, 24, 98, 3, 'cobble'); fill(12, 99, 24, 99, 3.6, 'wall', true);       // church square
 fill(25, 82, 41, 87, 3, 'pave', true); fill(25, 88, 41, 93, 3, 'cobble'); fill(28, 94, 41, 94, 3.6, 'wall', true); // the road with the tank
 fill(25, 94, 27, 94, 2.5, 'stair'); fill(25, 95, 27, 95, 2, 'stair'); fill(25, 96, 27, 96, 1.5, 'stair'); fill(25, 97, 27, 98, 1, 'cause'); // steps to the towpath
-fill(28, 95, 40, 98, 1, 'cause'); fill(39, 95, 39, 96, 1.5, 'pier'); fill(41, 95, 41, 98, 2.5, 'pier'); fill(25, 99, 41, 99, 1.6, 'wall', true);
+fill(28, 95, 41, 98, 1, 'cause'); fill(40, 95, 41, 96, 1.5, 'pier'); fill(39, 94, 39, 94, 2.5, 'stair'); fill(25, 99, 41, 99, 1.6, 'wall', true);
 fill(42, 87, 47, 98, 3, 'cobble'); fill(42, 99, 48, 99, 3.6, 'wall', true); fill(48, 87, 48, 99, 3.6, 'wall', true);
 fill(35, 65, 41, 81, 2.5, 'pave', true); fill(42, 73, 47, 86, 2.5, 'cobble'); fill(48, 73, 48, 86, 3.1, 'wall', true);
 fill(42, 64, 47, 72, 2, 'cobble'); fill(48, 58, 48, 72, 2.6, 'wall', true);
@@ -26,9 +26,10 @@ fill(28, 36, 33, 36, -2, 'rubble');
 fill(35, 45, 42, 57, 1, 'cobble'); fill(34, 47, 34, 49, 1, 'cobble'); fill(34, 54, 34, 56, 1, 'cobble'); fill(43, 45, 43, 57, 1.6, 'wall', true); fill(35, 44, 43, 44, 1.6, 'wall', true);
 fill(43, 50, 48, 51, 0.8, 'pier'); fill(48, 49, 50, 52, 0.8, 'pier');
 fill(25, 26, 34, 35, 1, 'cobble'); fill(35, 26, 35, 35, 1.6, 'wall', true); fill(25, 25, 34, 25, 1.6, 'wall', true);
-fill(20, 27, 24, 32, -0.75, 'dock'); fill(23, 29, 23, 29, 0.5, 'pier'); fill(21, 29, 21, 29, 0.5, 'pier');
-fill(24, 32, 24, 32, 0.5, 'stair'); fill(23, 32, 23, 32, 0, 'stair'); fill(22, 32, 22, 32, -0.5, 'stair');
-fill(20, 33, 24, 33, 0.6, 'wall', true); fill(20, 22, 24, 26, 1.2, 'pave', true);
+fill(20, 27, 24, 31, -0.75, 'dock'); fill(20, 32, 24, 32, -.35, 'pier'); fill(23, 31, 23, 31, 0.5, 'pier'); fill(21, 31, 21, 31, 0.5, 'pier');
+fill(27, 27, 27, 28, 0.5, 'stair'); fill(26, 27, 26, 28, 0, 'stair'); fill(25, 27, 25, 28, -0.5, 'stair'); // a wide stair, cut into the quay, going down the way you're walking
+fill(20, 33, 24, 33, 0.2, 'block', true); fill(0, 30, 9, 31, .5, 'cause'); fill(5, 30, 5, 30, -3, 'sea'); fill(2, 31, 2, 31, -3, 'sea'); // the sea wall; and what's through the gate
+fill(20, 22, 24, 26, 1.2, 'pave', true);
 fill(11, 24, 19, 33, 1, 'cobble'); fill(11, 34, 19, 34, 1.4, 'wall', true); fill(10, 24, 10, 34, 1.6, 'wall', true);
 fill(14, 22, 15, 23, 0.5, 'cause'); fill(15, 17, 15, 18, .5, 'cause'); fill(13, 13, 16, 14, 1, 'refuge'); fill(14, 9, 14, 10, .5, 'cause'); // what is left of the causeway
 fill(9, 1, 20, 7, 1, 'rock');
@@ -105,7 +106,7 @@ const blob = (x, z, r, f) => { for (let j = Math.floor(z - r); j <= z + r; j++) 
 along((x, z) => blob(x, z, 11, c => { if (c.t === 'sea') Object.assign(c, { h: 1.5, t: 'field', solid: true }); })); for (const s of SPURS) along((x, z) => blob(x, z, 12, c => { if (c.t === 'sea') Object.assign(c, { h: 1.5, t: 'field', solid: true }); }), s); for (const s of [LANE, ...SPURS]) along((x, z) => blob(x, z, 2.3, c => Object.assign(c, { h: 1.2, t: 'lane', solid: false })), s);
 blob(7.6, 526.6, 5.4, (c, i, j) => { if (c.t !== 'lane') { const d = Math.hypot(i + .5 - 7.6, j + .5 - 526.6); Object.assign(c, d < 2.7 ? { h: 1.5, t: 'field', solid: true } : { h: -.6, t: 'bed', solid: true }); } }); // the last dry bit of somebody's field
 for (const [x, z, a] of FORDS) for (let s = -13; s <= 13; s += .4) blob(x + Math.cos(a) * s + Math.sin(s * .5) * .5, z + Math.sin(a) * s, 1.75, (c, i, j) => { if (c.t === 'lane') Object.assign(c, { h: .55 }); else if (c.t !== 'sea' && c.t !== 'bed') Object.assign(c, { h: -.6, t: 'bed', solid: true }); });
-fill(4, 620, 60, 632, 1, 'field', true); fill(4, 632, 60, 637, 1, 'cobble'); fill(4, 638, 60, 639, .8, 'field', true); fill(4, 640, 60, 641, .3, 'field', true); fill(4, 628, 9, 631, -.8, 'bed', true); fill(4, 632, 9, 637, 1.15, 'pier'); fill(4, 631, 9, 631, 1.7, 'wall', true); fill(4, 638, 9, 638, 1.7, 'wall', true); fill(4, 639, 9, 641, -.8, 'bed', true);
+fill(4, 620, 60, 632, 1, 'field', true); fill(4, 632, 60, 637, 1, 'cobble'); fill(4, 638, 60, 639, .8, 'field', true); fill(4, 640, 60, 641, .3, 'field', true); fill(4, 628, 9, 631, -.8, 'bed', true); fill(4, 632, 9, 637, 1.15, 'pier'); fill(0, 620, 3, 631, 1.35, 'field', true); fill(0, 632, 3, 637, 1.15, 'lane'); fill(0, 638, 3, 641, 1.25, 'field', true); fill(4, 631, 9, 631, 1.7, 'wall', true); fill(4, 638, 9, 638, 1.7, 'wall', true); fill(4, 639, 9, 641, -.8, 'bed', true);
 fill(41, 634, 57, 641, 1.2, 'field'); fill(41, 632, 57, 633, 1.2, 'field', true); fill(47, 634, 51, 641, 1.2, 'cause'); fill(41, 642, 57, 642, 1.9, 'wall', true); fill(41, 638, 41, 642, 1.9, 'wall', true); fill(58, 632, 58, 642, 1.9, 'wall', true); fill(4, 642, 40, 642, -.2, 'field', true);
 fill(8, 686, 17, 694, 7, 'boards'); fill(7, 685, 18, 685, 7, 'pave', true); fill(7, 685, 7, 695, 7, 'pave', true);   // his cottage
 fill(8, 706, 21, 723, 3, 'flag2'); fill(12, 706, 17, 709, 3.4, 'flag2'); fill(7, 705, 22, 705, 3, 'pave', true); fill(7, 705, 7, 724, 3, 'pave', true); // his church
@@ -126,7 +127,7 @@ fill(8, 838, 22, 855, 1, 'flag2'); fill(7, 837, 7, 855, 1, 'pave', true); fill(8
 // the roof
 fill(6, 868, 35, 899, 14, 'leads'); for (const q of [[6, 868, 35, 868], [6, 899, 35, 899], [6, 868, 6, 899], [35, 868, 35, 899]]) fill(...q, 14.8, 'wall', true); fill(8, 869, 12, 871, 14, 'leads', true); fill(13, 878, 15, 880, 14.5, 'desk'); for (const q of [[5, 867, 36, 867], [5, 900, 36, 900], [5, 867, 5, 900], [36, 867, 36, 900]]) fill(...q, 14.8, 'air', true); // and then nothing, for a very long way
 // the lift shaft, from the first floor to the seventh. A ledge on every floor, and whatever is floating in the middle
-fill(7, 1539, 7, 1552, 0, 'pave', true); fill(8, 1539, 29, 1539, 0, 'pave', true); fill(16, 1542, 18, 1545, 1, 'lino'); fill(8, 1542, 9, 1546, 4, 'lino'); fill(8, 1540, 13, 1541, 7, 'lino'); fill(14, 1540, 18, 1541, 10, 'lino'); fill(8, 1547, 9, 1551, 13, 'lino'); fill(19, 1540, 23, 1541, 16, 'lino'); fill(24, 1540, 28, 1541, 19, 'lino');
+fill(7, 1539, 7, 1552, 0, 'pave', true); fill(8, 1539, 29, 1539, 0, 'pave', true); fill(16, 1542, 18, 1545, 1, 'floor'); fill(8, 1542, 9, 1546, 4, 'floor'); fill(8, 1540, 13, 1541, 7, 'floor'); fill(14, 1540, 18, 1541, 10, 'floor'); fill(8, 1547, 9, 1551, 13, 'floor'); fill(19, 1540, 23, 1541, 16, 'floor'); fill(24, 1540, 28, 1541, 19, 'floor'); // each of them only a shelf, so that you can see what's underneath
 // the science floor. Dry lino, and the places where it isn't: [z0, z1]
 export const WET = { a: [1601, 1607], r1: [1591, 1593], r2: [1586, 1588], r3: [1581, 1583], b: [1569, 1576] }, SHUT = 1596;
 fill(8, 1564, 15, 1611, .4, 'lino'); fill(7, 1563, 7, 1612, 0, 'pave', true); fill(8, 1563, 16, 1563, 0, 'pave', true); for (const k in WET) fill(8, WET[k][0], 15, WET[k][1], 0, 'lino'); fill(11, 1572, 12, 1573, .4, 'lino');
@@ -185,19 +186,19 @@ export const LIGHTS = {
 
 export const LEVEL = {
   light2: { x: 13, z: 205.4 },
-  dock: { x0: 20, z0: 27, x1: 25, z1: 33 }, well: { x: 11.5, z: 163.5, r: 6.9, x0: 7, z0: 156, x1: 18, z1: 170 },
+  dock: { x0: 20, z0: 27, x1: 26, z1: 33 }, well: { x: 11.5, z: 163.5, r: 6.9, x0: 7, z0: 156, x1: 18, z1: 170 },
   causeway: { z0: 8, z1: 24 }, lighthouse: { x: 13, z: 3.6, r: 1.7 }, church: { x: 8, y: 3, z: 92 },
   sweep: { x: 12.5, z: 186.5, r: 1.9 }, arm: { x: 31.5, z: 163.5, y: 7 },
   crates: [
     { x: 11, z: 127, set: 'church' }, { x: 31, z: 97, set: 'tow' }, { x: 44, z: 75, set: 'cart' }, { x: 45, z: 75, set: 'cart' },
-    { x: 30, z: 41, set: 'street' }, { x: 24, z: 28, set: 'dock' }, { x: 23, z: 31, set: 'dock' }, { x: 21, z: 30, set: 'dock' },
+    { x: 30, z: 41, set: 'street' }, { x: 23, z: 30, set: 'dock' }, { x: 22, z: 29, set: 'dock' }, { x: 21, z: 29, set: 'dock' },
     { x: 11, z: 160, set: 'well' }, { x: 7, z: 335, set: 'shaft' }, { x: 10, z: 335, set: 'shaft' }, { x: 26, z: 334, set: 'shade' },
   ],
   // [x, z, kind]: each blocks its own tile
   props: [
     // city
     [18, 91, 'angel'], [15, 88, 'lamp'], [22, 96, 'lamp'], [22, 87, 'bench'], [14, 97, 'bench'], [28, 88, 'lamp'], [33, 93, 'lamp'], [47, 93, 'lamp'], [42, 86, 'lamp'], [47, 79, 'lamp'], [42, 71, 'lamp'], [47, 66, 'lamp'], [39, 63, 'lamp'], [28, 63, 'lamp'],
-    [35, 97, 'rubble'], [40, 95, 'rubble'], [30, 95, 'nets'], [47, 84, 'nets'],
+    [35, 97, 'rubble'], [36, 95, 'rubble'], [30, 95, 'nets'], [47, 84, 'nets'],
     [42, 75, 'rubble'], [46, 75, 'rubble'], [47, 75, 'barrels'], [44, 74, 'rubble'],
     // harbour
     [29, 38, 'rubble'], [30, 38, 'rubble'], [31, 38, 'rubble'], [28, 39, 'rubble'],
@@ -234,7 +235,7 @@ export const LEVEL = {
     [36, 77, 5, 4, 6.6, 0x4b5a5c, 'flat'], [35, 71, 6, 5, 7, 0x5a4a45, 'gable'], [36, 66, 5, 4, 5.6, 0x51605c, 'flat'],
     [17, 49, 7, 4, 4.8, 0x6b5148, 'gable'], [18, 54, 6, 3, 3.6, 0x51605c, 'flat'],
     [16, 45, 6, 3, 4.2, 0x5a4a45, 'gable'], [23, 45, 3, 2, 5.2, 0x4b5a5c, 'flat'], [22, 41, 5, 4, 5.6, 0x6b5148, 'gable'], [22, 37, 5, 4, 4.4, 0x51605c, 'flat'],
-    [20, 22, 5, 3, 3.2, 0x5b4640, 'gable'], [11, 25, 2, 4, 2.4, 0x55615f, 'gable'],
+    [20, 22, 5, 5, 3.2, 0x5b4640, 'gable'], [11, 25, 2, 4, 2.4, 0x55615f, 'gable'],
   ],
   // the fronts of the street, standing in it: they have doors down there
   fronts: [[21, 232, 5, 5, 2.5, 0x6b5148, 'gable'], [14, 232, 6, 4.4, 1.9, 0x51605c, 'gable'], [26, 233, 3, 4, 3.1, 0x5a4a45, 'flat'], [14, 215.5, 6, 5, 2.2, 0x5a4a45, 'gable'], [20, 215.5, 5, 5, 3.6, 0x4b5a5c, 'flat'], [25, 215.5, 6, 5, 2.6, 0x6b5148, 'gable'], [31.2, 215.5, 6, 5, 1.8, 0x51605c, 'gable']],
@@ -242,11 +243,12 @@ export const LEVEL = {
     [24, 250, 4, 6, .5, 0x5a4a45, 'gable'], [23, 259, 5, 4, -.3, 0x51605c, 'gable'], [39, 262, 4, 4, -.8, 0x6b5148, 'gable'], [39, 250, 4, 5, -1, 0x4b5a5c, 'gable'], [16, 250, 4, 4, .2, 0x6b5148, 'gable'], [49, 212, 4, 5, .4, 0x51605c, 'gable'], [50, 223, 4, 4, -.3, 0x5a4a45, 'gable'], [37, 211, 3, 4, .2, 0x6b5148, 'gable'], [30, 199, 5, 4, .6, 0x51605c, 'gable'], [39, 230, 4, 4, -.9, 0x5a4a45, 'gable'], [1, 246, 4, 5, .4, 0x51605c, 'gable'], [20, 251, 3, 3, -.6, 0x4b5a5c, 'flat'],
     [53, 286, 4, 5, 1.5, 0x5a4a45, 'gable'], [35, 288, 4, 4, .7, 0x51605c, 'gable'], [52, 276, 4, 4, .5, 0x6b5148, 'gable'], [37, 279, 3, 4, .3, 0x4b5a5c, 'flat'], [55, 266, 4, 4, .1, 0x5a4a45, 'gable'],
     [30, 18, 4, 4, 2.4, 0x5a4a45, 'gable'], [25, 14, 3, 4, 1.4, 0x4b5a5c, 'flat'], [36, 19, 4, 3, 3.4, 0x51605c, 'flat'], [23, 7, 4, 3, .5, 0x6b5148, 'gable'], [31, 9, 4, 4, 1.6, 0x51605c, 'gable'],
-    [38, 40, 3, 4, .6, 0x5a4a45, 'gable'], [3, 26, 4, 4, 1.2, 0x5a4a45, 'gable'], [5, 15, 3, 3, .3, 0x4b5a5c, 'gable'], [11, 41, 4, 4, 2.6, 0x51605c, 'gable'], [5, 48, 4, 5, 1.8, 0x6b5148, 'gable'], [4, 36, 4, 4, .2, 0x4b5a5c, 'gable'],
+    [38, 40, 3, 4, .6, 0x5a4a45, 'gable'], [3, 21, 4, 4, 1.2, 0x5a4a45, 'gable'], [5, 15, 3, 3, .3, 0x4b5a5c, 'gable'], [11, 41, 4, 4, 2.6, 0x51605c, 'gable'], [5, 48, 4, 5, 1.8, 0x6b5148, 'gable'], [4, 36, 4, 4, .2, 0x4b5a5c, 'gable'],
     [52, 66, 4, 4, .8, 0x5a4a45, 'gable'], [51, 80, 4, 5, 1.6, 0x51605c, 'gable'], [53, 92, 4, 4, .4, 0x6b5148, 'gable'], [30, 103, 5, 4, .5, 0x5a4a45, 'gable'], [18, 104, 4, 4, 1, 0x4b5a5c, 'gable'], [41, 103, 4, 4, .2, 0x51605c, 'gable'], [12, 66, 5, 5, 1.6, 0x51605c, 'gable'], [18, 70, 4, 4, .6, 0x6b5148, 'gable'],
   ],
 };
 for (let z = 322; z <= 341; z++) for (let x = 23; x <= 43; x++) { const a = Math.atan2(z - 331, x - 33) * 180 / Math.PI, r = Math.hypot(x - 33, z - 331); if (r > 2.4 && a > 34 && a < 70) cell(x, z).wallCell = cell(x, z).solid = r <= 10.2; }
 for (let z = 178; z <= 194; z++) for (let x = 4; x <= 20; x++) { const a = Math.atan2(z - 186, x - 12) * 180 / Math.PI, r = Math.hypot(x - 12, z - 186); if (r > 1.6 && a > 40 && a < 66) cell(x, z).wallCell = cell(x, z).solid = r <= 7.6; }
 for (const [a, b, c, d] of LEVEL.blocks) for (let x = a; x <= c; x++) for (let z = b; z <= d; z++) cell(x, z).solid = true;
+cell(39, 93).solid = false; // round the end of the sandbags
 for (const [x, z, w, d] of LEVEL.buildings) for (let i = x; i < x + w; i++) for (let j = z; j < z + d; j++) cell(i, j).solid = true;

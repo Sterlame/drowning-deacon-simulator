@@ -1,10 +1,10 @@
 // Chapter three: Bartholomew. The drive, the four windows, the village, and the walls. Words in story3.js, places in valley.js.
-import * as Y from './story3.js';
-import { cell, LANE, SPURS, TURNINGS, FORDS, STREWN } from './level.js';
-import { CANDLES } from './valley.js';
-import { SHOTS } from './films.js';
-import { clock } from './ink.js';
-import { person, pose, kit } from './scene.js';
+import * as Y from './story3.js?v=20261231';
+import { cell, LANE, SPURS, TURNINGS, FORDS, STREWN } from './level.js?v=20261231';
+import { CANDLES } from './valley.js?v=20261231';
+import { SHOTS } from './films.js?v=20261231';
+import { clock } from './ink.js?v=20261231';
+import { person, pose, kit } from './scene.js?v=20261231';
 import { Group } from '../vendor/three.min.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
@@ -24,7 +24,7 @@ export function chapter3({ who, S, P, view, audio, fx, hero, say, talk, filmed, 
     if (car) return; V.paint(); const inner = new Group(); V.car(inner, 0x5a6a5c); car = new Group(); car.add(kit.bake(inner)); view.S.add(car); parked = new Group(); { const q = new Group(); V.car(q, 0x5a6a5c, { off: 1 }); parked.add(kit.bake(q)); } parked.position.set(6.2, 1.15, 634.4); parked.rotation.y = 1.57; view.S.add(parked);
     cone = kit.headlights(); car.add(cone);
     for (const [id, c] of [['farmer', 0x5a4a34], ['mum', 0x4a5a7a], ['harold', 0x6a5a4a]]) { const q = new Group(); V.car(q, c); const g = new Group(); g.add(kit.bake(q), kit.headlights()); view.S.add(g); others[id] = g; if (id === 'farmer') { const t = new Group(); mesh(box(1.3, .9, 2.6), 0x4a4034, K.wood, 0, .85, -2.9, t); for (let i = 0; i < 6; i++) mesh(kit.ball(.3, 7, 5), 0xb8b0a0, K.cloth, (i % 2 - .5) * .6, 1.4, -2.1 - (i >> 1) * .75, t); g.add(kit.bake(t)); } }
-    for (let i = 0; i < 7; i++) { const g = new Group(); g.wings = []; mesh(kit.slab(.1, .14, .12, .3, .24), [0xf0d040, 0xe8e0c0, 0xf0d040, 0x9ac070][i % 4], K.glow, 0, 0, 0, g, .7); for (const s of [-1, 1]) { const w = new Group(); mesh(box(.26, .02, .16), [0xf0d040, 0xe8e0c0, 0xf0d040, 0x9ac070][i % 4], K.glow, s * .15, .06, 0, w, .6); g.add(w); g.wings.push(w); } g.visible = false; view.S.add(g); birds.push(g); }
+    for (let i = 0; i < 2; i++) { const g = new Group(); g.wings = []; mesh(kit.slab(.1, .14, .12, .3, .24), [0xf0d040, 0xe8e0c0, 0xf0d040, 0x9ac070][i % 4], K.glow, 0, 0, 0, g, .7); for (const s of [-1, 1]) { const w = new Group(); mesh(box(.26, .02, .16), [0xf0d040, 0xe8e0c0, 0xf0d040, 0x9ac070][i % 4], K.glow, s * .15, .06, 0, w, .6); g.add(w); g.wings.push(w); } g.visible = false; view.S.add(g); birds.push(g); }
     mesh(kit.slab(.03, .1, .34, .006, .008), 0xb8b0a0, K.glow, 0, 0, 0, plume, .5); mesh(kit.slab(.1, .012, .16, .006, .004), 0xb8b0a0, K.glow, 0, .34, 0, plume, .5); mesh(box(.006, .5, .006), 0x8a8070, 0, 0, .1, .004, plume); plume.visible = false; view.S.add(plume);
     CANDLES.forEach(([x, y, z]) => { const f = mesh(kit.slab(.05, .01, .17, .05, .01), 0xffd890, K.glow, x, y - .02, z, view.S, 3.2); f.visible = false; flames.push(f); });
     { const g = person('pcb'); pose(g, 'pcb'); view.S.add(g); others.pc = g; } ghost = person('barth'); view.S.add(ghost);
@@ -53,7 +53,7 @@ export function chapter3({ who, S, P, view, audio, fx, hero, say, talk, filmed, 
     if (ford && depth > .12) { const f = FORDS.reduce((a, b) => Math.hypot(a[0] - c.x, a[1] - c.z) < Math.hypot(b[0] - c.x, b[1] - c.z) ? a : b); if ((C.wake = (C.wake || 0) - dt) < 0 && Math.abs(v) > 1) { C.wake = .13; view.burst(c.x + Math.sin(c.a) * 1.2, S.sea, c.z + Math.cos(c.a) * 1.2, 5, .9); } if (depth > .45) { C.tilt += dt * 1.6; c.x += Math.cos(f[2]) * dt * 2.2 * C.tilt; c.z += Math.sin(f[2]) * dt * 2.2 * C.tilt; if (C.tilt > .75) { swept(); return; } } if (Math.abs(c.v) < .5 && C.stall <= 0 && !C.cough) { C.cough = 1; C.stall = 1.3; fx.play('groan', 0, .4); } } else { C.tilt = Math.max(0, C.tilt - dt * 2); C.cough = 0; }
     c.y += ((g.t === 'lane' ? g.h : .5) - c.y) * Math.min(1, dt * 9); P.x = c.x; P.z = c.z; P.y = c.y; P.face = c.a; fx.engine(C.stall > 0 ? 0 : .5 + Math.min(.5, Math.abs(c.v) * .08), .8 + Math.abs(c.v) * .11);
     const i = idx(), [mx, mz] = middle(c.x, c.z, MAIN), astray = Math.hypot(c.x - mx, c.z - mz) > 2; if (astray) { lost(); if (C.stop) return; } if (!astray && i > C.safe && !FORDS.some(f => Math.hypot(f[0] - c.x, f[1] - c.z) < 3.4)) C.safe = i;
-    for (const [id, k] of MEET) if (!S.met[id]) { const o = others[id]; if (Math.hypot(c.x - o.at[0], c.z - o.at[1]) < 3.6) { c.v = 0; fx.engine(.25, .7); fx.play('squeal', 0, .3); talk(id, () => { S.met[id] = 1; C.check = MEET.findIndex(q => q[0] === id) + 1; o.go = 1; fx.play('car', -.3, .7); quest(); save(); }); return; } break; }
+    for (const [id, k] of MEET) if (!S.met[id]) { const o = others[id]; if (Math.hypot(c.x - o.at[0], c.z - o.at[1]) < (id === 'farmer' ? 4.2 : 3.6)) { c.v = 0; fx.engine(.25, .7); fx.play('squeal', 0, .3); talk(id, () => { S.met[id] = 1; C.check = Math.max(C.check, MEET.findIndex(q => q[0] === id) + 1); o.go = 1; fx.play('car', -.3, .7); quest(); save(); }); return; } }
     if (!S.met.barth && S.met.harold && !astray && i >= GHOST && !FORDS.some(f => Math.hypot(f[0] - c.x, f[1] - c.z) < 3.8)) { S.met.barth = 1; c.v = 0; const f = [Math.sin(c.a), Math.cos(c.a)]; C.ghost = { t: 0, x: c.x + f[0] * 6.4 - f[1] * -3.4, z: c.z + f[1] * 6.4 + f[0] * -3.4, dx: -f[1], dz: f[0] }; fx.play('groan', 0, .35); return; }
     if (c.z > 607.5 && S.met.pc && !astray) arrive();
   }
@@ -71,11 +71,11 @@ export function chapter3({ who, S, P, view, audio, fx, hero, say, talk, filmed, 
   function arrive() { C.car.v = 0; fx.engine(0, 1); S.mode = 'fade'; S.dark = 1; wait(1100, () => { walkIn(); S.dark = 0; S.mode = 'play'; say(Y.BRIDGE); save(); }); }
   function walkIn(at = AT[5]) { C.check = Math.max(C.check, 5); C.drive = 0; S.sea = .1; S.surge = 0; view.paint.load(); view.setArea('village'); audio.place('village'); place(at, 1.57); snap(); quest(); }
 
-  function flying(dt) { const c = C.car, [fx0, fz0] = LANE[17], d = Math.hypot(c.x - fx0, c.z - fz0); if ((C.fly = (C.fly || 0) - dt) < 0 && d < 15 && S.met.harold && c.z > 577) { C.fly = 4.6; C.flock = 0; fx.play('song', 0, .8); C.from = [c.x, c.z]; } if (C.flock === null) return; C.flock += dt; if (C.flock > .6 && C.flock - dt <= .6) fx.play('song', -.3, .9); }
+  function flying(dt) { const c = C.car, [fx0, fz0] = LANE[17], d = Math.hypot(c.x - fx0, c.z - fz0); if (!C.fly && d < 15 && S.met.harold && c.z > 577) { C.fly = 1; C.flock = 0; fx.play('song', 0, .8); C.from = [c.x, c.z]; } if (C.flock === null) return; C.flock += dt; if (C.flock > .6 && C.flock - dt <= .6) fx.play('song', -.3, .9); }
   function flutter() { const on = C.flock !== null && C.drive && view.area() === 'valley' && C.from; birds.forEach((b, i) => { const t = on ? (C.flock || 0) - i * .17 : -1; b.visible = t > 0 && t < 3.6; if (!b.visible) return; const [x0, z0] = C.from, P1 = LANE[17], P2 = LANE[18], P3 = LANE[19], s = t * 6.4; let L = [[x0, z0], ...(z0 < P1[1] - 1 ? [P1] : []), P2, P3, LANE[20]], x = x0, z = z0, a = 0, r = s; for (let k = 0; k < L.length - 1; k++) { const [p, q] = L[k], [u, v] = L[k + 1], D = Math.hypot(u - p, v - q); a = Math.atan2(u - p, v - q); if (r <= D || k === L.length - 2) { x = p + (u - p) * r / D; z = q + (v - q) * r / D; break; } r -= D; } b.position.set(x + Math.sin(i * 2.3) * .9, 2.9 + Math.sin(t * 5 + i) * .25 + (i % 3) * .3, z + Math.cos(i * 1.7) * .9); b.rotation.y = a; b.wings.forEach((w, k) => { w.rotation.z = (k ? -1 : 1) * Math.sin(t * 26 + i) * .9; }); }); }
 
   // ---------- on foot
-  const SOLID = [[56.2, 639.9, 56.6, 640.1], [4.6, 633.6, 7.8, 635.2], [41, 632.4, 42, 634], [30.4, 637, 32, 637.4], [42.7, 636.1, 43.4, 636.7], [44.2, 638.3, 45, 638.9], [43, 640.1, 43.8, 640.7], [45.5, 635.7, 46.1, 636.3], [52.7, 635.9, 53.3, 636.5], [54.5, 637.7, 55.1, 638.3], [53.3, 639.9, 53.9, 640.5], [55.9, 636.3, 56.5, 636.9], [47.2, 632, 50.8, 634.2],
+  const SOLID = [[0, 631, 3.4, 639], [56.2, 639.9, 56.6, 640.1], [4.6, 633.6, 7.8, 635.2], [41, 632.4, 42, 634], [30.4, 637, 32, 637.4], [42.7, 636.1, 43.4, 636.7], [44.2, 638.3, 45, 638.9], [43, 640.1, 43.8, 640.7], [45.5, 635.7, 46.1, 636.3], [52.7, 635.9, 53.3, 636.5], [54.5, 637.7, 55.1, 638.3], [53.3, 639.9, 53.9, 640.5], [55.9, 636.3, 56.5, 636.9], [47.2, 632, 50.8, 634.2],
     [11.8, 689.9, 13.4, 690.9], [11.4, 691.2, 12, 691.8], [8, 691.4, 9.6, 693.8], [9, 686, 11.4, 686.6], [13.1, 686, 14.3, 686.9], [8, 706, 9.7, 718], [11.7, 712.3, 15.1, 712.9], [11.7, 714.1, 15.1, 714.7], [11.7, 715.9, 15.1, 716.5], [11.7, 717.7, 15.1, 718.3], [16.7, 712.3, 20.1, 712.9], [16.7, 714.1, 20.1, 714.7], [16.7, 715.9, 20.1, 716.5], [16.7, 717.7, 20.1, 718.3], [13.4, 706.9, 15.8, 707.9]];
   const hit = (x, z) => SOLID.some(([a, b, c, d]) => Math.hypot(x - clamp(x, a, c), z - clamp(z, b, d)) < .24), block = (x, z) => z > 618 && hit(x, z) && !hit(P.x, P.z);
   const look = (id, x, z, label = 'Look', r = 1.5) => ({ x, z, r, label, go: () => say(Y.LOOK[id]) });
@@ -146,8 +146,8 @@ export function chapter3({ who, S, P, view, audio, fx, hero, say, talk, filmed, 
 
   // ---------- every frame
   function step(dt) {
-    const a = view.area(); if (C.drive) { flying(dt); drive(dt); const g = goal(); if (g !== C.goal) { C.goal = g; quest(); } return; }
-    if (a === 'village') { if (S.met.read) { C.water = Math.min(1, C.water + dt / 24); S.sea = .1 + C.water * 1.16; S.surge = .4; } else S.sea = .1 + Math.sin(C.t += dt) * .03; if (!S.met.read && S.heard.singing) S.met.sung = 1; if (!S.met.read && (C.bird = (C.bird || 0) - dt) < 0 && P.x > 18) { C.bird = .25 + Math.random() * .7; fx.play('song', Math.random() * 1.6 - .8, clamp((P.x - 16) / 24, .1, 1)); } }
+    const a = view.area(); if (a === 'village' && !S.met.read && P.x < 4.1 && !S.met.back3 && !S.busy) { S.met.back3 = 1; say(Y.BACK3); } if (C.drive) { flying(dt); drive(dt); const g = goal(); if (g !== C.goal) { C.goal = g; quest(); } return; }
+    if (a === 'village') { if (S.met.read) { C.water = Math.min(1, C.water + dt / 24); S.sea = .1 + C.water * 1.16; S.surge = .4; } else S.sea = .1 + Math.sin(C.t += dt) * .03; if (!S.met.read && S.heard.singing) S.met.sung = 1; if (!S.met.read && (C.bird = (C.bird || 0) - dt) < 0 && P.x > 18) { C.bird = 5 + Math.random() * 7; fx.play('song', Math.random() * 1.6 - .8, clamp((P.x - 16) / 24, .1, .7)); } }
     if (a === 'gold') { if (C.cue > 0 && (C.cue -= dt) <= 0) beckon(C.at + 1); if (C.gust > 0) gusting(dt); else if (C.next && near(STAND[C.next][0], STAND[C.next][1]) < STAND[C.next][2] && !S.busy) reach(C.next); fx.sing(S.met.read || S.met.gold ? 0 : C.voices, C.at > 1 ? .5 : 0); if (S.met.read) follows(dt); } else if (C.hum !== a) { fx.sing(0); } C.hum = a;
     const g = goal(); if (g !== C.goal) { C.goal = g; quest(); }
   }
@@ -165,7 +165,7 @@ export function chapter3({ who, S, P, view, audio, fx, hero, say, talk, filmed, 
   }
   let dimmed = 0; const setSetDim = v => { if (v < .99) { dimmed = 1; if (S.mode === 'play') setSet({ dim: v }); } else if (dimmed) { dimmed = 0; if (S.mode === 'play') setSet(null); } };
   const beam = () => { if (!car?.visible) return null; const c = C.car, f = [Math.sin(c.a), Math.cos(c.a)], k = C.ghost ? .2 : 1; return { p: [c.x + f[0] * 1.5, c.y + 1.25, c.z + f[1] * 1.5], t: [c.x + f[0] * 11, c.y - .2, c.z + f[1] * 11], i: 5.4 * k, a: .52, d: 19 }; };
-  function prep(name) { make(); C.film = name || ''; C.ft = 0; }
+  function prep(name) { make(); if (name && !C.film) C.was0 = { ...C.car }; if (!name && C.was0) { Object.assign(C.car, C.was0, { v: 0 }); C.was0 = null; if (C.drive) { P.x = C.car.x; P.z = C.car.z; P.face = C.car.a; } } C.film = name || ''; C.ft = 0; } // the films borrow the car, and they've got to put it back
   const goal = () => S.met.read ? Y.GOAL.out : C.check >= 6 && view.area() === 'gold' ? (S.met.gold ? Y.GOAL.wall : C.at < 0 ? Y.GOAL.dark : C.next ? Y.GOAL.further : C.at === 2 && !S.met.gone ? Y.GOAL.corner : '') : C.check >= 5 ? (P.x > 17 || view.area() !== 'village' ? Y.GOAL.church : Y.GOAL.foot) : Y.GOAL.drive;
   function restore(d) {
     make(); C.check = clamp(d.check | 0, 0, 7); Object.assign(C, { film: '', stall: 0, tilt: 0, ghost: null, t: 0, goal: '', water: 0, stop: 0, see: null, flock: null, from: null, fly: 0, lit: [0, 0, 0, 0], burn: [0, 0, 0, 0], spill: 0, voices: 0, sour: 0, gust: 0, out: 0, lamp: 1, at: -1, next: 0, open: 0, gone: 0, was: null, walked: 0 }); plume.visible = false; U = J = B = null; hero.visible = true; view.setWall(null); view.paint.reset(); fx.sing(0); V.roof && (V.roof.visible = false); R = C.read = null; document.body.classList.remove('walls'); for (const k in others) others[k].go = 0; fx.engine(0, 1); black(0);

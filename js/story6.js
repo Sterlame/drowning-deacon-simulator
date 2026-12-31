@@ -43,7 +43,7 @@ export const TALK = {
   ],
   // ---------- the yard
   pryce6: [
-    ['pryce', 'That’s everybody I had left. I let the others out through the gate an hour ago.'], { unless: 'late', goto: 'ok' }, ['pryce', 'Where’s the boy from number three?'], { wait: 2 }, ['inner', 'Nobody answered him. He looked at each of us in turn, and then he looked back at the hatch.'], { label: 'ok' },
+    ['pryce', 'That’s everybody I had left. I let the others out through the gate an hour ago.'], { unless: 'late', goto: 'ok' }, ['pryce', 'Where’s the boy from number four?'], { wait: 2 }, ['inner', 'Nobody answered him. He looked at each of us in turn, and then he looked back at the hatch.'], { label: 'ok' },
     ['priest', 'I thought that you’d gone home.'], ['pryce', 'I did go home. My wife asked me who was looking after the prisoners, and I told her that nobody was. She didn’t say anything. She went and got my coat.'],
     ['pryce', 'There’s a bus. It belongs to some people who are building something, up in the mountains. They’ll take anybody who can work, and they’ve got food.'],
     { choices: [['What are they building?', 'a'], ['Do we have to go?', 'b'], ['Thank you for coming back.', 'c']] },
@@ -69,7 +69,7 @@ export const TALK = {
   lad62: [['lad', 'They’ve got custard.'], ['priest', 'Have you had any soup?'], ['lad', 'I’ve had two. Are we staying here?'], ['priest', 'For tonight.'], ['lad', 'I want to stay. Nobody’s asked me what I did.']],
   gap62: [['inner', 'Somebody had laid one place too many at our table. None of us said anything about it, and none of us sat there.']],
   matt6: [
-    ['matt', 'I can feel my feet. They hurt.'], ['priest', 'That means that they’re getting better.'], ['matt', 'Yesterday I was sharing a crust with two other men. Then a girl asked me just now if I’d like any more bread, and I couldn’t answer her.'],
+    ['matt', 'I can feel my feet. They hurt.'], ['priest', 'That means that they’re getting better.'], ['matt', 'Yesterday I was sharing a crust with two other men. Then just now a girl asked me if I’d like any more bread, and I couldn’t answer her.'],
     { choices: [['Do you think that God did this?', 'a'], ['We came here in chains, Matthew.', 'b'], ['Eat slowly.', 'c']] },
     { label: 'a' }, ['matt', 'I think that some people got up this morning and peeled a lot of potatoes.'], ['priest', 'That might be the same thing.'], ['matt', 'It might.'], { goto: 'z' }, { label: 'b' }, ['matt', 'We did. And then they took them off us, and gave us our supper. I’m too tired to be suspicious of it.'], { goto: 'z' }, { label: 'c' }, ['matt', 'I am eating slowly. I want it to last.'],
     { label: 'z' }, ['matt', 'You’ve been all over the city, asking every one of us what we believe in. Did any of it help you?'], ['priest', 'No.'], ['matt', 'And now?'], ['priest', 'Now I’ve had two bowls of soup, and I feel like a person again. I don’t know what that means.'], ['matt', 'It means that you were hungry.'], { wait: 1.6 }, ['inner', 'Then somebody banged on a table, and everybody who worked there got to their feet.'],
@@ -77,7 +77,7 @@ export const TALK = {
   // ---------- John
   john1: [
     ['herald', 'Would you all stand up, please, if you’re able to? The prophet’s here.'], ['inner', 'He came in out of the rain with a hood over his face. He had a stick, and a long white beard. He took the hood down slowly, so that all of us could see him do it.'],
-    ['john0', 'Sit down, please. Eat. You’ve had a terrible night.'], { wait: 1.8 }, ['inner', 'We all sat down. The girl with the ladle was still holding it. She’d forgotten to put it back.'], ['john0', 'I’m not going to make a speech. I only want to know if everybody’s had enough.'], { wait: 2.6 }, ['inner', 'Matthew had stopped eating. He’d got his spoon halfway up, and he was looking at it.'], { wait: 2.2 }, ['matt', 'I know that voice.'], { wait: 1.4 }, ['inner', 'So did I. There were seven of us who’d trained together. For four years I’d sat next to that voice at breakfast.'], ['matt', 'That’s **John**. That’s our John.'], ['priest', 'Keep your voice down.'],
+    ['john0', 'Sit down, please. Eat. You’ve had a terrible night.'], { wait: 1.8 }, ['inner', 'We all sat down. The girl with the ladle was still holding it. She’d forgotten to put it back.'], ['john0', 'I’m not going to make a speech. I only want to know if everybody’s had enough.'], { wait: 2.6 }, ['inner', 'Matthew had stopped eating. He’d got his spoon halfway up, and he was looking at it.'], { wait: 2.2 }, ['matt', 'I know that voice.'], { wait: 1.4 }, ['inner', 'So did I. There were seven of us who’d trained together. For six years I’d sat next to that voice at breakfast.'], ['matt', 'That’s **John**. That’s our John.'], ['priest', 'Keep your voice down.'],
     ['john', 'A lot of you have come here tonight from a prison. I expect that some of you are thinking you don’t deserve to be here.'], ['john', 'So I’m going to tell you what I did when I was twenty-three. And then you can decide whether I deserve to be here, either.'],
   ],
   // ---------- and after he's told it

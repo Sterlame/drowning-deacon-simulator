@@ -30,7 +30,7 @@ h1,h2{font-family:Pixelify,Jersey,monospace;font-weight:600;line-height:.95;marg
 #quest{display:block;font:600 21px/1 Pixelify,Jersey,monospace;font-variant-ligatures:none;color:var(--gold)}#todo{font-size:19px;line-height:1.1;margin-top:5px;color:var(--bone);opacity:.8}
 #menuB{position:fixed;right:12px;top:max(10px,env(safe-area-inset-top));padding:4px 14px;font-size:19px;min-height:44px}
 #narr{position:fixed;left:50%;top:128px;transform:translateX(-50%);width:min(90vw,27em);text-align:center;font-size:clamp(23px,5.8vw,28px);line-height:1.08;opacity:0;transition:opacity .4s steps(4);pointer-events:none;text-wrap:balance}#narr[data-who]:not([data-who=""])::before{content:attr(data-who);display:block;font-size:.68em;color:var(--gold);margin-bottom:3px}#narr.on{opacity:1;pointer-events:auto;cursor:pointer}.yet{opacity:0}#narr.done::after{content:"";display:block;width:0;margin:7px auto 0;border:7px solid transparent;border-top-color:var(--gold);border-bottom:0;animation:wait 1.1s steps(2) infinite}@keyframes wait{50%{opacity:.15}}
-#act{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(52px,env(safe-area-inset-bottom));min-width:112px;min-height:64px;font-size:25px}
+#act{touch-action:none;-webkit-touch-callout:none;position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(52px,env(safe-area-inset-bottom));min-width:112px;min-height:64px;font-size:25px}
 #stick{position:fixed;width:108px;height:108px;margin:-54px;border:4px solid rgba(240,226,192,.35);border-radius:50%;opacity:0;pointer-events:none}#stick.on{opacity:1}#stick i{position:absolute;inset:29px;border-radius:50%;background:rgba(237,169,74,.85)}
 #talk{position:fixed;inset:auto 0 0;cursor:pointer;padding:0 8px max(8px,env(safe-area-inset-bottom))}
 #talk::before{content:"";position:fixed;inset:45% 0 0;background:linear-gradient(transparent,rgba(5,7,15,.85) 55%);pointer-events:none}
@@ -84,3 +84,13 @@ body.oil::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;
 body[data-with=keys] #act:not(.self)::after{content:'E';display:inline-block;margin-left:12px;padding:0 9px;font-size:.78em;line-height:1.35;color:#ffd9c0;background:#7a2420;vertical-align:2px}
 body[data-with=keys] #choices{counter-reset:c}body[data-with=keys] #choices button{counter-increment:c}body[data-with=keys] #choices button::before{content:counter(c);color:var(--gold);margin-right:14px}
 #choices button:focus-visible,#pair button:focus-visible{outline-offset:-4px;background:#333b6c}
+
+/* start this puzzle again */
+#resetB{position:fixed;right:96px;top:max(10px,env(safe-area-inset-top));padding:4px 12px;font-size:19px;min-height:44px;background:rgba(15,18,38,.55);box-shadow:none;color:#b9bdd4}@media(hover:hover){#resetB:hover{background:#2a3058;color:var(--bone)}}#resetB.sure{background:var(--red);color:var(--bone)}#goal.tight{right:176px}
+
+/* the other thing you can do with a crate */
+#pull{touch-action:none;-webkit-touch-callout:none;position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(max(52px,env(safe-area-inset-bottom)) + 78px);min-width:112px;min-height:58px;font-size:23px}body[data-with=keys] #pull::after{content:'Q';display:inline-block;margin-left:12px;padding:0 9px;font-size:.78em;line-height:1.35;color:#d9dcf0;background:#2a3058;vertical-align:2px}
+
+/* reading the walls: going on is a tap anywhere, and stopping is a button of its own, up out of the way of it */
+body.walls #act{top:max(10px,env(safe-area-inset-top));right:12px;bottom:auto;min-height:48px;font-size:20px;padding:4px 16px;background:rgba(15,18,38,.86);box-shadow:inset 0 0 0 2px #6a5a3a;color:var(--gold)}body.walls[data-with=keys] #act::after{content:'Esc'!important;background:#2a3058}
+#list h3.off{color:#5b607c}#list .parts button:disabled{background:#12152a;box-shadow:none;color:#5b607c}#list .parts i{display:block;aspect-ratio:8/5;margin-bottom:8px;background:repeating-linear-gradient(135deg,#171b33 0 6px,#141830 6px 12px)}#list .lockB{font-size:18px;padding:6px 14px;margin-bottom:18px}

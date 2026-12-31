@@ -1,8 +1,8 @@
 // Chapter two: Jacob. The people on the walk, the raft, the three tides, and the wall. The words are in story2.js, the place is in estate.js.
-import * as Y from './story2.js';
-import { cell } from './level.js';
-import { WATERS, JETSAM, BRIDGE, RUSH, WEIR, SCHOOL, SLIDE, LAND, ONWARD } from './float.js';
-import { person, extra, pose, kit } from './scene.js';
+import * as Y from './story2.js?v=20261231';
+import { cell } from './level.js?v=20261231';
+import { WATERS, JETSAM, BRIDGE, RUSH, WEIR, SCHOOL, SLIDE, LAND, ONWARD } from './float.js?v=20261231';
+import { person, extra, pose, kit } from './scene.js?v=20261231';
 import { Group, Mesh, Vector3, Matrix4 } from '../vendor/three.min.js';
 
 // where a save puts you back
@@ -21,7 +21,9 @@ export function chapter2({ S, P, view, audio, fx, hero, say, talk, filmed, gaze,
   for (const c of cols) { [c.x, c.z, c.r] = wall.at[c.l](c.i); c.n = 0; c.loose = 0; c.leak = 0; c.wash = 0; }
   const C = { check: 0, tide: null, base: 1, broke: 0, edge: 33.1, act: null, pile: 0, mood: 'greyday', film: '', t: 0, flood: 0, riding: 0, sit: 0, over: null };
   const drawWall = () => { const n = l => cols.filter(c => c.l === l).map(c => c.n - (c.loose ? 1 : 0)); wall.show({ front: n('front'), side: n('side'), corner: n('corner'), pile: C.pile, loose: cols.filter(c => c.loose).map(c => [c.x + (c.r ? 0 : .05), c.z + (c.r ? .05 : 0), c.r + .08, .2 + (c.n - 1) * COURSE]) }); };
-  function setWall(base, gaps = {}, corner = 0) { C.base = base; for (const c of cols) { c.n = gaps[c.k] ?? (c.l === 'corner' ? corner : base); c.loose = c.leak = c.wash = 0; } drawWall(); }
+  function setWall(base, gaps = {}, corner = 0) { C.base = base; for (const c of cols) { c.n = gaps[c.k] ?? (c.l === 'corner' ? corner : base); c.loose = c.leak = c.wash = 0; if (C.broke) c.n = gone(c) ? ruin(c) : Math.max(gaps[c.k] ?? base, C.kept?.[c.k] || 0); } drawWall(); }
+  // once the far end has gone, it stays gone; and nothing they've built is ever lower than you left it
+  const gone = c => c.l === 'side' || c.l === 'front' && c.i > END + 1, ruin = c => c.i % 4 === 1 ? 2 : c.i % 3 === 0 ? 1 : 0, second = on => { C.broke = on; C.edge = on ? 25.35 : 33.1; C.pile = on ? 12 : 0; };
 
   // ---------- the people
   let folk = null, raft = null, pole, flask, lit, open2; const R = { x: R0[0], z: R0[1], vx: 0, vz: 0, t: 0, a: 0 };
@@ -120,7 +122,7 @@ export function chapter2({ S, P, view, audio, fx, hero, say, talk, filmed, gaze,
     if (C.check === 6 && !P.sack) out.push({ x: 18.5, z: 430.3, r: 2, label: 'Sit down', go: () => { C.sit = 1; C.sat = 0; place([17.7, 429.75], 0); P.y = 1; } }); if (!P.sack && !C.tide) out.push(look('board', 14.6, 431.4, 'The board', 1.6)); return out;
   }
   function begin(k, again = 0) {
-    const T = TIDES[k]; C.check = 4; S.met.k = k; C.broke = 0; C.edge = 33.1; C.flood = 0; C.pile = k === 3 ? 12 : 0; const gaps = { ...T.gaps }; Object.keys(gaps).forEach((g, i) => { if (again && i % 3 < Math.min(2, again) && g[0] !== 'c') delete gaps[g]; });
+    const T = TIDES[k]; C.check = 4; S.met.k = k; C.kept = null; C.broke = 0; C.edge = 33.1; C.flood = 0; C.pile = k === 3 ? 12 : 0; const gaps = { ...T.gaps }; Object.keys(gaps).forEach((g, i) => { if (again && i % 3 < Math.min(2, again) && g[0] !== 'c') delete gaps[g]; });
     setWall(T.base, gaps, k === 3 ? T.base : 0); C.tide = { k, t: 0, again, still: 0 }; S.sea = T.low; J.s = 'go'; J.t = 0; J.sack = 0; P.sack = P.full = 0; C.act = null; C.mood = k === 3 ? 'greylate' : 'greyday'; quest();
   }
   const pass = f => { S.mode = 'fade'; S.dark = 1; audio.hush(); wait(1500, () => { f(); snap(); S.dark = 0; S.mode = 'play'; save(); }); };
@@ -142,7 +144,7 @@ export function chapter2({ S, P, view, audio, fx, hero, say, talk, filmed, gaze,
   // the far corner goes. There is a second line behind it, not finished
   function goes() {
     C.broke = .01; C.act = null; P.sack = 0; fx.play('rumble', .4, .5); const j = JX(); if (j.x > 24.4 || j.z < 429.5) { j.x = 23.4; j.z = 434.6; } J.s = 'watch'; J.sack = 0;
-    scene([{ cam: [28.6, 1, 435.4], pause: 2.7, lines: [], do: () => { wait(500, () => { fx.play('crash', .5, 1); fx.play('stone', .4, 2); shake(.5); for (const c of cols) if (c.l === 'side' || c.l === 'front' && c.i > END + 1) { c.n = c.i % 4 === 1 ? 2 : c.i % 3 === 0 ? 1 : 0; c.loose = 0; } const h = [5, 5, 4, 4, 1, 1, 4, 4, 5, 5]; cols.filter(c => c.l === 'corner').forEach((c, i) => { c.n = h[i]; c.loose = 0; }); drawWall(); C.sweep = 1; for (let i = 0; i < 14; i++) view.burst(26 + i * .5, 1.8, 437, 8, 1.4); if (P.x > 24.4) place([23.4, clamp(P.z, 431, 435.6)], 1.57); }); } }, { cam: [24, 1, 433.8], pause: 1.2, lines: [`“${Y.TIDE.three}”`] }], () => { C.broke = 1; C.edge = 25.35; C.sweep = 0; J.s = 'go'; });
+    scene([{ cam: [28.6, 1, 435.4], pause: 2.7, lines: [], do: () => { wait(500, () => { fx.play('crash', .5, 1); fx.play('stone', .4, 2); shake(.5); for (const c of cols) if (gone(c)) { c.n = ruin(c); c.loose = 0; } const h = [5, 5, 4, 4, 1, 1, 4, 4, 5, 5]; cols.filter(c => c.l === 'corner').forEach((c, i) => { c.n = h[i]; c.loose = 0; }); drawWall(); C.sweep = 1; for (let i = 0; i < 14; i++) view.burst(26 + i * .5, 1.8, 437, 8, 1.4); if (P.x > 24.4) place([23.4, clamp(P.z, 431, 435.6)], 1.57); }); } }, { cam: [24, 1, 433.8], pause: 1.2, lines: [`“${Y.TIDE.three}”`] }], () => { C.broke = 1; C.edge = 25.35; C.sweep = 0; J.s = 'go'; });
   }
 
   // Jacob: he fills one, carries it to wherever it is lowest, lays it, packs it, and goes back
@@ -173,10 +175,10 @@ export function chapter2({ S, P, view, audio, fx, hero, say, talk, filmed, gaze,
   function sitting(g, y, a = 0) { g.body.position.z = 0; g.legs.forEach((q, i) => { q.position.y = .5; q.rotation.x = -1.36; g.knees[i].rotation.x = 1.34; }); g.body.position.y = -.5; g.body.rotation.set(.12, 0, 0); g.tails.forEach(t => { t.visible = false; }); g.position.y = y; if (a) for (const i of [0, 1]) { g.arms[i].rotation.set(-.5, (i ? -1 : 1) * -.35, 0); g.elbows[i].rotation.x = -1.35 - a * (i === (g === hero ? 0 : 1) ? .45 : 0); } }
 
   // ---------- the hours, the steps, and the end that isn't one
-  function hours() { C.check = 5; C.tide = null; C.broke = 0; C.edge = 33.1; C.flood = 0; C.pile = 0; P.sack = P.full = 0; S.met.lamps = 1; save(); filmed(Y.HOURS, steps, true); }
-  function steps() { { black(0); C.film = 'steps'; C.mood = 'sodium'; setWall(6); place([17.7, 429.75], 0); S.sea = 2.3; S.fade = 0; snap(); talk('steps', last); } }
+  function hours() { C.check = 5; C.tide = null; C.kept = null; if (C.broke) { C.kept = {}; for (const c of cols) if (!gone(c)) C.kept[c.k] = Math.max(5, c.n); } second(1); C.flood = 0; P.sack = P.full = 0; S.met.lamps = 1; save(); filmed(Y.HOURS, steps, true); }
+  function steps() { { black(0); C.film = 'steps'; C.mood = 'sodium'; second(1); setWall(6); place([17.7, 429.75], 0); S.sea = 2.3; S.fade = 0; snap(); talk('steps', last); } }
   function last() { // no answer, and the water exactly level with the top of it
-    C.film = ''; C.check = 6; C.mood = 'sodium'; setWall(6); C.sit = 1; C.sat = -6; C.laid = 0; C.t = 0; C.over = null; S.met.flask = 1; place([17.7, 429.75], 0); const f = JX(); f.x = 20.2; f.z = 431.2; f.r = .6; J.s = 'go'; S.sea = top(6) - .035; S.mode = 'play'; quest(); snap(); save();
+    C.film = ''; C.check = 6; C.mood = 'sodium'; second(1); setWall(6); C.sit = 1; C.sat = -6; C.laid = 0; C.t = 0; C.over = null; S.met.flask = 1; place([17.7, 429.75], 0); const f = JX(); f.x = 20.2; f.z = 431.2; f.r = .6; J.s = 'go'; S.sea = top(6) - .035; S.mode = 'play'; quest(); snap(); save();
   }
   function ending(dt) {
     C.t += dt; S.sea = top(6) - .035 + Math.sin(C.t * .8) * .012; if (C.sit) C.sat += dt; if (C.over === null && (C.sat > 17 || C.laid >= 5 && !P.sack || C.t > 150)) C.over = 0;
@@ -218,15 +220,15 @@ export function chapter2({ S, P, view, audio, fx, hero, say, talk, filmed, gaze,
   }
   function prep(name) { // set out for a filmed shot
     make(); C.film = name || ''; C.ft = 0; if (!name) { C.over0 = ''; return; } C.over0 = { hands: 'greyday', bags: 'greyday', flask: 'greylate', rent: 'greylate', third: 'lampson', backs: 'lampson', sway: 'sodium', steps: 'sodium', block: 'sodium', face: 'sodium' }[name] || '';
-    if (/hands|bags|flask|rent|third|backs|sway/.test(name)) setWall({ hands: 3, bags: 3, flask: 4, rent: 4, third: 5, backs: 6, sway: 6 }[name], name === 'rent' ? { f20: 3, f21: 4 } : name === 'hands' ? { f17: 2, f18: 2 } : { f4: 4, f12: 5 });
+    if (/hands|bags|flask|rent|third|backs|sway/.test(name)) { second(1); const k = C.kept; if (/hands|rent/.test(name)) C.kept = null; setWall({ hands: 5, bags: 5, flask: 5, rent: 5, third: 5, backs: 6, sway: 6 }[name], name === 'rent' ? { f20: 4, f21: 5 } : name === 'hands' ? { f17: 4, f18: 4 } : {}); C.kept = k; }
   }
   function posed(F, dt, t) {
     const f = folk, j = f.jacob, q = C.ft, put = (o, x, y, z, r) => { o.g.visible = true; o.g.position.set(x, y, z); o.g.rotation.y = r; };
     const ease = (a, b) => { const u = clamp((q - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); }, on = (g, a, b, col, n) => { const c = cols[col], u = clamp((q - a) / (b - a), 0, 1); carry(g, u < 1, u < 1 ? .06 + Math.sin(Math.min(1, u * 1.15) * Math.PI / 2) * .5 : q < b + 1.3 ? .46 + Math.sin(t * 13) * .05 : 0, t, u < 1 && u > 0 ? { to: [c.x, top(n) + .13, c.z], u } : null); const v = u < 1 ? n : n + 1; if (c.n !== v) { c.n = v; drawWall(); } };
-    if (F === 'hands') { hero.position.set(20.05, 1, 436.36); hero.rotation.y = 0; gait(hero, 0, 0, t, 0, 0, 0); on(hero, .8, 1.9, 17, 2); }
+    if (F === 'hands') { hero.position.set(20.05, 1, 436.36); hero.rotation.y = 0; gait(hero, 0, 0, t, 0, 0, 0); on(hero, .8, 1.9, 17, 4); }
     if (F === 'flask') { const m = f.mother.g, away = ease(4, 5); put(f.mother, 17.2, 1, 430.72, Math.PI - away * 2.3); gait(m, 0, 0, t, 0, 0, 0); const b = .95 * Math.sin(clamp((q - 1.5) / 2.6, 0, 1) * Math.PI); stoop(m, b); m.arms[1].rotation.set(-.5 - b * .9, .1, .05); m.elbows[1].rotation.x = -.7 + b * .55; m.arms[0].rotation.set(.05, 0, -.08); m.elbows[0].rotation.x = -.25; m.flask.visible = q < 2.8; }
-    if (F === 'bags') { const at = [26, 431.35]; for (const [o, x, z, k] of [[f.girl2, at[0] - .5, at[1] - .02, 0], [f.boy2, at[0] - .06, at[1] - .56, 1]]) { put(o, x, 1, z, Math.atan2(at[0] - x, at[1] - z) + (k ? -.25 : .25)); gait(o.g, 0, 0, t * 1.1 + k, 0, 0, 0); o.g.arms.forEach((a, i) => { a.rotation.set(-.98 + Math.sin(t * 1.7 + k + i) * .03, 0, (i ? 1 : -1) * .1); o.g.elbows[i].rotation.x = -.3; }); o.g.head.rotation.x = .3; o.g.head.rotation.y = Math.sin(t * .6 + k * 2) * .25; } open2.visible = true; open2.position.set(at[0], 1.02, at[1]); open2.scale.set(1, .8 + .2 * clamp(q / 6, 0, 1), 1); put(j, 27.22, 1.1, 430.42, -.92); gait(j.g, 0, 0, t, 0, 0, 0); carry(j.g, 0, .44 + Math.sin(t * 5.2) * .08, t, { dig: 1 }); }
-    if (F === 'rent') { put(f.sleeves, 22.62, 1, 436.36, .02); const g = f.sleeves.g; gait(g, 0, 0, t, 0, 0, 0); if (q < 4.2) on(g, 1, 2.2, 20, 3); else { carry(g, 0, 0, t); g.arms[0].rotation.set(-.62, .5, 0); g.elbows[0].rotation.x = -1.15; g.arms[1].rotation.set(-.72, -.5 + Math.sin(t * 9) * .04, 0); g.elbows[1].rotation.x = -1.12 + Math.sin(t * 11) * .05; g.head.rotation.x = .34; } g.book.visible = q >= 4.2; }
+    if (F === 'bags') { const at = [23.2, 431.35]; for (const [o, x, z, k] of [[f.girl2, at[0] - .5, at[1] - .02, 0], [f.boy2, at[0] - .06, at[1] - .56, 1]]) { put(o, x, 1, z, Math.atan2(at[0] - x, at[1] - z) + (k ? -.25 : .25)); gait(o.g, 0, 0, t * 1.1 + k, 0, 0, 0); o.g.arms.forEach((a, i) => { a.rotation.set(-.98 + Math.sin(t * 1.7 + k + i) * .03, 0, (i ? 1 : -1) * .1); o.g.elbows[i].rotation.x = -.3; }); o.g.head.rotation.x = .3; o.g.head.rotation.y = Math.sin(t * .6 + k * 2) * .25; } open2.visible = true; open2.position.set(at[0], 1.02, at[1]); open2.scale.set(1, .8 + .2 * clamp(q / 6, 0, 1), 1); put(j, 27.22, 1.1, 430.42, -.92); gait(j.g, 0, 0, t, 0, 0, 0); carry(j.g, 0, .44 + Math.sin(t * 5.2) * .08, t, { dig: 1 }); }
+    if (F === 'rent') { put(f.sleeves, 22.62, 1, 436.36, .02); const g = f.sleeves.g; gait(g, 0, 0, t, 0, 0, 0); if (q < 4.2) on(g, 1, 2.2, 20, 4); else { carry(g, 0, 0, t); g.arms[0].rotation.set(-.62, .5, 0); g.elbows[0].rotation.x = -1.15; g.arms[1].rotation.set(-.72, -.5 + Math.sin(t * 9) * .04, 0); g.elbows[1].rotation.x = -1.12 + Math.sin(t * 11) * .05; g.head.rotation.x = .34; } g.book.visible = q >= 4.2; }
     if (F === 'third') { put(f.rail, 25.62, 7.12, 409.35, 1.15); f.rail.g.scale.setScalar(.8); f.rail.g.head.rotation.x = .2; f.rail.g.head.rotation.y = Math.sin(t * .4) * .2; }
     if (F === 'backs') { hero.position.set(20.3, 1, 436.3); hero.rotation.y = 0; put(j, 19.2, 1, 436.3, 0); gait(hero, 0, 0, t, Math.sin(t * .5) * .16, 0, 0); gait(j.g, 0, 0, t + 1, .12, 0, 0); const c = q % 4.4; carry(j.g, c < 1.8, c < 1.8 ? .04 : 0, t); carry(hero, 0, 0, t); hero.elbows[1].rotation.x = -.2; hero.arms[1].rotation.x = 0; }
     if (F === 'sway') { const u = Math.min(1, q / 2.2), held = ease(1.3, 2.1), tip = Math.sin(Math.min(q, 2.1) * 1.4) * .2 * u * (1 - held * .55); hero.position.set(20.4, 1, 436.25); hero.rotation.set(0, 0, 0); gait(hero, 0, 0, t, 0, 0, 0); hero.arms[1].rotation.set(0, 0, 0); hero.elbows[1].rotation.x = -.16; hero.body.rotation.set(.1 + held * .06, 0, -tip); hero.head.rotation.set(.3, 0, -tip * .6); put(j, 21.28 - held * .06, 1, 436.22, -.25 - held * 1.1); gait(j.g, 0, 0, t, -.35, 0, 0); carry(j.g, 0, 0, t); if (held > .02) { j.g.body.rotation.x = .1 * held; j.g.sack.visible = false; const a = j.g.arms[0], e = j.g.elbows[0]; a.rotation.set(-1.32 * held, .1 * held, 0); e.rotation.x = -.2; } } else if (S.mode !== 'dead') hero.rotation.z = 0;
@@ -236,7 +238,7 @@ export function chapter2({ S, P, view, audio, fx, hero, say, talk, filmed, gaze,
   // ---------- what it says at the top, and what gets kept
   const goal = () => view.area() === 'float' ? Y.GOAL[S.met.bus ? 6 : 5] : C.check >= 4 ? '' : S.met.rail ? Y.GOAL[4] : S.met.over ? Y.GOAL[3] : S.met.kids || P.z > 376.5 && P.x > 36 && P.z < 390 ? Y.GOAL[2] : S.met.cleaner ? Y.GOAL[1] : Y.GOAL[0];
   function restore(d) {
-    make(); C.check = clamp(d.check | 0, 0, 6); Object.assign(C, { tide: null, act: null, riding: 0, sit: 0, over: null, over0: '', film: '', flood: 0, broke: 0, edge: 33.1, pile: 0, sweep: 0, goal: '', mood: C.check > 4 ? 'sodium' : 'greyday', said: 0 }); P.sack = P.full = 0; P.glide = null; R.vx = R.vz = 0; [R.x, R.z] = R0; R.a = 0; C.said3 = {}; J.s = 'go'; J.sack = 0; black(0);
+    make(); C.check = clamp(d.check | 0, 0, 6); Object.assign(C, { tide: null, act: null, riding: 0, sit: 0, over: null, over0: '', film: '', flood: 0, broke: 0, kept: null, edge: 33.1, pile: 0, sweep: 0, goal: '', mood: C.check > 4 ? 'sodium' : 'greyday', said: 0 }); P.sack = P.full = 0; P.glide = null; R.vx = R.vz = 0; [R.x, R.z] = R0; R.a = 0; C.said3 = {}; J.s = 'go'; J.sack = 0; black(0);
     setWall(1, { f9: 0, f10: 0, f23: 0, f24: 0, s5: 0 }); view.setArea('estate'); S.sea = 0; place(AT[C.check], C.check ? 0 : -1.57); Object.assign(JX(), { x: 22.4, z: 436.3, r: 0 }); if (C.check === 4) begin(clamp(S.met.k | 0, 1, 3)); if (C.check === 6) last(); quest();
   }
   const data = () => ({ ch: 2, check: C.check, met: S.met, heard: S.heard });

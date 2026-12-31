@@ -1,26 +1,27 @@
-import { ORIGIN } from './stages.js';
-import { SHOTS } from './films.js';
-import { FOLK, createScene, crateMesh, person, HOLD, resting, extra, kit } from './scene.js';
-import { cell, fill, LEVEL, STOPS, LIGHTS, PANS, roomOf } from './level.js';
-import { breakwater } from './breakwater.js';
-import { chapter2 } from './chapter2.js';
-import { chapter3 } from './chapter3.js';
-import { chapter4 } from './chapter4.js';
-import { chapter5 } from './chapter5.js';
-import * as V5 from './story5.js';
-import { chapter6 } from './chapter6.js';
-import * as V6 from './story6.js';
-import { chapter7 } from './chapter7.js';
-import * as V7 from './story7.js';
-import * as Z from './story3.js';
-import * as V4 from './story4.js';
-import * as X from './story.js';
-import * as Y from './story2.js';
-import * as audio from './audio.js';
-import * as fx from './foley.js';
-import { admin } from './admin.js';
-import { mouse, menuKey, open as buttons } from './computer.js';
-import * as said from './path.js';
+import { ORIGIN } from './stages.js?v=20261231';
+import { SHOTS } from './films.js?v=20261231';
+import { FOLK, createScene, crateMesh, person, HOLD, resting, extra, kit } from './scene.js?v=20261231';
+import { cell, fill, LEVEL, STOPS, LIGHTS, PANS, roomOf } from './level.js?v=20261231';
+import { breakwater } from './breakwater.js?v=20261231';
+import { chapter2 } from './chapter2.js?v=20261231';
+import { chapter3 } from './chapter3.js?v=20261231';
+import { chapter4 } from './chapter4.js?v=20261231';
+import { chapter5 } from './chapter5.js?v=20261231';
+import * as V5 from './story5.js?v=20261231';
+import { chapter6 } from './chapter6.js?v=20261231';
+import * as V6 from './story6.js?v=20261231';
+import { chapter7 } from './chapter7.js?v=20261231';
+import * as V7 from './story7.js?v=20261231';
+import * as Z from './story3.js?v=20261231';
+import * as V4 from './story4.js?v=20261231';
+import * as X from './story.js?v=20261231';
+import * as Y from './story2.js?v=20261231';
+import { whose } from './heard.js?v=20261231'
+import * as audio from './audio.js?v=20261231';
+import * as fx from './foley.js?v=20261231';
+import { admin } from './admin.js?v=20261231';
+import { mouse, menuKey, open as buttons } from './computer.js?v=20261231';
+import * as said from './path.js?v=20261231';
 import { Vector3, Group } from '../vendor/three.min.js';
 
 const $ = id => document.getElementById(id), KEY = 'gotf-fan-ch1f', portrait = who => `<i class="head" style="background-image:url(img/heads/${who}.png)"></i>`;
@@ -32,12 +33,12 @@ const STEP = .55, SPEED = 3.3, R = .26, view = createScene($('view'));
 const S = { ch: 1, mode: 'title', sea: 0, dock: -2, dockOn: false, well: 3.9, wellOn: false, wellT: 0, surge: 0, tide: 0, fade: 0, dark: 0, done: {}, quest: '', mole: 0, dead: 0, wave: null, epi: 0, hide: -1, brake: false, pan: 0, check: 0, arm: 0, handle: false, sweep: 0, safe: 0, a: 0, h: 0, met: {}, heard: {}, busy: false, looks: 0 };
 const P = { x: 10.5, z: 133.8, y: 3, face: 1.57, walk: 0, moving: 0, push: 0, carry: null };
 // where a save puts you back, in order: [x, z, reach, what to do next]
-const CHECKS = [[10.8, 133.9, 0, 'square'], [13.4, 93, 1.2, 'square'], [44.5, 96.5, 2, 'city'], [44.5, 71.5, 1.8, 'harbour'], [30.5, 56, 2.2, 'officer'], [30.5, 44.4, 1.6, 'gap'], [31, 34, 1.6, 'dock'], [17, 30, 3, 'cause'], [45.5, 296.5, 0, 'mole'], [8.5, 227, 0, 'mole'], [13.5, 209.6, 0, 'rock'],
+const CHECKS = [[10.8, 133.9, 0, 'square'], [13.4, 93, 1.2, 'square'], [43.4, 92.6, 1.9, 'city'], [44.5, 71.5, 1.8, 'harbour'], [30.5, 56, 2.2, 'officer'], [30.5, 44.4, 1.6, 'gap'], [31, 34, 1.6, 'dock'], [17, 30, 3, 'cause'], [45.5, 296.5, 0, 'mole'], [8.5, 227, 0, 'mole'], [13.5, 209.6, 0, 'rock'],
   [11.5, 168.4, 1.5, 't0'], [11.5, 336.6, 0, 'tw'], [31.5, 168.4, 1.5, 't1'], [50.5, 167.4, 1.5, 't2'], [12.5, 192.6, 1.2, 't3'], [33.5, 340.3, 0, 't5'], [40, 187.6, 1.5, 't4']];
 const ROCK = 10, FOOT = 11, SHAFT = 12, GEAR = 13, KEEPER = 14, LENS = 15, SHADE = 16, LAMP = 17;
 const areaAt = (x, z) => { const r = roomOf(x, z); return r === 'foot' || r === 'gear' || r === 'keeper' ? 'tower' : r; };
 const solid = new Set(LEVEL.props.map(p => p[0] + ',' + p[1])), key = (x, z) => Math.floor(x) + ',' + Math.floor(z);
-for (const s of ['43,75', '26,28', '29,129', '8,122', '15,123', '15,122', '15,124', '8,125', '22,128', '21,128', '23,128', '24,128', '6,132', '6,133', '6,134', '6,135', '7,132', '7,133', '7,134', '7,135', '30,169', '37,164', '48,163', '33,169', '15,164', '13,333', '12,333', '9,327']) solid.add(s);
+for (const s of ['43,75', '26,30', '29,129', '8,122', '15,123', '15,122', '15,124', '8,125', '22,128', '21,128', '23,128', '24,128', '6,132', '6,133', '6,134', '6,135', '7,132', '7,133', '7,134', '7,135', '30,169', '37,164', '48,163', '33,169', '15,164', '13,333', '12,333', '9,327']) solid.add(s);
 for (const [x, z] of LEVEL.crowd) solid.add(key(x, z));
 const crates = LEVEL.crates.map(c => ({ home: c, set: c.set, x: c.x, z: c.z, y: cell(c.x, c.z).h, t: 0, m: crateMesh() })); crates.forEach(c => view.S.add(c.m));
 { // Martin
@@ -63,9 +64,9 @@ const SPOTS = [
   ...once('riot', 0, 0).map(o => ({ label: o.label, when: o.when, go: o.go, r: 2, get x() { return walkers[2].x; }, get z() { return walkers[2].z; } })),
   look('stall', 36.4, 53.6, 'The stall'), see(31.4, 54.4, 2, [30.4, 3.5, 59.6], [29.3, 3.6, 52.4], 64, 0, { then: 'trawler' }), see(49.6, 51.4, 1.5, [49.6, 3.4, 51.4], [13.2, 11.7, 4.2], 9.5, 0, { round: 1, then: 'scope' }),
   look('notes', 13.2, 92.9), see(18.5, 91.5, 2, [19.5, 5, 93.35], [18.3, 5.85, 91.5], 58, 0, { then: 'angel' }), look('bench', 22.5, 87.5), look('van', 30.6, 91.4, 'Look', 2), look('screens', 42.3, 67.8, 'Look', 2), look('chair', 40.5, 60.4), look('boat', 33.6, 28.5, 'Look', 2), look('nets', 18.5, 32.5), look('nets', 12.5, 32.5), see(17.5, 24.8, 1.6, [16.4, 3.2, 24.9], [13.1, 7.2, 3.6], 48),
-  { x: 26.5, z: 28.5, label: () => S.dockOn ? 'Drain dock' : 'Flood dock', go: () => { S.dockOn = !S.dockOn; fx.play('ratchet', 0, .8, 6); setTimeout(() => fx.play('suck', -.3, .8), 700); if (S.dockOn) say(X.TOWER.dockw); } },
+  { x: 26.5, z: 30.5, label: () => S.dockOn ? 'Drain dock' : 'Flood dock', go: () => { S.dockOn = !S.dockOn; fx.play('ratchet', 0, .8, 6); setTimeout(() => fx.play('suck', -.3, .8), 700); if (S.dockOn) say(X.TOWER.dockw); } },
   { x: 14.6, z: 24.6, label: 'Megaphone', when: () => !S.met.horn, go: () => { S.met.horn = 1; view.horn.visible = true; say(X.LOOK.horn); save(); } },
-  { x: 11.4, z: 31, r: 1.7, label: 'Climb over', when: () => S.met.officer, go: () => travel(8, X.TOWER.gate) }, { x: 11.4, z: 31, r: 1.7, label: 'Look', when: () => !S.met.officer, go: () => say(X.LOOK.gate) },
+  { x: 11.4, z: 31, r: 1.7, label: 'Through the gate', when: () => S.met.officer, go: () => travel(8, X.TOWER.gate) }, { x: 11.4, z: 31, r: 1.7, label: 'Look', when: () => !S.met.officer, go: () => say(X.LOOK.gate) },
   { x: 13, z: 207.4, r: 1.9, label: 'Go in', go: () => travel(FOOT, null) }, look('keepout', 43.5, 294.4, 'The notice', 1.7),
   // the tower
   { x: 15.3, z: 164.9, r: 2.3, label: () => S.wellOn || view.area() !== 'tower' ? null : 'Open the valve', go: () => { if (S.wellOn) return; S.wellOn = true; S.wellT = 0; fx.play('ratchet', 0, 1, 7); setTimeout(() => { fx.play('gears', 0, .7); fx.play('crash', -.4, .4); }, 800); goal(goalNow()); say(X.TOWER.wheel); } },
@@ -77,7 +78,7 @@ const SPOTS = [
   { x: 37, z: 164, label: 'Turn the crank', when: () => P.x > 34.5, go: () => { if (S.handle) turnArm(); else { say(X.TOWER.nohandle); } } },
   { x: 31.5, z: 158.4, r: 1.7, label: 'Climb', when: () => P.z < 160, go: () => travel(KEEPER, X.TOWER.up1) },
   look('cups', 50.5, 164.4, 'The table', 1.6), look('photo', 48.9, 159.4, 'A photograph'), look('log', 47, 164.5, 'The log'), look('bed', 48.4, 160.6, 'The bed', 1.2), look('window', 50.6, 158.9, 'The window'),
-  { x: 53.8, z: 161, r: 1.6, label: 'Climb', go: () => travel(LENS, X.TOWER.up2) }, { x: 18, z: 187.6, r: 1.7, label: 'Climb', when: () => view.area() === 'lens', go: () => travel(SHADE, X.TOWER.up5) }, { x: 42.3, z: 334, r: 1.7, label: 'Climb', when: () => P.x > 40 && view.area() === 'shade', go: () => travel(LAMP, X.TOWER.up3) },
+  { x: 52.2, z: 160.2, r: 1.6, label: 'Climb', go: () => travel(LENS, X.TOWER.up2) }, { x: 18, z: 187.6, r: 1.7, label: 'Climb', when: () => view.area() === 'lens', go: () => travel(SHADE, X.TOWER.up5) }, { x: 42.3, z: 334, r: 1.7, label: 'Climb', when: () => P.x > 40 && view.area() === 'shade', go: () => travel(LAMP, X.TOWER.up3) },
   { x: 33.2, z: 184.9, r: 2, label: 'Speak to him', when: () => !S.epi, go: () => talk('thomas', alone) },
     { get x() { return P.x; }, get z() { return P.z; }, label: 'Look out', when: () => S.epi >= 3 && S.epi < 6 && onDeck(), go: () => { const first = S.epi === 3; gaze({ eye: [0, 10.6, .15], at: [-1, 5.2, -40], fov: 62, wide: 1.5, stage: 'lookout', sea: .3, lines: first ? X.AFTER.rail : null, back: () => { S.epi = 4; } }); } },
   { x: 36.5, z: 188.6, r: 2.8, label: 'Wind the lamp', when: () => S.epi === 4 && !onDeck(), go: () => { S.epi = 6; fx.play('ratchet', 0, 1, 14, .13); say(X.AFTER.wind, going, true); } },
@@ -107,7 +108,7 @@ let two = null; // whichever chapter after the first is being played: chapter2.j
 let surface = (x, z) => { const q = S.ch > 1 && two?.ground(x, z); if (q) return q; x = Math.floor(x); z = Math.floor(z); const c = crateAt(x, z); return c ? c.y + 1 : cell(x, z).h; };
 // out on the water the drifting jetty counts as ground
 const ground = surface; surface = (x, z) => { const h = ground(x, z); if (z < 200) return h; return Math.max(h, mole.deckAt(x, z)); };
-const ROUND = [[LEVEL.lighthouse.x, LEVEL.lighthouse.z, LEVEL.lighthouse.r + .45], [LEVEL.light2.x, LEVEL.light2.z, LEVEL.lighthouse.r + .45], [12.5, 186.5, 2.15], [36.5, 186.5, 2.05], [33.5, 331.5, 2.6], [53.5, 331.5, 2.75], [50.5, 163.5, 1.15], [31.5, 163.5, .62], [10, 129.5, .7], [10, 138.5, .7], ...LEVEL.pillars.map(p => [p.x, p.z, .74]), ...LIGHTS.shade.pillars.map(p => [p.x, p.z, .74]), [32.6, 184.1, .5]];
+const ROUND = [[LEVEL.lighthouse.x, LEVEL.lighthouse.z, LEVEL.lighthouse.r + .45], [LEVEL.light2.x, LEVEL.light2.z, LEVEL.lighthouse.r + .45], [12.5, 186.5, 2.15], [36.5, 186.5, 2.05], [52.7, 158.9, .75], [33.5, 331.5, 2.6], [53.5, 331.5, 2.75], [50.5, 163.5, 1.15], [31.5, 163.5, .62], [10, 129.5, .7], [10, 138.5, .7], ...LEVEL.pillars.map(p => [p.x, p.z, .74]), ...LIGHTS.shade.pillars.map(p => [p.x, p.z, .74]), [32.6, 184.1, .5]];
 // furniture that does not fill its tile neatly: [x0, z0, x1, z1]
 const RECTS = [[14.7, 324, 16.3, 326.3], [6.5, 132.3, 7.95, 135.7], [7.8, 124.6, 8.95, 125.8], [14.75, 122.35, 15.9, 124.5], [8, 122, 9.15, 122.8], [28.95, 129.1, 30.05, 129.75], [20.9, 127.6, 24.1, 129.12], [10.7, 24.7, 13.3, 29.3], [32.4, 27.5, 35, 29.4], [15, 164, 18, 165], [18.5, 186.7, 20.6, 188.5], [30.7, 155, 32.3, 157.85], [48.6, 157.8, 49, 160.2], [35, 50, 36.05, 54],
   ...LEVEL.props.filter(p => p[2] === 'bench').map(([x, z]) => [x + .15, z - .35, x + .85, z + 1.35]), ...LEVEL.pews.flatMap(x => [[x + .15, 130, x + .9, 133.06], [x + .15, 134.94, x + .9, 138.16]])];
@@ -139,8 +140,15 @@ function pushable() { // the crate you are facing, if it can go anywhere
   if (pz > 118 && to.t === 'sea') return null; if (c.set === 'shade' && (ax || nz < 326 || nz > 336)) return null; if (c.set === 'church' && (az >= 0 || c.z <= 125)) return null; // indoors a crate stays indoors
   return { c, ax, az };
 }
-function push(q) { const { c, ax, az } = q; c.fx = c.x; c.fz = c.z; c.x += ax; c.z += az; c.t = 1; fx.play('scrape', 0, .85); P.face = Math.atan2(ax, az); P.carry = { x: P.x, z: P.z, ax, az, t: 0 }; saveSoon = .5; if (c.set === 'church') goal(goalNow()); }
-let holding = false, saveSoon = 0;
+// and the other way: the same crate, with somewhere behind him to step back to
+function pullable() {
+  if (P.carry || S.mode !== 'play') return null; const fx = Math.sin(P.face), fz = Math.cos(P.face), [ax, az] = Math.abs(fx) > Math.abs(fz) ? [Math.sign(fx), 0] : [0, Math.sign(fz)], px = Math.floor(P.x), pz = Math.floor(P.z), c = crateAt(px + ax, pz + az);
+  if (!c || c === crates[2] || c.set === 'church' || c.float || c.lost || c.t > 0 || Math.abs(P.y - c.y) > .3) return null; if ((ax ? (ax > 0 ? px + 1 - P.x : P.x - px) : (az > 0 ? pz + 1 - P.z : P.z - pz)) > .62) return null; if (c.set === 'shade' && (ax || pz < 326 || pz > 336)) return null;
+  const to = cell(px, pz), bx = P.x - ax, bz = P.z - az; if (solid.has(key(P.x, P.z)) || to.h > c.y + .05 || Math.abs(surface(bx, bz) - P.y) > .3 || crateAt(Math.floor(bx), Math.floor(bz)) || !canStand(bx, bz) || !canStand(P.x - ax * .5, P.z - az * .5)) return null;
+  return { c, ax, az, back: 1 };
+}
+function push(q) { const { c, ax, az } = q; if (q.back) { c.fx = c.x; c.fz = c.z; c.x -= ax; c.z -= az; c.t = 1; fx.play('scrape', 0, .8, .9); P.face = Math.atan2(ax, az); P.shove = null; P.tug = c; P.carry = { x: P.x, z: P.z, ax: -ax, az: -az, t: 0, back: 1 }; saveSoon = .5; return; } c.fx = c.x; c.fz = c.z; c.x += ax; c.z += az; c.t = 1; fx.play('scrape', 0, .85); P.face = Math.atan2(ax, az); P.shove = c; P.carry = { x: P.x, z: P.z, ax, az, t: 0 }; saveSoon = .5; if (c.set === 'church') goal(goalNow()); }
+let holding = false, saveSoon = 0; const held = () => holding || keys.KeyE || keys.Space || M.pushing(); let hauling = false; const tugging = () => hauling || keys.KeyQ;
 function moveCrates(dt) {
   for (const c of crates) {
     if (c.lost) { c.lost -= dt; if (c.lost <= 0) { const h = c.home; if (Math.hypot(P.x - h.x - .5, P.z - h.z - .5) > 1.2) resetCrate(c); else c.lost = .5; } c.m.position.y -= dt * 1.5; continue; }
@@ -154,9 +162,10 @@ function moveCrates(dt) {
 function resetCrate(c) { Object.assign(c, { x: c.home.x, z: c.home.z, fx: undefined, fz: undefined, t: 0, lost: 0 }); c.y = cell(c.x, c.z).h; }
 function puzzleHere() { if (S.ch > 1) return null; const { x, z } = P, r = roomOf(x, z), at = i => [r, CHECKS[i]]; if (S.epi) return null; if (r === 'lens') return at(LENS); if (r === 'shade') return at(SHADE); if (r === 'shaft') return at(SHAFT); if (r === 'foot') return ['well', CHECKS[FOOT]]; if (r === 'gear') return at(GEAR); if (r === 'church') return z < 130 && x < 17 ? ['church', [11.5, 129.6]] : null; if (r === 'mole') return ['mole', STOPS[S.mole]]; if (r !== 'out') return null;
   return z > 93.9 && x > 24.9 ? ['tow', [27, 98]] : z > 72 && z < 86 && x > 41 ? ['cart', [44.6, 79.5]] : z >= 36 && z < 46 && x < 34 ? ['street', [31, 44.5]] : z < 36 && z > 23.9 ? ['dock', x < 20 ? [17, 30] : [31, 34]] : null; }
+const restart = () => S.ch > 1 ? two.puzzle?.() : puzzleHere() && resetPuzzle;
 function resetPuzzle() { // puts back whatever belongs to the place you are in, and stands you at the start of it
   const q = puzzleHere(); if (!q) return; const [set, at] = q; if (set === 'dock') { S.dockOn = false; S.dock = -2; } if (set === 'well') { S.wellOn = false; S.well = 3.9; } if (set === 'gear') { S.arm = 0; S.handle = false; setArm(); } if (set === 'mole') mole.reset(); if (set === 'shaft') { S.brake = false; S.pan = 0; } if (set === 'lens' || set === 'shade') { S.safe = 0; S.hide = -1; S.sweep = -1.2; }
-  P.carry = P.glide = null; crates.filter(c => c.set === set).forEach(resetCrate); place(at); goal(goalNow());
+  P.carry = P.glide = P.shove = P.tug = null; crates.filter(c => c.set === set).forEach(resetCrate); place(at); goal(goalNow());
 }
 function place([x, z], face) { hero.rotation.z = 0; P.x = x; P.z = z; P.y = surface(x, z); hero.position.set(x, P.y, z); if (face !== undefined) P.face = face; }
 
@@ -165,13 +174,15 @@ const keys = {}, stick = { id: null, x: 0, y: 0, ox: 0, oy: 0 };
 addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') return;
   if (e.ctrlKey || e.metaKey || e.altKey || !$('admin').hidden) return; if (/^(Arrow|Space|Enter|NumpadEnter)/.test(e.code)) e.preventDefault(); if (!/^(Shift|Tab)/.test(e.code)) by('keys');
+  if (e.code === 'KeyR' && !e.repeat && !$('resetB').hidden && !buttons()) { $('resetB').onclick(); return; }
   if (e.code === 'Escape') { if (!e.repeat) back0(); return; } if (buttons()) { if (!e.repeat || e.code in { ArrowUp: 1, ArrowDown: 1 }) menuKey(e.code); return; }
   keys[e.code] = 1; if (e.repeat) return; document.activeElement?.blur?.(); if (/^(Arrow|Key[WASD]$)/.test(e.code)) M.stop();
+  if (e.code === 'KeyQ') haul();
   const go = /^(Space|Enter|NumpadEnter|KeyE)$/.test(e.code); if (!go) return;
-  if (S.mode === 'talk') advance(); else if (S.mode === 'read') { if (e.code === 'KeyE' && !$('act').hidden && !$('act').classList.contains('self')) act(); else readOn(); } else if (S.mode === 'reel' || S.mode === 'scene') skipLine(); else act();
+  if (S.mode === 'talk') advance(); else if (S.mode === 'read') { if (e.code === 'KeyE' && !document.body.classList.contains('walls') && !$('act').hidden && !$('act').classList.contains('self')) act(); else readOn(); } else if (S.mode === 'reel' || S.mode === 'scene') skipLine(); else act();
 });
 // Escape: out of whatever this is
-function back0() { const v = id => !$(id).hidden; if (v('menu')) $('resume').onclick(); else if (['chapters', 'info', 'begin'].some(v)) document.querySelector('.sheet:not([hidden]) .back')?.click(); else if (S.mode === 'gaze') stepBack(); else if (v('skip')) $('skip').click(); else if (S.mode === 'play' && !$('hud').hidden && !$('menuB').hidden) $('menuB').onclick(); }
+function back0() { const v = id => !$(id).hidden; if (v('menu')) $('resume').onclick(); else if (['chapters', 'info', 'begin'].some(v)) document.querySelector('.sheet:not([hidden]) .back')?.click(); else if (S.mode === 'gaze') stepBack(); else if (S.mode === 'read' && document.body.classList.contains('walls') && !$('act').hidden) act(); else if (v('skip')) $('skip').click(); else if (S.mode === 'play' && !$('hud').hidden && !$('menuB').hidden) $('menuB').onclick(); }
 // what he's being played with, so that the words on the screen can match
 const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches; let hand = ''; function by(k) { if (hand === k) return; hand = k; document.body.dataset.with = k; $('more').textContent = { touch: 'Tap', mouse: 'Click', keys: 'Space' }[k] + ' to continue'; } if (FINE) document.body.classList.add('pc');
 addEventListener('pointerdown', e => by(e.pointerType === 'mouse' ? 'mouse' : 'touch'), true);
@@ -205,7 +216,7 @@ function nextLine() {
   if (l.film) { const rest = queue, f = after, b = S.busy; after = null; filmed(l.film, () => say(rest, f, b)); return; }
   if (l.do) { n.classList.remove('on'); hold = ACTS[l.do](); return; }
   if (typeof l === 'number') { n.classList.remove('on'); hold = l; return; } // a silence
-  const t = l.t || l; n.dataset.who = l.who && X.NAMES[l.who] || ''; write(n, l.who ? `“${t}”` : t); n.classList.add('on'); hold = S.busy ? 1e9 : took(t) + (l.who ? 1.5 + t.length * .032 : 3.6 + t.length * .055); audio.voice(l.v); if (l.who && !l.v && MUMBLE.on) audio.murmur.start(l.who, t, CPS); fx.cue(t, 0);
+  const t = l.t || l; n.dataset.who = l.who && X.NAMES[l.who] || ''; write(n, l.who ? `“${t}”` : t); n.classList.add('on'); hold = S.busy ? 1e9 : took(t) + (l.who ? 1.5 + t.length * .032 : 3.6 + t.length * .055); audio.voice(l.v); if (!l.v && MUMBLE.on) { const w = l.who || whose(t); if (w) audio.murmur.start(w, l.who ? `“${t}”` : t, CPS, !l.who); } fx.cue(t, 0);
 }
 say.going = () => queue.length > 0 || hold > 0; say.more = lines => { if (queue.length || hold > 0) queue.push(...lines); else say(lines); }; // after whatever is being said
 const goal = t => { $('todo').textContent = t || ''; };
@@ -242,7 +253,9 @@ function scene(list, then) { shot = { list, i: -1, then }; S.mode = 'scene'; $('
 function shotNext() { const s = shot; s.i++; const a = s.list[s.i]; if (!a) { endShot(); return; } a.do?.(); s.cam = a.cam; s.l = 0; s.wait = a.pause ?? 1.3; $('narr').classList.remove('on'); }
 // In films and cutscenes the words arrive whole. Only what he says to himself is typed
 function plain(el, t) { ink = null; const s = document.createElement('span'); s.append(...t.split('**').map((p, i) => { if (!(i % 2)) return p; const b = document.createElement('b'); b.textContent = p; return b; })); el.replaceChildren(s); el.classList.remove('done'); } const LONG = t => 2.4 + t.length * .056;
-function shotLine() { const s = shot, a = s.list[s.i], q = a.lines?.[s.l++], l = q?.t || q; if (!l) { shotNext(); return; } $('narr').dataset.who = ''; plain($('narr'), l); $('narr').classList.add('on'); s.wait = LONG(l); audio.voice(q.v); fx.cue(l, 0); }
+// a line in a film, if somebody's saying it
+let vox = -1; const aloud = (t, who) => { audio.murmur.stop(); vox = -1; const w = who || whose(t); if (!w || !MUMBLE.on) return; audio.murmur.start(w, t, 26, !who); vox = 0; };
+function shotLine() { const s = shot, a = s.list[s.i], q = a.lines?.[s.l++], l = q?.t || q; if (!l) { shotNext(); return; } $('narr').dataset.who = ''; plain($('narr'), l); $('narr').classList.add('on'); s.wait = LONG(l); audio.voice(q.v); aloud(l, q.who); fx.cue(l, 0); }
 function endShot(jump) { const s = shot; if (jump) s.list.slice(s.i + 1).forEach(a => a.do?.()); shot = null; $('narr').classList.remove('on'); $('skip').hidden = true; $('hud').hidden = false; S.mode = 'play'; S.surge = 0; s.then?.(); }
 // ---------- filmed interludes: the camera comes down off its crane and stands in the street
 let reel = null; const mixv = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
@@ -261,7 +274,7 @@ function reeling(dt) {
   const r = reel, s = r.s; r.t += dt; const k = Math.min(1, r.t / r.len), e = k * k * (3 - 2 * k) * .6 + k * .4; lens = { p: mixv(s.a.p, s.b.p, e), t: mixv(s.a.t, s.b.t, e), fov: s.a.fov + ((s.b.fov || s.a.fov) - s.a.fov) * e };
   if (s.sea) { S.sea = s.sea[0] + (s.sea[1] - s.sea[0]) * k; if (s.area === 'mole') mole.drift(dt); }
   if (s.stage) set.t = r.t; if (s.move) for (const n in s.move) set[n] = s.move[n][0] + (s.move[n][1] - s.move[n][0]) * (s.fall ? k ** 3.2 : k);
-  if (r.t >= r.next) { const l = r.lines[r.l]; if (l && r.l < r.lines.length) { const t = l.t || l; r.l++; plain($('cap'), t); r.next = r.t + LONG(t); audio.voice(l.v); fx.cue(t, 0); } else if (audio.reading()) r.next = r.t + .25; else r.over += dt; }
+  if (r.t >= r.next) { const l = r.lines[r.l]; if (l && r.l < r.lines.length) { const t = l.t || l; r.l++; plain($('cap'), t); r.next = r.t + LONG(t); audio.voice(l.v); aloud(t, l.who); fx.cue(t, 0); } else if (audio.reading()) r.next = r.t + .25; else r.over += dt; }
   $('black').style.opacity = Math.max(0, 1 - r.t / .6, r.over / .45); if (r.over >= .45) reelNext();
 }
 // one shot held behind a conversation, for as long as they stay on the subject. The picture sits above the words
@@ -345,8 +358,8 @@ function dying(dt) {
 
 // ---------- acting
 let near = null;
-function act() { if (S.mode === 'read') { two.stop(); return; } if (S.mode === 'gaze') { stepBack(); return; } if (S.mode !== 'play') return; if (S.busy) { tap(); return; } near?.go(); }
-$('act').addEventListener('pointerdown', e => { if (near?.push) { holding = true; act(); } }); addEventListener('pointerup', () => { holding = false; }); addEventListener('pointercancel', () => { holding = false; });
+function act() { if (S.mode === 'read') { if (document.body.classList.contains('walls') && performance.now() - (act.at || 0) < 700) return; two.stop(); return; } if (S.mode === 'gaze') { stepBack(); return; } if (S.mode !== 'play') return; if (S.busy) { tap(); return; } near?.go(); }
+$('act').addEventListener('pointerdown', e => { if (near?.push) { holding = true; act(); } }); $('pull').addEventListener('pointerdown', () => { hauling = true; haul(); }); $('pull').addEventListener('click', e => { if (!e.detail) haul(); }); const haul = () => { if (S.mode !== 'play' || S.busy) return; const q = pullable(); if (q) push(q); }; addEventListener('pointerup', () => { holding = hauling = false; }); addEventListener('pointercancel', () => { holding = hauling = false; });
 $('act').addEventListener('click', e => { if (near?.push && e.detail) return; if (P.carry && e.detail) return; act(); });
 function beatSpots() { if (view.area() !== 'church') return []; const q = stage(), l = left(q), s = (q === 'leave' ? l.slice(0, 1) : l).map(b => ({ x: b.at[0], z: b.at[1], r: b.r || 1.8, label: b.label, go: () => runBeat(b) })); if (q !== 'door') X.BEATS.filter(b => !b.quest && !has(b.id)).forEach(b => s.push({ x: b.at[0], z: b.at[1], r: b.r || 1.8, label: b.label, go: () => runBeat(b) })); if (q === 'goodbye' || q === 'voice') s.push({ x: 30.6, z: 133.6, r: 1.4, label: 'The door', go: () => say(X.NOTYET) }); return s; }
 function runBeat(b) { say(b.lines, () => { S.done[b.id] = 1; if (b.id === 'leave') { travel(1, null); return; } if (b.id === 'radio' || b.id === 'tv') fx.play('click', -.3, 1.8); quest(); save(); }, true); }
@@ -354,26 +367,28 @@ function runBeat(b) { say(b.lines, () => { S.done[b.id] = 1; if (b.id === 'leave
 const pillars = () => { const L = inLight(); return L ? covers(L).map((p, i) => { const n = p.crate ? CRATE : i, [x, z] = tuck(n); return { x, z, r: 1.3, label: 'Hide', when: () => S.hide !== n, go: () => hide(n) }; }) : []; }, inReach = () => S.ch > 1 ? two.spots() : [...beatSpots(), ...SPOTS];
 const M = mouse({ S, P, view, surface: (x, z) => surface(x, z), stand: canStand, crateAt, crates, pushable: () => pushable(), spots: () => [...inReach(), ...pillars()], folk: () => { const o = []; for (const g of FOLK) { if (g === hero || !g.parent || !inScene(g)) continue; const p = g.position, q = g.parent.position; if (Math.hypot(p.x + q.x - P.x, p.z + q.z - P.z) < 26) o.push({ x: p.x + q.x, y: p.y + q.y, z: p.z + q.z }); } return o; }, act: () => act(), near: () => near, holding: () => holding || !!P.carry || !!P.glide, tap, pad: $('pad'), locked: () => S.ch > 1 && !!two.locked() });
 function findNear() {
-  near = null; const a = $('act'); let t = '';
+  near = null; const a = $('act'); let t = ''; if (P.tug && tugging()) { a.hidden = true; $('pull').hidden = false; return; }
+  if ((P.carry || P.shove) && holding) { a.hidden = false; a.textContent = 'Push'; $('pull').hidden = true; return; } // it mustn't vanish from under his thumb
   const pu = pushable(), hp = nearPillar(); if (S.busy) t = 'Next'; else if (pu) { near = { push: 1, go: () => push(pu) }; t = 'Push'; } else if (hp >= 0) { near = { go: () => hide(hp) }; t = 'Hide'; } else { let b = 1.9; for (const s of inReach()) { if (!s || s.when && !s.when()) continue; const l = typeof s.label === 'function' ? s.label() : s.label; if (!l) continue; const d = Math.hypot(P.x - s.x, P.z - s.z) * 1.5 / (s.r || 1.5); if (d < b) { b = d; near = s; t = l; } } }
-  a.hidden = !t; if (t && a.textContent !== t) a.textContent = t;
+  a.hidden = !t; if (t && a.textContent !== t) a.textContent = t; $('pull').hidden = S.busy || !(P.tug && tugging()) && !pullable();
 }
 // through a door or up a stair
 function travel(i, lines) { S.mode = 'fade'; S.dark = 1; audio.steps(i === 8 ? 'metal' : i === SHAFT || i === LAMP || i === SHADE ? 'metal' : i > FOOT ? 'wood' : 'stone'); if (i === 8) fx.play('gate', 0, 1); const c = CHECKS[i]; wait(900, () => arrive(i, c, lines)); }
-function arrive(i, c, lines) { S.check = Math.max(S.check, i); view.setArea(areaAt(c[0], c[1])); audio.place(view.area()); place(c, i === 1 ? 1.57 : i >= SHAFT ? Math.PI : -2.4); S.hide = -1; P.glide = null; if (i === 8) { S.mole = 0; mole.reset(); } if (i === LENS || i === SHADE) { S.safe = 0; S.sweep = -1.2; } if (i === SHAFT) { S.brake = false; S.pan = 0; } const set = { [FOOT]: 'well', [SHAFT]: 'shaft', [SHADE]: 'shade' }[i]; if (set) crates.filter(q => q.set === set).forEach(resetCrate); if (i === FOOT) { S.wellOn = false; S.well = 3.9; } snap(); S.dark = 0; S.mode = 'play'; if (lines) say(lines); quest(); save(); }
+let glance = null; // he looks at something for a moment when he comes in. It's over as soon as he moves
+function arrive(i, c, lines) { S.check = Math.max(S.check, i); view.setArea(areaAt(c[0], c[1])); audio.place(view.area()); place(c, i === 1 ? 1.57 : i >= SHAFT ? Math.PI : -2.4); S.hide = -1; P.glide = null; if (i === 8) { S.mole = 0; mole.reset(); } if (i === LENS || i === SHADE) { S.safe = 0; S.sweep = -1.2; } if (i === SHAFT) { S.brake = false; S.pan = 0; } const set = { [FOOT]: 'well', [SHAFT]: 'shaft', [SHADE]: 'shade' }[i]; if (set) crates.filter(q => q.set === set).forEach(resetCrate); if (i === FOOT) { S.wellOn = false; S.well = 3.9; } snap(); if (i === FOOT) glance = { at: [7.2, 7.4, 163.4], t: 0 }; S.dark = 0; S.mode = 'play'; if (lines) say(lines); quest(); save(); }
 // through a door that is only a door
 function step2(a, at, face, then) { S.mode = 'fade'; S.dark = 1; audio.steps(false); wait(800, () => { view.setArea(a); audio.place(a); place(at, face); snap(); S.dark = 0; S.mode = 'play'; then(); }); }
 
 // ---------- saving
 const KEYS = { 1: KEY, 2: 'gotf-fan-ch2', 3: 'gotf-fan-ch3', 4: 'gotf-fan-ch4', 5: 'gotf-fan-ch5', 6: 'gotf-fan-ch6', 7: 'gotf-fan-ch7' };
-function save() { if (S.ch > 1) { try { if (two.C.check < (S.ch === 4 ? 11 : S.ch >= 5 ? 10 : 7)) localStorage.setItem(KEYS[S.ch], JSON.stringify({ ...two.data(), at: Date.now() })); } catch { } return; } try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), check: S.check, done: S.done, met: S.met, heard: S.heard, dockOn: S.dockOn, mole: S.mole, arm: S.arm, handle: S.handle, a: S.a, h: S.h, crates: crates.map(c => c.lost || /well|shaft|shade/.test(c.set) ? [c.home.x, c.home.z] : [c.x, c.z]) })); } catch { } }
+function save() { got(); if (S.ch > 1) { try { if (two.C.check < (S.ch === 4 ? 11 : S.ch >= 5 ? 10 : 7)) localStorage.setItem(KEYS[S.ch], JSON.stringify({ ...two.data(), at: Date.now() })); } catch { } return; } try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), check: S.check, done: S.done, met: S.met, heard: S.heard, dockOn: S.dockOn, mole: S.mole, arm: S.arm, handle: S.handle, a: S.a, h: S.h, v: 2, crates: crates.map(c => c.lost || /well|shaft|shade/.test(c.set) ? [c.home.x, c.home.z] : [c.x, c.z]) })); } catch { } }
 function load() { try { return Object.values(KEYS).map(k => JSON.parse(localStorage.getItem(k))).filter(Boolean).sort((a, b) => (b.at || 0) - (a.at || 0))[0] || null; } catch { return null; } }
 function restore(d) {
   S.ch = d.ch || 1; two = CH[S.ch] || CH[2]; for (const n in CH) if (+n !== S.ch) { CH[n].C.film = ''; CH[n].frame(0, 0); } fx.engine(0, 1); if (S.ch > 1) { Object.assign(S, { met: d.met || {}, heard: d.heard || {}, epi: 0, hide: -1 }); P.carry = P.glide = null; view.fall(true); two.restore(S.ch === 4 && d.at && d.v !== 2 ? { ...d, old: 1 } : d); return; }
   S.hide = -1; S.safe = 0; S.sweep = -1.2; S.brake = false; S.pan = 0; S.wellOn = false; P.carry = P.glide = null; exit = null; view.setCandles(d.done?.candles ? 0 : 10); goIn(!!d.met?.visitor);
   Object.assign(S, { check: Math.min(CHECKS.length - 1, d.check | 0), done: d.done || {}, met: d.met || {}, heard: d.heard || {}, dockOn: !!d.dockOn, mole: d.mole | 0, epi: 0, arm: d.arm | 0, handle: !!d.handle, a: d.a | 0, h: d.h | 0 }); S.dock = S.dockOn ? 0 : -2;
   if (S.met.officer) openRoad(); else closeRoad(); view.fall(!!S.met.vista); view.horn.visible = !!S.met.horn; setArm(); view.arm.rotation.y = S.arm * Math.PI / 2;
-  S.well = 3.9; crates.forEach((c, i) => { resetCrate(c); const q = d.crates?.[i]; if (q) { c.x = q[0]; c.z = q[1]; c.y = Math.max(cell(c.x, c.z).h, waterAt(c.x, c.z) - .45); } });
+  S.well = 3.9; crates.forEach((c, i) => { resetCrate(c); const q = d.crates?.[i]; if (q && (d.v || c.set !== 'dock')) { c.x = q[0]; c.z = q[1]; c.y = Math.max(cell(c.x, c.z).h, waterAt(c.x, c.z) - .45); } });
   const c = S.check === 8 || S.check === 9 ? STOPS[S.mole] : CHECKS[S.check]; mole.reset(); view.setArea(areaAt(c[0], c[1])); place(c); quest();
 }
 
@@ -383,11 +398,11 @@ const snap = () => { cam.set(P.x - .5, P.y, P.z - .5); };
 const vista = () => { const V = X.VISTA; S.met.vista = 1; scene([{ cam: [40, 2, 61], lines: V.crowd }, { cam: [45, 1, 51], pause: 3.4, lines: V.waves, do: () => { S.surge = 1; fx.play("crash", .3, .7); } }, { cam: [44, 3, 26], lines: V.cliff, do: () => { S.surge = .4; } }, { cam: [42.5, 2.5, 25], pause: 6.8, lines: V.fall, do: () => { view.fall(); fx.play('collapse', .3, 1); setTimeout(() => { quake = .5; }, 2950); } }, { cam: [14, 8, 5], pause: 2.4, lines: V.light, do: () => { S.surge = 0; } }], () => { goal(goalNow()); save(); }); };
 function step(dt) {
   const play = S.mode === 'play'; S.fade += ((S.mode === 'end' && !S.oil || S.dark ? 0 : 1) - S.fade) * Math.min(1, dt * (S.mode === 'end' ? 9 : S.dark ? 5 : 2.4)); let speed = 0; P.pushing = 0;
-  M.tick(dt); if (play) {
-    if (S.ch > 1 && two.locked() && !P.glide) { const m = 0; speed = m; } else if (P.carry) { const c = P.carry; c.t = Math.min(1, c.t + dt / .3); P.x = c.x + c.ax * c.t; P.z = c.z + c.az * c.t; P.y = surface(P.x, P.z); speed = .75; P.pushing = 1; if (c.t >= 1) { P.carry = null; const q = (holding || keys.KeyE || keys.Space || M.pushing()) && pushable(); if (q) push(q); } }
+  resetting(); M.tick(dt); if (!play && !$('pull').hidden) $('pull').hidden = true; if (play) {
+    if (S.ch > 1 && two.locked() && !P.glide) { const m = 0; speed = m; } else if (P.carry) { const c = P.carry; c.t = Math.min(1, c.t + dt / .3); P.x = c.x + c.ax * c.t; P.z = c.z + c.az * c.t; P.y = surface(P.x, P.z); speed = .75; P.pushing = c.back ? -1 : 1; if (c.t >= 1) P.carry = null; }
     else if (P.glide) { const g = P.glide; g.t = Math.min(1, g.t + dt / .24); P.x = g.x + (g.tx - g.x) * g.t; P.z = g.z + (g.tz - g.z) * g.t; P.y = surface(P.x, P.z); speed = .5; if (g.t >= 1) P.glide = null; }
     else {
-      const area0 = view.area(), [dx, dz, m] = input(); if (S.hide >= 0 && m > .45) { S.hide = -1; goal(goalNow()); }
+      const area0 = view.area(), [dx, dz, m] = P.shove && held() || P.tug && tugging() ? [0, 0, 0] : input(); if (P.tug && !P.tug.t) { const q = tugging() && pullable(); if (q?.c === P.tug) push(q); else P.tug = null; } if (P.shove && !P.shove.t) { const q = held() && pushable(); if (q?.c === P.shove) push(q); else P.shove = null; } if (S.hide >= 0 && m > .45) { S.hide = -1; goal(goalNow()); }
       P.stun = Math.max(0, (P.stun || 0) - dt); if (m && S.hide < 0 && !P.stun) {
         const w = Math.atan2(dx, dz); let da = w - P.face; da = Math.atan2(Math.sin(da), Math.cos(da)); P.face += da * Math.min(1, dt * 12);
         const v = SPEED * (S.fast ? 2 : 1) * (P.sack ? .74 : 1) * (S.ch > 1 && two.pace ? two.pace() : 1) * m * dt * (waterAt(P.x | 0, P.z | 0) > P.y + .03 ? .65 : 1); let ok = 0;
@@ -422,7 +437,7 @@ function step(dt) {
   if (reel && S.mode === 'reel') { const w = reel.s.walk; if (w) { P.x += w[0] * dt; P.z += w[1] * dt; P.y = surface(P.x, P.z); P.face = Math.atan2(w[0], w[1]); speed = .62; } reeling(dt); }
   if (S.mode === 'read') two.reading(dt);
   if (S.mode === 'dead') dying(dt); else if (S.dead) { S.dead = 0; $('black').style.opacity = 0; }
-  balance(dt);
+  balance(dt); if (vox >= 0 && (S.mode === 'reel' || S.mode === 'scene')) audio.murmur.follow(vox += dt * 26);
   if (S.mode === 'title') looking(dt); { const f = S.mode === 'read' && !!lens && !!set?.stage; if (f !== framed) { framed = f; document.body.classList.toggle('oil', f || S.mode === 'reel' || S.mode === 'end' && !!S.oil); } } writing(dt); shaking(dt); if (exit) leaving(dt); if (eyes) gazing(dt); if (still) backdropping(dt); if (shot && (shot.wait -= dt) <= 0) { if (audio.reading()) shot.wait = .25; else shotLine(); }
   S.dock += ((S.dockOn ? 0 : -2) - S.dock) * Math.min(1, dt * 1.1); if (S.dockOn && S.dock > -.01) S.dock = 0;
   moveCrates(dt); if ((S.mode === 'play' || S.mode === 'gaze') && hold > 0 && (hold -= dt) <= 0) { if (audio.reading()) hold = .25; else nextLine(); }
@@ -442,22 +457,24 @@ function step(dt) {
   if (view.area() === 'lamp') { hatch(dt); const g = view.thomas; if (!exit) gait(g, 0, 0, now + 4, Math.sin(now * .3) * .35, 0, 0); g.arms[0].rotation.x = -.1; }
   view.valve.wheel.rotation.y += ((S.wellOn ? 9 : 0) - view.valve.wheel.rotation.y) * Math.min(1, dt * .9);
   view.wheel.rotation.y += ((S.dockOn ? 5 : 0) - view.wheel.rotation.y) * Math.min(1, dt * 1.5);
-  if (S.mode === 'title') want.copy(cam); else if (still || set?.stage || S.mode === 'read') want.copy(cam); else if (shot) want.set(...shot.cam); else if (exit) want.set(34.9, 16, 190.2); else { const up = S.mode === 'talk' ? (innerHeight > innerWidth ? -1.6 : -.6) : areaAt(P.x, P.z) === 'lamp' ? (onDeck() ? .2 : 1.2) : view.area() === 'gold' ? 2.9 : view.area() === 'mole' && P.z < 214 && P.x < 26 ? 2.6 : .5; want.set(P.x - up, P.y, P.z - up); if (view.area() === 'gallery') want.set(52.5 + (P.x - 53.5) * .5, 16, 334.5 + (P.z - 331.5) * .5); }
-  const k = Math.min(1, dt * (shot ? 1.1 : 5)); cam.x += (want.x - cam.x) * k; cam.z += (want.z - cam.z) * k; cam.y += (want.y - cam.y) * Math.min(1, dt * (shot ? 1.1 : 4));
+  if (S.mode === 'title') want.copy(cam); else if (still || set?.stage || S.mode === 'read') want.copy(cam); else if (shot) want.set(...shot.cam); else if (exit) want.set(34.9, 16, 190.2); else { const up = S.mode === 'talk' ? (innerHeight > innerWidth ? -1.6 : -.6) : areaAt(P.x, P.z) === 'lamp' ? (onDeck() ? .2 : 1.2) : view.area() === 'gold' ? 2.9 : view.area() === 'mole' && P.z < 214 && P.x < 26 ? 2.6 : .5; want.set(P.x - up, P.y, P.z - up); if (P.x < 19 && view.area() === 'tower' && S.ch === 1) { const k = Math.min(.46, Math.max(0, (Math.hypot(P.x - 6, P.z - 162.5) - 1.5) * .09)); want.x += (6.4 - P.x) * k; want.z += (162.5 - P.z) * k; } if (view.area() === 'gallery') want.set(52.5 + (P.x - 53.5) * .5, 16, 334.5 + (P.z - 331.5) * .5); }
+  if (glance) { glance.t += dt; if (S.mode !== 'play' && !S.dark || P.moving > .25 && glance.t > .3 || glance.t > 3) glance = null; else if (glance.t > .5) want.set(...glance.at); }
+  const k = Math.min(1, dt * (shot ? 1.1 : glance ? 2 : 5)); cam.x += (want.x - cam.x) * k; cam.z += (want.z - cam.z) * k; cam.y += (want.y - cam.y) * Math.min(1, dt * (shot ? 1.1 : 4));
 }
 // ---------- how bodies move. Each foot is planted and stays planted while the body passes over it.
 function leg(g, i, f, h, hip) { const d = Math.hypot(f, hip - h), L = Math.min(d, .998), k = 2 * Math.acos(L), a = Math.atan2(f, hip - h); g.legs[i].position.y = hip; g.legs[i].rotation.x = -(a + k / 2); g.knees[i].rotation.x = k; }
 function gait(g, ph, mv, t, look, pushing, crouch) {
-  const A = .5 * mv, k = g.kind, br = Math.sin(t * 1.7), shift = Math.sin(t * .55) * (1 - mv), hip = 1 - .012 - mv * (.06 + .045 * Math.cos(2 * ph)) - crouch * .36 - pushing * .1;
+  const A = .5 * mv, k = g.kind, br = Math.sin(t * 1.7), shift = Math.sin(t * .55) * (1 - mv), hip = 1 - .012 - mv * (.06 + .045 * Math.cos(2 * ph)) - crouch * .36 - Math.abs(pushing) * .1;
   const foot = p => { p = ((p % 6.2832) + 6.2832) % 6.2832; if (p < Math.PI) return [A * (1 - 2 * p / Math.PI), 0]; const q = (p - Math.PI) / Math.PI, s = q * q * (3 - 2 * q); return [A * (2 * s - 1), Math.sin(Math.PI * q) * .2 * mv]; };
   for (const i of [0, 1]) { const [f, h] = foot(ph + i * Math.PI); leg(g, i, f + (i ? .05 : -.04) * (1 - mv) + crouch * .3 - pushing * .16 * (i ? 1 : -.4), h, hip); }
-  const s = Math.cos(ph) * mv; g.body.position.y = hip - 1; g.body.position.x = shift * .03 + Math.sin(ph) * .016 * mv; g.body.rotation.set(pushing ? .34 : mv * .05 - crouch * .1, -s * .13, shift * .028 - Math.sin(ph) * .02 * mv); g.body.scale.y = 1 + br * .009 * (1 - mv);
-  g.head.rotation.set(crouch * -.06 + br * .012 - (pushing ? .2 : 0), look + s * .13, 0);
+  const s = Math.cos(ph) * mv; g.body.position.y = hip - 1; g.body.position.x = shift * .03 + Math.sin(ph) * .016 * mv; g.body.rotation.set(pushing < 0 ? -.2 : pushing ? .34 : mv * .05 - crouch * .1, -s * .13, shift * .028 - Math.sin(ph) * .02 * mv); g.body.scale.y = 1 + br * .009 * (1 - mv);
+  g.head.rotation.set(crouch * -.06 + br * .012 - (pushing ? pushing * .2 : 0), look + s * .13, 0);
   const w = Math.min(1, mv * 2), R0 = resting(g, t), H = R0 || HOLD[k] || HOLD.officer, free = R0 || k === 'woman' || k === 'soldier' ? w : 0; // people walk with their arms down
+  const q = Math.cos(ph - .42) * mv; // an arm goes with the other leg, and it's a little behind it
   const arm = (i, a, e, y = 0) => { g.arms[i].rotation.set(a, y, (i ? 1 : -1) * -.045); g.elbows[i].rotation.x = e; };
-  if (pushing) { arm(0, -1.15, -.5); arm(1, -1.15, -.5); }
-  else if (k === 'priest') { arm(0, -s * .55 - crouch * .3, -.18 - Math.max(0, -s) * .5 - crouch * .9); arm(1, -.12 + s * .16 - crouch * .1, -.75 + s * .08); }
-  else for (const i of [0, 1]) { const sw = (i ? 1 : -1) * s * .5; arm(i, H[i * 3] * (1 - free) + (k === 'man' && i ? 0 : sw) + br * .012, H[i * 3 + 1] * (1 - free) - .2 * free - Math.max(0, sw) * .3, H[i * 3 + 2] * (1 - free)); }
+  if (pushing) { const e = pushing < 0 ? -.12 : -.5; arm(0, -1.15, e); arm(1, -1.15, e); }
+  else if (k === 'priest') { arm(0, .05 * mv + q * .42 - crouch * .3, -.2 - Math.max(0, -q) * .42 - mv * .06 - crouch * .9, -.05 * mv); arm(1, -.12 - q * .13 - crouch * .1, -.75 - q * .07); }
+  else for (const i of [0, 1]) { const sw = (i ? -1 : 1) * q * .42; arm(i, H[i * 3] * (1 - free) + (k === 'man' && i ? 0 : sw) + br * .012, H[i * 3 + 1] * (1 - free) - .2 * free - Math.max(0, -sw) * .55, H[i * 3 + 2] * (1 - free)); }
   g.tails.forEach((q, i) => { const lf = i ? foot(ph + Math.PI)[0] : foot(ph)[0]; q.position.y = .98 + hip - 1; q.rotation.x = Math.max(-.12, -lf * .7) + mv * .14 - crouch * .5 + Math.sin(t * 2.1 + i) * .025; }); if (g.scarfBits && g !== hero) trail(g, mv, t);
 }
 const trail = (g, mv, t) => { const bent = Math.max(0, g.body.rotation.x - .06); g.scarfBits.forEach((q, i) => { q.rotation.x = (i ? 0 : -Math.min(bent, .1 + mv * .6)) + .14 + mv * (i ? .16 : .75) + Math.sin(t * 3.8 - i * 1.1) * (.07 + mv * .16); q.rotation.z = Math.sin(t * 2.9 - i * .9) * .08; }); }; // the scarf
@@ -484,7 +501,7 @@ function big(t, then) { const b = $('big'); b.textContent = t; b.hidden = false;
 // two buttons and not much time. then(0) or then(1); if he does nothing, whatever's happening goes on happening, and that's 1 as well
 let pairT = 0; function pair(a, b, s, then) { const g = $('pair'); clearTimeout(pairT); g.hidden = true; g.replaceChildren(); if (!a) return; const done = v => { clearTimeout(pairT); g.hidden = true; g.replaceChildren(); then(v); }; [a, b].forEach((t, i) => { const e = document.createElement('button'); e.textContent = t; e.onclick = ev => { ev.stopPropagation(); done(i); }; g.append(e); }); const bar = document.createElement('i'); bar.style.animationDuration = s + 's'; g.append(bar); g.hidden = false; pairT = setTimeout(() => done(1), s * 1000); }
 const give = { pair, who: () => known, S, P, view, audio, fx, hero, say, talk, filmed, gaze, scene, wait, quest, place, snap, save, gait, input, finish: () => finishCh(), shake: v => { quake = Math.max(quake, v); }, die, black: v => { $('black').style.opacity = v; if (S.mode === 'play') $('hud').hidden = v > .5; }, setSet: q => { set = q; }, setLens: q => { if (!q) { lens = null; return; } if (q.p) { lens = q; if (q.cam) cam.set(...q.cam); return; } const s = Math.sin(q.a), c = Math.cos(q.a), [x, , z] = ORIGIN, w = set.wall; lens = { p: [x + s * 1.3, 1.6 + q.h, z + c * 1.3], t: [x + s * 5.4, 1.78 + q.h, z + c * 5.4], fov: innerWidth > innerHeight ? 46 : 60 }; set.key = [x + s * 3.4 - c * .5, 1.2 + q.h, z + c * 3.4 + s * .5, 8.5 * w.dim, 7, 0xffcf96]; cam.set(x, 1 + q.h, z); },
-  writeWall: (t, wall, size, label = 'Stop reading') => { const n = $('narr'), on = t !== null; $('goal').hidden = $('menuB').hidden = on; queue = []; hold = 0; after = null; S.busy = false; n.style.fontSize = ''; n.classList.toggle('wall', !!wall); if (!t) { n.classList.remove('on'); ink = null; } else { if (size < 1) n.style.fontSize = 28 * size + 'px'; write(n, t); n.classList.add('on'); } $('act').hidden = !on || !label; $('act').textContent = label; } };
+  writeWall: (t, wall, size, label = 'Stop reading') => { const n = $('narr'), on = t !== null; $('goal').hidden = $('menuB').hidden = on; queue = []; hold = 0; after = null; S.busy = false; n.style.fontSize = ''; n.classList.toggle('wall', !!wall); if (!t) { n.classList.remove('on'); ink = null; } else { if (size < 1) n.style.fontSize = 28 * size + 'px'; write(n, t); n.classList.add('on'); const w = MUMBLE.on && whose(t); if (w) audio.murmur.start(w, t, CPS, true); } if ($('act').textContent !== label || $('act').hidden) act.at = performance.now(); $('act').hidden = !on || !label; $('act').textContent = label; } };
 const CH = { 2: chapter2(give), 3: chapter3(give), 4: chapter4({ ...give, hud: v => { $('hud').hidden = !v; } }), 5: chapter5({ ...give, hud: v => { $('hud').hidden = !v; }, skipper: v => { $('skip').hidden = !v; } }), 6: chapter6({ ...give, hud: v => { $('hud').hidden = !v; } }), 7: chapter7({ ...give, ask: big, hud: v => { $('hud').hidden = !v; } }) }; two = CH[2]; const readOn = () => { if (!written()) settleInk(ink.t.length); else two.follow(); };
 let last = 0, slow = 0, q = 1, raf;
 function loop(t) { raf = requestAnimationFrame(loop); const dt = Math.min(.05, (t - last) / 1000 || .016); last = t; step(dt); draw(dt); if (S.mode === 'play') { slow = slow * .97 + (dt > .034 ? .03 : 0); if (slow > .6 && q > .55) { q -= .2; slow = 0; view.size(q); draw(0); } } }
@@ -501,10 +518,20 @@ const TITLES = { 1: 'Chapter one: Thomas', 2: 'Chapter two: Jacob', 3: 'Chapter 
 const PARTS2 = [['streets', 'The empty streets', 0], ['underpass', 'The underpass', 1], ['round', 'Round by the school', 1.5], ['flats', 'The flats', 2], ['wall', 'The wall', 4], ['jacob', 'Jacob', 5]];
 const place0 = d => d.ch > 1 ? ({ 2: PARTS2, 3: PARTS3, 4: PARTS4, 5: PARTS5, 6: PARTS6, 7: PARTS7 }[d.ch]).reduce((n, p) => (d.check | 0) >= p[2] ? p[1] : n, '') : PARTS.reduce((n, p) => (d.check | 0) >= p[2] ? p[1] : n, '');
 const START = { church: () => PLACES[0][1][0][1], town: () => ({ check: 1 }), harbour: () => ({ check: 3, at: [44.5, 64.6] }), breakwater: () => ({ check: 8, mole: 0 }), tower: () => ({ check: FOOT }), lamp: () => ({ check: LAMP }) };
+// how far he's ever got in each chapter. A part opens when you've been to it, and stays open
+const REACH = 'gotf-fan-reach', reached = () => { try { return JSON.parse(localStorage.getItem(REACH)) || {}; } catch { return {}; } };
+const got = () => { const n = S.ch, c = n > 1 ? two.C.check : S.check, r = reached(); if (!(r[n] >= c)) { r[n] = c; try { localStorage.setItem(REACH, JSON.stringify(r)); } catch { } } };
+const ALLPARTS = { 1: PARTS, 2: PARTS2, 3: PARTS3, 4: PARTS4, 5: PARTS5, 6: PARTS6, 7: PARTS7 }, DONE = [0, 'one', 'two', 'three', 'four', 'five', 'six', 'seven']; let shut = false; // shut: how the list looks to somebody who's just started, for checking
 function chapters() {
-  const f = finished(), list = $('list'), el = (t, x) => { const e = document.createElement(t); e.textContent = x; return e; }, grid = (parts, open, go) => { const box = document.createElement('div'); box.className = 'parts'; for (const [id, name, at] of parts) { const b = document.createElement('button'), im = new Image(); im.src = `img/parts/${id}.png`; im.alt = ''; b.append(im, el('span', name)); b.disabled = !open(at); b.onclick = () => { $('chapters').hidden = true; S.met = {}; go(id, at); }; box.append(b); } return box; };
-  const one = ADMIN || f.one, two2 = ADMIN || f.two, say2 = two2 ? 'Start from any part.' : one ? 'Finish the chapter once to open the rest of its parts.' : 'Finish chapter one first.';
-  list.replaceChildren(el('h3', 'Chapter one: Thomas'), el('p', one ? 'Start from any part.' : 'Finish the chapter once to open its parts.'), grid(PARTS, () => one, id => jump(START[id]())), el('h3', 'Chapter two: Jacob'), el('p', say2), grid(PARTS2, at => two2 || one && !at, (id, at) => jump({ two: at })), el('h3', TITLES[3]), el('p', ADMIN || f.three ? 'Start from any part.' : two2 ? 'Finish the chapter once to open the rest of its parts.' : 'Finish chapter two first.'), grid(PARTS3, at => ADMIN || f.three || two2 && !at, (id, at) => jump({ two: at, ch: 3 })), el('h3', TITLES[4]), el('p', ADMIN || f.four ? 'Start from any part.' : ADMIN || f.three ? 'Finish the chapter once to open the rest of its parts.' : 'Finish chapter three first.'), grid(PARTS4, at => ADMIN || f.four || f.three && !at, (id, at) => jump({ two: at, ch: 4 })), el('h3', TITLES[5]), el('p', ADMIN || f.five ? 'Start from any part.' : f.four ? 'Finish the chapter once to open the rest of its parts.' : 'Finish chapter four first.'), grid(PARTS5, at => ADMIN || f.five || f.four && !at, (id, at) => jump({ two: at, ch: 5 })), el('h3', TITLES[6]), el('p', ADMIN || f.six ? 'Start from any part.' : f.five ? 'Finish the chapter once to open the rest of its parts.' : 'Finish chapter five first.'), grid(PARTS6, at => ADMIN || f.six || f.five && !at, (id, at) => jump({ two: at, ch: 6 })), el('h3', TITLES[7]), el('p', ADMIN || f.seven ? 'Start from any part.' : f.six ? 'Finish the chapter once to open the rest of its parts.' : 'Finish chapter six first.'), grid(PARTS7, at => ADMIN || f.seven || f.six && !at, (id, at) => jump(at === 7.5 ? LASTLY(7) : { two: at, ch: 7 }))); $('title').classList.add('off'); $('chapters').hidden = false; $('chapters').scrollTop = 0;
+  const f = finished(), r = reached(), list = $('list'), el = (t, x, c) => { const e = document.createElement(t); e.textContent = x; if (c) e.className = c; return e; }, out = [], free = ADMIN && !shut;
+  if (ADMIN) { const b = el('button', shut ? 'Open everything' : 'See it locked, as players do', 'lockB'); b.onclick = () => { shut = !shut; chapters(); }; out.push(b); }
+  for (let n = 1; n < 8; n++) {
+    const done = free || f[DONE[n]], start = n === 1 ? r[1] >= 0 : f[DONE[n - 1]] || r[n] >= 0, open = at => done || start && (!at || r[n] >= at), name = TITLES[n], box = el('div', '', 'parts'); let left = 0;
+    ALLPARTS[n].forEach(([id, t, at], i) => { const b = document.createElement('button'), ok = open(at); if (ok) { const im = new Image(); im.src = `img/parts/${id}.png`; im.alt = ''; b.append(im); } else { left++; b.append(el('i', '')); } b.append(el('span', ok ? t : `Chapter ${n}, part ${i + 1}`)); b.disabled = !ok; b.onclick = () => { $('chapters').hidden = true; S.met = {}; if (n === 1) jump(START[id]()); else if (n === 7 && at === 7.5) jump(LASTLY(7)); else jump({ two: at, ch: n }); }; box.append(b); });
+    out.push(el('h3', done || start ? name : name.split(':')[0], done || start ? '' : 'off')); if (left) out.push(el('p', done || start ? 'The other parts open when you get to them.' : `Finish chapter ${DONE[n - 1] || 'one'} first.`)); out.push(box);
+  }
+  if (!free && !(r[1] >= 0) && !f.one) { const p = out.find(e => e.tagName === 'P'); if (p) p.textContent = 'Parts open when you get to them.'; }
+  list.replaceChildren(...out); $('title').classList.add('off'); $('chapters').hidden = false; $('chapters').scrollTop = 0;
 }
 function goHome() { tidy(); audio.cut(); audio.place('gallery'); home(); }
 function begin(d) {
@@ -519,8 +546,14 @@ $('begin').onsubmit = e => e.preventDefault(); $('fname').onkeydown = e => { if 
 $('go').onclick = () => { if ($('begin').hidden) return; $('fname').blur(); typed(first($('fname').value)); $('begin').hidden = true; $('title').classList.remove('off'); then(); };
 $('pick').onclick = chapters; $('more1').onclick = () => { goHome(); chapters(); }; $('about').onclick = () => { $('title').classList.add('off'); $('info').hidden = false; }; document.querySelectorAll('.sheet .back').forEach(b => { b.onclick = () => { b.parentElement.hidden = true; $('title').classList.remove('off'); }; });
 $('leave').onclick = () => { save(); goHome(); };
-$('menuB').onclick = () => { S.mode = 'menu'; $('reset').hidden = !puzzleHere(); $('menu').hidden = false; $('resume').focus(); }; $('resume').onclick = () => { $('menu').hidden = true; S.mode = 'play'; };
-$('reset').onclick = () => { resetPuzzle(); save(); $('resume').onclick(); };
+$('menuB').onclick = () => { S.mode = 'menu'; $('reset').hidden = !restart(); $('menu').hidden = false; $('resume').focus(); }; $('resume').onclick = () => { $('menu').hidden = true; S.mode = 'play'; };
+// the same thing, where people can see it. It asks once, because it's next door to the menu
+let sure = 0; const ask0 = v => { clearTimeout(sure); sure = v ? setTimeout(() => ask0(0), 2600) : 0; $('resetB').textContent = v ? 'Sure?' : 'Reset'; $('resetB').classList.toggle('sure', !!v); };
+$('resetB').onclick = () => { $('resetB').blur(); if (S.mode !== 'play') return; const again = !S.busy && restart() || lastSafe; if (!sure) { ask0(1); return; } ask0(0); M.stop(); P.shove = P.tug = null; if (again === lastSafe) { again(); return; } again(); snap(); save(); S.fade = 0; fx.play('scrape', 0, .6); };
+// where there's no puzzle to put back, it's the last place that was safe
+function lastSafe() { const d = load(), here = d && (d.ch || 1) === S.ch, at = S.ch > 1 ? { two: two.C.check, ch: S.ch, met: { ...S.met } } : { check: S.check, met: S.met }; S.busy = false; tidy(); S.fade = 0; fx.play('door', 0, .5); if (here) begin(d); else jump(at); }
+function resetting() { const b = $('resetB'), on = S.mode === 'play' && !$('menuB').hidden; if (b.hidden === on) { b.hidden = !on; $('goal').classList.toggle('tight', on); if (!on && sure) ask0(0); } }
+$('reset').onclick = () => { restart()?.(); save(); $('resume').onclick(); };
 $('again').onclick = goHome; $('restart').onclick = () => { try { localStorage.removeItem(S.ch > 1 ? KEYS[S.ch] : KEY); } catch { } if (S.ch > 1) { S.met = {}; jump({ two: 0, ch: S.ch }); } else location.reload(); };
 { const b = $('mumble'), say1 = () => { b.textContent = 'Voices: ' + (MUMBLE.on ? 'on' : 'off'); b.setAttribute('aria-pressed', MUMBLE.on); }; say1(); b.onclick = () => { MUMBLE.on = !MUMBLE.on; if (!MUMBLE.on) audio.murmur.stop(); try { localStorage.setItem('gotf-fan-mumble', MUMBLE.on ? 'on' : 'off'); } catch { } say1(); }; }
 $('sound').onclick = e => { const v = e.target.getAttribute('aria-pressed') !== 'true'; e.target.setAttribute('aria-pressed', v); e.target.textContent = 'Sound: ' + (v ? 'on' : 'off'); audio.setSound(v); };
@@ -587,19 +620,19 @@ function solve() { // finish the room you are in and stand at the way on
   const r = roomOf(P.x, P.z), epi = S.epi, was = S.hide, sp = { ...P }; tidy(); S.fade = 1; P.carry = P.glide = null; const on = o => jump({ ...o, met: { horn: S.met.horn } });
   if (r !== 'lamp' && r !== 'gallery') { // already standing at the way on: take it
     if (r === 'lens' && was === 6) { travel(SHADE, X.TOWER.up5); return; } if (r === 'shade' && was === 4) { travel(LAMP, X.TOWER.up3); return; } if (r === 'church' && S.done.altar && P.x > 28.5) { travel(1, null); return; }
-    findNear(); if (near?.go && !$('act').hidden && /^(Climb|Climb over|Go in)$/.test($('act').textContent)) { near.go(); return; } }
+    findNear(); if (near?.go && !$('act').hidden && /^(Climb|Through the gate|Go in)$/.test($('act').textContent)) { near.go(); return; } }
   if (r === 'church') { S.done = but('leave'); resetCrate(crates[0]); [crates[0].x, crates[0].z] = MOVED[0]; place([29.2, 133.8], 1.57); }
   else if (r === 'out') { if (S.check < 7) on({ check: S.check + 1 }); else place([12.5, 30.4], -1.57); }
   else if (r === 'mole') { if (S.mole < 11) { const i = S.mole + 1; S.mole = i; S.check = Math.max(S.check, i > 10 ? ROCK : i > 7 ? 9 : 8); mole.reset(); place(STOPS[i]); if (i === 11 && !S.met.shut) { S.met.shut = 1; snap(); shutBehind(); } } else climb(13, 207.4); }
   else if (r === 'foot') { S.wellOn = true; S.wellT = 9; S.well = 5.6; climb(5.6, 162); }
   else if (r === 'shaft') climb(15.5, 326.9);
   else if (r === 'gear') { S.handle = true; S.arm = 1; setArm(); climb(31.5, 158.4); }
-  else if (r === 'keeper') climb(53.8, 161); else if (r === 'lens') hide(6, true); else if (r === 'shade') hide(4, true);
+  else if (r === 'keeper') climb(52.2, 160.2); else if (r === 'lens') hide(6, true); else if (r === 'shade') hide(4, true);
   else { place([sp.x, sp.z], sp.face); if (epi === 0) { place([34.5, 187.2]); alone(); } else if (epi < 3) lampRoom(3, [35.6, 194.9], 0)(); else if (epi < 6) { view.setArea('lamp'); lampRoom(4, [36.5, 191.6], Math.PI)(); audio.place('lamp'); } }
   snap(); if (S.mode === 'play') quest(); if (r !== 'lamp' && r !== 'gallery') save();
 }
 if (ADMIN) admin({ ask: () => { goHome(); askName(() => { }); }, places: PLACES, said, jump, solve, S, open: () => { const t = !$('title').hidden; return !t; }, close: () => { if (!$('menu').hidden) $('resume').onclick(); } });
-document.addEventListener('visibilitychange', () => { if (document.hidden) audio.hush(); else audio.wake(); }); for (const e of ['pageshow', 'focus']) addEventListener(e, () => audio.wake()); for (const e of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(e, () => audio.wake(true), { capture: true, passive: true }); setInterval(() => { if (!document.hidden) audio.wake(); }, 2000);
+document.addEventListener('visibilitychange', () => { if (document.hidden) { audio.hush(); audio.away(); } else audio.wake(); }); for (const e of ['pagehide', 'freeze']) addEventListener(e, () => audio.away()); navigator.mediaDevices?.addEventListener?.('devicechange', () => audio.away()); for (const e of ['pageshow', 'focus']) addEventListener(e, () => audio.wake()); for (const e of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(e, () => audio.wake(true), { capture: true, passive: true }); setInterval(() => { if (!document.hidden) audio.wake(); }, 2000);
 $('loading').remove(); $('new').hidden = $('pick').hidden = false; home();
 raf = requestAnimationFrame(loop);
 window.__game = { card7: i => { S.fin = i; card(7); }, audio, hero, get two() { return two; }, readOn, jump2, lens: q => { lens = q; }, set: q => { set = q; }, SHOTS, filmed, reel: () => reel, X, can: canStand, inRect, S, P, crates, step, draw, keys, place, begin, restore, travel, arrive, stop: () => cancelAnimationFrame(raf), advance, act, cam, near: () => near, view, CHECKS, pushable, quest, goalNow, walkers, hide, mole, STOPS, LIGHTS, areaAt, die, step2, covers, M, skip: () => $('skip').click(), backdrop, shot: () => shot, snap, SPOTS, jump, solve, PLACES, tidy };

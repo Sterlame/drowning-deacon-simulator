@@ -1,19 +1,20 @@
 // A real 3D world drawn very small: textured in code, lit by a carried lantern, then
 // dithered, scaled up in hard pixels, and finished with glow and soft-focus edges.
 import * as T from '../vendor/three.min.js';
-import { W, H, cell, LEVEL, LOOSE, LIGHTS, PANS, FLOATERS, roomOf } from './level.js';
-import { build, smallThing, COATS, outfit } from './places.js';
-import { estate } from './estate.js';
-import { float } from './float.js';
-import { edges } from './edges.js';
-import { valley } from './valley.js';
-import { uni } from './uni.js';
-import { gaol } from './gaol.js';
-import { ark } from './ark.js';
-import { last } from './last.js';
-import { stages, STAGES } from './stages.js';
-import { oil } from './oil.js';
-import { faces } from './faces.js';
+import { W, H, cell, LEVEL, LOOSE, LIGHTS, PANS, FLOATERS, roomOf } from './level.js?v=20261231';
+import { build, smallThing, COATS, outfit } from './places.js?v=20261231';
+import { estate } from './estate.js?v=20261231';
+import { float } from './float.js?v=20261231';
+import { edges } from './edges.js?v=20261231';
+import { extras } from './extras.js?v=20261231';
+import { valley } from './valley.js?v=20261231';
+import { uni } from './uni.js?v=20261231';
+import { gaol } from './gaol.js?v=20261231';
+import { ark } from './ark.js?v=20261231';
+import { last } from './last.js?v=20261231';
+import { stages, STAGES } from './stages.js?v=20261231';
+import { oil } from './oil.js?v=20261231';
+import { faces } from './faces.js?v=20261231';
 
 // One tile step is exactly 16 pixels across and 12 down, so every tile edge draws the same clean stair.
 const PPU = 16 * Math.SQRT2, SIN = .75, COS = Math.sqrt(1 - SIN * SIN);
@@ -197,7 +198,7 @@ function prop(root, live, [x, z, k]) {
 }
 function dressing(root) { // rails, chains, moorings, wires: no effect on play
   const I = 0x2c3440, rail = (x0, z0, x1, z1, y) => { const n = Math.round(Math.hypot(x1 - x0, z1 - z0) / 1.5); for (let i = 0; i <= n; i++) { mesh(box(.09, .55, .09), I, 0, x0 + (x1 - x0) * i / n, y + .27, z0 + (z1 - z0) * i / n, root); } const L = Math.hypot(x1 - x0, z1 - z0); for (const h of [.28, .52]) mesh(x0 === x1 ? box(.05, .05, L) : box(L, .05, .05), I, 0, (x0 + x1) / 2, y + h, (z0 + z1) / 2, root); };
-  rail(34.6, 37, 34.6, 46.8, 1.6); rail(43.5, 44.4, 43.5, 49.8, 1.6); rail(43.5, 52.2, 43.5, 57.8, 1.6); rail(35, 44.5, 43.3, 44.5, 1.6); rail(44, 49.94, 47.9, 49.94, .8); rail(44, 52.06, 47.9, 52.06, .8); rail(35.6, 26.2, 35.6, 35.8, 1.6); rail(20, 33.5, 24.9, 33.5, .6); rail(11, 34.6, 19.8, 34.6, 1.4);
+  rail(34.6, 37, 34.6, 46.8, 1.6); rail(43.5, 44.4, 43.5, 49.8, 1.6); rail(43.5, 52.2, 43.5, 57.8, 1.6); rail(35, 44.5, 43.3, 44.5, 1.6); rail(44, 49.94, 47.9, 49.94, .8); rail(44, 52.06, 47.9, 52.06, .8); rail(35.6, 26.2, 35.6, 35.8, 1.6); rail(11, 34.6, 19.8, 34.6, 1.4);
   for (const [x, z, y] of [[26.4, 35.6, 1], [33.5, 37.4, 1], [19.5, 24.4, 1], [13.3, 13.3, 1], [16.7, 19.7, 1], [18.5, 6.6, 1]]) { mesh(cyl(.13, .17, .34, 12), I, 0, x, y + .17, z, root); mesh(cyl(.2, .16, .1, 12), I, 0, x, y + .36, z, root); }
   for (let i = 0; i < 26; i++) { const x = 5 + rnd() * 36, z = 5 + rnd() * 52; if (cell(x | 0, z | 0).t !== 'sea') continue; const m = mesh(rnd() > .5 ? box(.9 + rnd(), .1, .2) : box(.5, .3, .5), 0x6a4a34, K.wood, x, -.03, z, root); m.rotation.y = rnd() * 3; m.rotation.z = rnd() * .2; }
   const wire = (a, b) => { let p = null; for (let i = 0; i <= 12; i++) { const t = i / 12, q = new T.Vector3().lerpVectors(a, b, t); q.y -= Math.sin(t * Math.PI) * .9; if (p) { const m = mesh(box(.045, .045, p.distanceTo(q)), 0x10131f, 0, 0, 0, 0, root); m.position.copy(p).add(q).multiplyScalar(.5); m.lookAt(q); } p = q; } };
@@ -443,16 +444,16 @@ export function createScene(canvas) {
   const moon = new T.DirectionalLight(0x8fb4e0, .62); moon.castShadow = true; moon.shadow.mapSize.set(1024, 1024); Object.assign(moon.shadow.camera, { left: -15, right: 15, top: 15, bottom: -15, near: 1, far: 60 }); moon.shadow.bias = -.002; moon.shadow.normalBias = .05; S.add(moon, moon.target);
   const lantern = new T.PointLight(0xff9a3c, 17, 11, 1.35); lantern.castShadow = true; lantern.shadow.mapSize.set(256, 256); lantern.shadow.camera.near = .12; lantern.shadow.bias = -.006; lantern.shadow.normalBias = .06; S.add(lantern);
   const fixed = new T.Group(), live = new T.Group(), tall = new T.Group(); S.add(live); let watcher; // somebody up on the lighthouse
-  fixed.add(terrain()); LEVEL.buildings.forEach(b => house(fixed, ...b, null, .24)); LEVEL.drowned.forEach(b => house(fixed, ...b, -3, .12)); LEVEL.fronts.forEach(b => house(fixed, ...b, -1.45, .5)); church(fixed); { const o = new T.Group(); lighthouse(o, live, LEVEL.lighthouse); const m = bake(o); m.frustumCulled = true; m.position.set(-LEVEL.lighthouse.x, -1, -LEVEL.lighthouse.z); tall.add(m); tall.position.set(LEVEL.lighthouse.x, 1, LEVEL.lighthouse.z); live.add(tall); { const w = extra('thomas'); w.scale.setScalar(.7); w.position.set(.92, 10.5, 1.12); w.rotation.y = .62; tall.add(w); watcher = w; } } lighthouse(fixed, null, LEVEL.light2); const sets = build(kit); sets.church(fixed, live); sets.tower(fixed, live); sets.city(fixed, live); sets.films(live); const two = estate(kit), three = valley(kit), four = uni(kit), five = gaol(kit), six = ark(kit), seven = last(kit), afloat = float(kit); afloat.build(fixed, live); const stops = edges(kit); stops.build(fixed, live); four.build(fixed, live); five.build(fixed, live); six.build(fixed, live); seven.build(fixed, live); two.build(fixed, live), three.build(fixed, live); const horn = mesh(new T.ConeGeometry(.2, .6, 14).rotateZ(1.57), 0xe8dcc0, 0, 13.6, 1.3, 24.4, live); horn.visible = false; LEVEL.props.forEach(p => prop(fixed, live, p)); dressing(fixed);
-  { const g = new T.Group(); g.position.set(26.5, 1, 28.5); live.add(g); mesh(box(.6, .5, .6), 0x8a7a5e, K.quay, 0, .25, 0, g); mesh(cyl(.09, .12, .8, 10), 0x2c3440, 0, 0, .8, 0, g); wheel = new T.Group(); wheel.position.set(0, 1.2, 0); g.add(wheel); wheel.rotation.x = .35; mesh(new T.TorusGeometry(.5, .07, 8, 24).rotateX(Math.PI / 2), 0xd0382c, 0, 0, 0, 0, wheel); for (let i = 0; i < 3; i++) mesh(box(.95, .07, .07), 0xd0382c, 0, 0, 0, 0, wheel).rotation.y = i * Math.PI / 3; }
+  fixed.add(terrain()); LEVEL.buildings.forEach(b => house(fixed, ...b, null, .24)); LEVEL.drowned.forEach(b => house(fixed, ...b, -3, .12)); LEVEL.fronts.forEach(b => house(fixed, ...b, -1.45, .5)); church(fixed); { const o = new T.Group(); lighthouse(o, live, LEVEL.lighthouse); const m = bake(o); m.frustumCulled = true; m.position.set(-LEVEL.lighthouse.x, -1, -LEVEL.lighthouse.z); tall.add(m); tall.position.set(LEVEL.lighthouse.x, 1, LEVEL.lighthouse.z); live.add(tall); { const w = extra('thomas'); w.scale.setScalar(.7); w.position.set(.92, 10.5, 1.12); w.rotation.y = .62; tall.add(w); watcher = w; } } lighthouse(fixed, null, LEVEL.light2); const sets = build(kit); sets.church(fixed, live); sets.tower(fixed, live); sets.city(fixed, live); sets.films(live); const two = estate(kit), three = valley(kit), four = uni(kit), five = gaol(kit), six = ark(kit), seven = last(kit), afloat = float(kit); afloat.build(fixed, live); const stops = edges(kit); stops.build(fixed, live); const more = extras(kit); more.build(fixed); more.hill(fixed); four.build(fixed, live); five.build(fixed, live); six.build(fixed, live); seven.build(fixed, live); two.build(fixed, live), three.build(fixed, live); const horn = mesh(new T.ConeGeometry(.2, .6, 14).rotateZ(1.57), 0xe8dcc0, 0, 13.6, 1.3, 24.4, live); horn.visible = false; LEVEL.props.forEach(p => prop(fixed, live, p)); dressing(fixed);
+  { const g = new T.Group(); g.position.set(26.5, 1, 30.5); live.add(g); mesh(box(.6, .5, .6), 0x8a7a5e, K.quay, 0, .25, 0, g); mesh(cyl(.09, .12, .8, 10), 0x2c3440, 0, 0, .8, 0, g); wheel = new T.Group(); wheel.position.set(0, 1.2, 0); g.add(wheel); wheel.rotation.x = .35; mesh(new T.TorusGeometry(.5, .07, 8, 24).rotateX(Math.PI / 2), 0xd0382c, 0, 0, 0, 0, wheel); for (let i = 0; i < 3; i++) mesh(box(.95, .07, .07), 0xd0382c, 0, 0, 0, 0, wheel).rotation.y = i * Math.PI / 3; }
   const parts = chunks(fixed); parts.forEach(m => S.add(m)); let room = '';
   let area = 'out', fallT = -1, lastSeen = '', turn = 0;
   // many lamps, eight real lights: the nearest are lit, and fade as they are handed over
   LAMPS.push([12.9, 6.8, 92.9, 11, 8], [13.8, 2.8, 5.8, 8, 6]);
   LAMPS.push([0, -90, 0, 14, 9]); let wicks = 1; const src = LAMPS.map(([x, y, z, i = 24, d = 10, c = 0xffa04a, tag]) => ({ tag, p: new T.Vector3(x, y, z), i, d, c: new T.Color(c), k: 0 })), lights = Array.from({ length: 8 }, () => { const l = new T.PointLight(0xffa04a, 0, 10, 1.5); S.add(l); return l; });
-  // Everybody's got two heads: a plain one for when you're up in the air, and the one they talk to you with, for when the camera's down there with them
+  // Whoever they are, the head on their shoulders is the one they talk to you with
   const FC = faces(kit), eyeP = new T.Vector3(); let closeUp = 0; const give = g => { g.far = [...g.head.children]; g.near = FC.near(g.fc || g.kind) || 0; if (g.near) { g.near.visible = false; g.head.add(g.near); } }, always = g => { const n = g.head && FC.near(g.fc || g.kind); if (n) { g.head.clear(); g.head.add(n); g.near = 0; g.face = n; } return g; }, seen = g => { for (let o = g; o; o = o.parent) if (!o.visible) return false; return true; };
-  function near(cine, t) { if (!cine && !closeUp) return; closeUp = cine ? 1 : 0; let n = 0; for (const g of FOLK) { if (!g.head) continue; n++; if (g.face) { g.face.rotation.y = Math.sin(t * .37 + n * 2) * .07; g.face.rotation.x = Math.sin(t * .51 + n) * .025; if (cine) g.body.scale.y = 1 + Math.sin(t * 1.5 + n * 1.7) * .009; continue; } const on = !!cine && seen(g) && g.getWorldPosition(eyeP).distanceTo(v.set(...cine.p)) < 26; if (on && g.near === undefined) give(g); if (!g.near) continue; if (g.near.visible !== on) { g.near.visible = on; g.far.forEach(o => { o.visible = !on; }); } if (on) { g.near.rotation.y = Math.sin(t * .37 + n * 2) * .07; g.near.rotation.x = Math.sin(t * .51 + n) * .025; } } }
+  function near(cine, t) { closeUp = cine ? 1 : 0; let n = 0; for (const g of FOLK) { if (!g.head) continue; n++; if (!cine) { if (g.near === undefined && !g.face) give(g); if (g.near && !g.near.visible) { g.near.visible = true; g.far.forEach(o => { o.visible = false; }); } if (g.near && (g.near.rotation.x || g.near.rotation.y)) g.near.rotation.set(0, 0, 0); continue; } if (g.face) { g.face.rotation.y = Math.sin(t * .37 + n * 2) * .07; g.face.rotation.x = Math.sin(t * .51 + n) * .025; if (cine) g.body.scale.y = 1 + Math.sin(t * 1.5 + n * 1.7) * .009; continue; } const on = true; if (on && g.near === undefined) give(g); if (!g.near) continue; if (g.near.visible !== on) { g.near.visible = on; g.far.forEach(o => { o.visible = !on; }); } if (on) { g.near.rotation.y = Math.sin(t * .37 + n * 2) * .07; g.near.rotation.x = Math.sin(t * .51 + n) * .025; } } }
   const film = stages(Object.assign(Object.create(kit), { raw: kit, laughing: g => { g.laugh = FC.near(g.fc || g.kind, 1); g.laugh.visible = false; g.head.add(g.laugh); return g; }, person: k => always(person(k)), extra: (k, seat) => always(extra(k, seat)) }), S, ([x, y, z, i, d, c, on]) => { const q = { on, p: new T.Vector3(x, y, z), i, d, c: new T.Color(c), k: 0 }; src.push(q); return q; });
   const key = src[src.length - 1]; spot = new T.SpotLight(0xffc070, 1.1, 0, .13, .7, 0); spot.position.set(LEVEL.lighthouse.x, 12.15, LEVEL.lighthouse.z); S.add(spot, spot.target);
   const sea = water(seaY), dock = water(dockY, LEVEL.dock), well = water(wellY, LEVEL.well), yard = water(yardY, { x0: 4.8, z0: 424, x1: 33, z1: 437.2 }); yard.visible = false; S.add(sea, dock, well, yard); // yard: what has come over the sandbags
@@ -493,8 +494,8 @@ export function createScene(canvas) {
     if (k === 'car') { mesh(box(2.7, .34, 1.34), c, 0, 0, .33, 0, o); mesh(box(1.5, .42, 1.2), 0x101a24, K.glass, 0, .72, 0, o, .3); mesh(box(1.46, .1, 1.3), c, 0, 0, .95, 0, o); for (const a of [-1, 1]) { for (const b of [-1, 1]) { mesh(cyl(.25, .25, .2, 14).rotateX(Math.PI / 2), 0x14161c, 0, a * .82, .24, b * .6, o); mesh(box(.08, .42, .08), c, 0, a * .7, .72, b * .6, o); mesh(box(.06, .12, .24), a > 0 ? 0xffd890 : 0xb02820, K.glow, a * 1.36, .38, b * .44, o, a > 0 ? .9 : .7); } mesh(box(.1, .1, 1.3), 0x8a8e94, 0, a * 1.38, .2, 0, o); } }
     const m = bake(o); m.frustumCulled = true; const g = new T.Group(); g.add(m); live.add(g); return g; });
 
-  // the two pans in the weight room, on their chains
-  const pans = PANS.map(([x0, z0, x1, z1]) => { const o = new T.Group(); for (let i = 0; i < 9; i++) mesh(box(3, .14, .33), pick([0x8a6240, 0x7a5236]), K.wood, 0, -.07, -1.32 + i * .33, o); for (const a of [-1, 1]) { mesh(box(.14, .2, 3), 0x2c3440, 0, a * 1.43, -.12, 0, o); for (const b of [-1, 1]) { const c = mesh(cyl(.035, .035, 3.9, 6), 0x2c3440, 0, a * .72, 1.8, b * .72, o); c.rotation.set(-b * .37, 0, a * .37); } } mesh(cyl(.05, .05, 9, 6), 0x2c3440, 0, 0, 8, 0, o); const m = bake(o); m.frustumCulled = true; const g = new T.Group(); g.add(m); g.position.set((x0 + x1 + 1) / 2, 8, (z0 + z1 + 1) / 2); live.add(g); return g; });
+  // the two pans in the weight room, on their chains. There's paint on the one that wants the crates
+  const pans = PANS.map(([x0, z0, x1, z1]) => { const o = new T.Group(); for (let i = 0; i < 9; i++) mesh(box(3, .14, .33), pick([0x8a6240, 0x7a5236]), K.wood, 0, -.07, -1.32 + i * .33, o); for (const a of [-1, 1]) { mesh(box(.14, .2, 3), 0x2c3440, 0, a * 1.43, -.12, 0, o); for (const b of [-1, 1]) { const c = mesh(cyl(.035, .035, 3.9, 6), 0x2c3440, 0, a * .72, 1.8, b * .72, o); c.rotation.set(-b * .37, 0, a * .37); } } mesh(cyl(.05, .05, 9, 6), 0x2c3440, 0, 0, 8, 0, o); if (x0 < 10) for (const [a, b] of [[-.5, 1], [.5, 1]]) more.bay(o, a * 1.1, b * .86, 0); const m = bake(o); m.frustumCulled = true; const g = new T.Group(); g.add(m); g.position.set((x0 + x1 + 1) / 2, 8, (z0 + z1 + 1) / 2); live.add(g); return g; });
 
   const cam = new T.OrthographicCamera(-1, 1, 1, -1, 1, 141), cam2o = new T.OrthographicCamera(-1, 1, 1, -1, 1, 141), pcam = new T.PerspectiveCamera(50, 1, .3, 420), pcam2 = new T.PerspectiveCamera(50, 1, .3, 420); // the second pair is for filming: st.cine = { p, t, fov }
   const rt = (o = {}) => new T.WebGLRenderTarget(4, 4, { minFilter: T.NearestFilter, magFilter: T.NearestFilter, ...o }), lin = { minFilter: T.LinearFilter, magFilter: T.LinearFilter, depthBuffer: false };

@@ -1,8 +1,8 @@
 // Chapter six: John. A corridor filling up, a hatch, five men on a chain, some soup, a bridge, and a road, twice.
 // Words in story6.js, places in ark.js.
-import * as Y from './story6.js';
-import { cell, DOORS6, SHUTTER, TRAIL, GAP6, BOARDS6 } from './level.js';
-import { person, extra, pose, AREAS, REST, kit } from './scene.js';
+import * as Y from './story6.js?v=20261231';
+import { cell, DOORS6, SHUTTER, TRAIL, GAP6, BOARDS6 } from './level.js?v=20261231';
+import { person, extra, pose, AREAS, REST, kit } from './scene.js?v=20261231';
 import { Object3D } from '../vendor/three.min.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
@@ -249,5 +249,5 @@ export function chapter6({ scene, S, P, view, audio, fx, hero, say, talk, filmed
   const solve = () => { const q = m(), k = kind(); Object.assign(q, { cell: { wake6: 1, keys: 1 }, block: { dennis1: 1, tiny1: 1, lad: 1 }, stores: { stores6: 1 }, walk: { clip1: 1, arm6: 1 }, mess: { soup1: 1, matt6: 1 }, day: { work1: 1 } }[k] || {}); if (k === 'day' && !C.over) { C.laid = 4; C.beam = 0; bridge(4); A.plank.visible = false; crossing(); } else if (k === 'bed') return; else begin(C.check + 1, 1); };
   function after() { const q = m(), k = kind(); if (k === 'block') say(Y.BLOCK.off); if (k === 'mess' && !q.soup1) say(Y.MESS.off); if (k === 'day' && !q.work1) say(Y.MORNING.off); }
   const pace = () => { const k = kind(); return k === 'walk' && view.area() === 'track' ? (m().arm6 ? .74 : .92) : k === 'day' && C.beam === 1 ? .62 : k === 'road2' ? .72 : k === 'road1' ? .8 : k === 'stores' && S.sea > SWIM ? .62 : C.tow && k === 'block' ? .6 : 1; };
-  return { escape, jostle: () => /walk|day|stores/.test(kind()) || !!C.wedge, C, story: Y, spots, block, wade: 2.6, ground: () => view.area() === 'stores' && S.sea > SWIM ? S.sea - SWIM : undefined, wetAt: () => S.sea, step, frame, locked: () => !!(C.busy && kind() !== 'block' || C.sit || C.end || C.kneel || C.over || view.area() === 'yard'), goal, restore, data: () => ({ ch: 6, check: C.check, met: S.met, heard: S.heard }), after, prep, solve, make, quest: name, keep: () => null, inner: () => 0, beam: () => null, pace, folk: () => folk, begin, mine, along, LONG, dry: () => [] };
+  return { puzzle: () => kind() === 'stores' && m().stores6 && !C.busy && !C.lift6 && !C.open ? () => { stores(); quest(); } : null, escape, jostle: () => /walk|day|stores/.test(kind()) || !!C.wedge, C, story: Y, spots, block, wade: 2.6, ground: () => view.area() === 'stores' && S.sea > SWIM ? S.sea - SWIM : undefined, wetAt: () => S.sea, step, frame, locked: () => !!(C.busy && kind() !== 'block' || C.sit || C.end || C.kneel || C.over || view.area() === 'yard'), goal, restore, data: () => ({ ch: 6, check: C.check, met: S.met, heard: S.heard }), after, prep, solve, make, quest: name, keep: () => null, inner: () => 0, beam: () => null, pace, folk: () => folk, begin, mine, along, LONG, dry: () => [] };
 }

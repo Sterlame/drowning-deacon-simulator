@@ -3,9 +3,9 @@
 // a, b = the camera at the start and end { p: position, t: looking at, fov }; sea = [level at the start, at the end]
 // stage = one of the sets in stages.js instead; then every place is measured from the middle of that set, look = where the light and weather gather
 // set = what is put out for the shot; move = the parts of it that change, [from, to]
-import { ORIGIN } from './stages.js?v=20261231e';
+import { ORIGIN } from './stages.js?v=20261231f';
 
-import { LOOKED } from './paintings.js?v=20261231e';
+import { LOOKED } from './paintings.js?v=20261231f';
 export const SHOTS = { ...LOOKED,
   // ---------- chapter four
   // chapter seven

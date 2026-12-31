@@ -97,7 +97,7 @@ export const TALK = {
     { label: 'z' }, ['lad', 'If they do come and get us, and it’s in the night, will you bang on the wall? In case I’m asleep?'], ['priest', 'I’ll bang on the wall.'],
   ],
   matt3: [
-    ['matt', 'Do you still say your prayers?'], ['priest', 'I’ve been meaning to.'], ['matt', 'I became a priest for the wrong reason, you know. My mum died, and I used to lie there at night, thinking about her down in the ground. I couldn’t stop thinking about what was happening to her.'], ['matt', 'So I’d say my prayers, to drown it out. That’s all that my vocation ever was. I was **humming**.'],
+    ['matt', 'Do you still say your prayers?'], ['priest', 'I’ve been meaning to.'], ['matt', 'I became a priest for the wrong reason, you know. My mum died, and I used to lie there at night, thinking about her down in the ground.'], ['matt', 'I couldn’t stop thinking about what was happening to her.'], ['matt', 'So I’d say my prayers, to drown it out. That’s all that my vocation ever was. I was **humming**.'],
     { choices: [['That’s how it starts for most of us.', 'a'], ['Did it help?', 'b'], ['Do you think she’s in heaven?', 'c']] },
     { label: 'a' }, ['matt', 'Is it? You might have **told** me.'], { goto: 'z' }, { label: 'b' }, ['matt', 'It did, yes. And then I met Mary, and I found I didn’t need the noise any more.'], { goto: 'z' }, { label: 'c' }, ['matt', 'I think she’s in Eastfield Cemetery. I’d love to be wrong about that.'],
     { label: 'z' }, ['priest', 'You still haven’t told me what they arrested you for.'], ['matt', 'Oh, God. The **tuna**.'], ['inner', 'He’d told me about his wife dying, and he’d hardly blinked. He went bright red about the tuna.'],

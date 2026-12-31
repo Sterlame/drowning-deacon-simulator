@@ -1,6 +1,6 @@
 // What joins one place to the next: the bit of corridor, stair, road or ladder you came by, so nowhere starts in the middle of nothing
 import * as T from '../vendor/three.min.js';
-import { cell } from './level.js?v=20261231e';
+import { cell } from './level.js?v=20261231f';
 
 // where he walks in from, when it isn't simply the way he's facing: [x, z he ends at, x, z he starts at, how far below]
 const FROM = [
@@ -54,9 +54,10 @@ export function joins(kit, door) {
     // ---------- chapters five and six: the prison
     run(root, 30, 942, 'x', at(28, 942), 9, 5, { floor: 0x6a7474, wall: 0x5c6868, h: 3 });
     door(root, 8.04, at(9, 943), 943, Math.PI / 2, { w: 1.3, h: 2.2 }); door(root, 8.04, at(9, 970), 970.4, Math.PI / 2, { w: 1.3, h: 2.2 });
-    // his library, her front room, the shop: the street outside
+    // his library: the street outside
     const S = { floor: 0x6c6a70, wall: 0, light: 0, kerb: .14 }, street = (x, z, y, w = 1.4) => { door(root, x, y, z, Math.PI / 2, { open: true, w, h: 2.3 }); run(root, x, z, 'x', y - .06, 9, 4, S); mesh(cyl(.06, .09, 3, 8), IRON, 0, x + 3.6, y + 1.4, z - 1.7, root); lamp(root, x + 3.6, y + 3, z - 1.7, 12, 6); };
-    street(26, 1052, at(24, 1052)); street(21, 1079.6, at(19, 1079)); street(31, 1114.8, at(29, 1114), 2);
+    street(26, 1052, at(24, 1052));
+    door(root, 34.4, at(29, 1114), 1114.8, Math.PI / 2, { open: true, w: 1.5, h: 2.2 }); run(root, 31, 1114.8, 'x', at(29, 1114), 11, 3, { floor: 0x5a6a68, wall: 0x6a7674 }); // the way in at the back, for the staff: the sea's coming in at the front
     // the hut they eat in, and the one they sleep in: mud, and duckboards
     const mud = (x, z, y) => { door(root, x, y, z, 0, { open: true, w: 1.5, h: 2.2 }); run(root, x, z, 'z', y - .1, 9, 5, { floor: 0x4c4234, kind: K.rock, kerb: 0, light: 0 }); for (let i = 0; i < 9; i++) mesh(box(1.5, .07, .3), dim(0x9a7a50, i / 11), K.wood, x + Math.sin(i) * .06, y - .04, z + .5 + i * .72, root); };
     mud(27.6, 1243.1, at(27, 1241)); mud(42.5, 1239.1, at(42, 1237));

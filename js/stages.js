@@ -2,8 +2,9 @@
 // Each stands on its own far out past the edge of the map, and is built the first time it is wanted.
 // Measurements in films.js are from the middle of the set; ORIGIN is where that is in the world.
 import * as T from '../vendor/three.min.js';
-import { leaf } from './valley.js?v=20261231e';
-import { PAINTED, paintings } from './paintings.js?v=20261231e';
+import { insides } from './insides.js?v=20261231f';
+import { leaf } from './valley.js?v=20261231f';
+import { PAINTED, paintings } from './paintings.js?v=20261231f';
 
 export const ORIGIN = [-150, 0, 176];
 // what each one shows, and the mood it is lit with (moods are in scene.js)
@@ -24,6 +25,7 @@ export const STAGES = {
 for (const n in PAINTED) STAGES[n] = { sea: !!PAINTED[n][1], rain: !!PAINTED[n][2], mood: PAINTED[n][0] };
 
 export function stages(kit, S, light) {
+  const inside = insides(kit.raw || kit);
   const { mesh, box, cyl, ball, slab, K, rnd, pick, house, bake, extra, time, fogv, NOISE } = kit, PI = Math.PI, IRON = 0x2c3440, OAK = 0x5a3626, STONE = 0x9a9094, TRIM = 0xb8a070;
   let making = ''; const [OX, , OZ] = ORIGIN, built = {}, flash = { value: 0 };
   const lamp = (x, y, z, i, d, c = 0xffa04a) => light([OX + x, y, OZ + z, i, d, c, making]);
@@ -209,7 +211,7 @@ export function stages(kit, S, light) {
       { const v = V.pc = new T.Group(), q = big(0x2c3a4c, 0); q.position.set(3.4, -.5, -2.6); q.rotation.set(.1, .5, -.34); solid(q, v); mesh(box(.3, .16, .3), 0x3a6aff, K.glow, 3.3, 1.86, -3.4, v, 2); const p = v.p = kit.person('pcb'); p.position.set(-.1, 0, -.35); p.rotation.y = .15; p.scale.setScalar(1.02); v.add(p); const t = v.torch = new T.Group(); mesh(cyl(.045, .055, .3, 8).rotateX(PI / 2), 0x2a2a2c, 0, 0, 0, 0, t); mesh(cyl(.06, .06, .03, 10).rotateX(PI / 2), 0xfff4d8, K.glow, 0, 0, .16, t, 3); const h = halo(.55, 0xffe0b0, .34); h.position.z = .2; t.add(h); v.add(t); }
       { // the same constable, later on, in the village street: his own front door, and the light he hasn't been able to turn off
         const v = V.pcv = new T.Group(), o = new T.Group(), W = 0x6e6050; for (let x = -8; x < 8; x++) for (let z = -3; z < 5; z++) mesh(box(.98, .2, .98), pick([0x5a564e, 0x4e4a44, 0x64605a]), K.flag, x + .5, -.06 + rnd() * .03, z, o); mesh(box(9, 5.4, .5), W, K.quay, -2.6, 2.7, -3.4, o); mesh(box(8, 5, .5), 0x57534c, K.quay, 6.2, 2.5, -3.7, o); mesh(box(17, .4, .8), 0x3a3c42, K.tile, 0, 5.4, -3.4, o);
-        mesh(box(1.3, 2.7, .1), 0xffb468, K.glow, 1.05, 1.35, -3.12, o, .95); for (const s of [-.76, .76]) mesh(box(.2, 2.9, .3), 0x8a8478, K.quay, 1.05 + s, 1.45, -3.08, o); mesh(box(1.8, .24, .34), 0x8a8478, K.quay, 1.05, 2.86, -3.08, o); mesh(box(1.2, 2.6, .09), 0x5a1e1a, K.wood, 2.1, 1.3, -2.62, o).rotation.y = -1.2; mesh(box(1.7, .16, .6), 0x6a655c, K.quay, 1.05, .06, -2.8, o); mesh(box(.3, .5, .3), 0x2a2622, 0, .75, 1.5, -3.02, o);
+        inside(o, 1.05, 0, -3.1, 1.3, 2.7, 'house', .5); for (const s of [-.76, .76]) mesh(box(.2, 2.9, .3), 0x8a8478, K.quay, 1.05 + s, 1.45, -3.08, o); mesh(box(1.8, .24, .34), 0x8a8478, K.quay, 1.05, 2.86, -3.08, o); mesh(box(1.2, 2.6, .09), 0x5a1e1a, K.wood, 2.1, 1.3, -2.62, o).rotation.y = -1.2; mesh(box(1.7, .16, .6), 0x6a655c, K.quay, 1.05, .06, -2.8, o); mesh(box(.3, .5, .3), 0x2a2622, 0, .75, 1.5, -3.02, o);
         for (const [x, y, on] of [[-1.6, 1.9, 0], [-4, 1.9, 1], [-1.6, 4.1, 0], [1, 4.1, 1], [5, 1.9, 0], [7, 4, 0]]) { mesh(box(1.24, 1.24, .12), 0x8a8478, K.quay, x, y, -3.1, o); mesh(box(.98, .98, .14), on ? 0xe8a050 : 0x0c1218, on ? K.glow : K.glass, x, y, -3.08, o, on ? .6 : .15); mesh(box(.06, .98, .18), 0x3a342c, 0, x, y, -3.06, o); mesh(box(.98, .06, .18), 0x3a342c, 0, x, y, -3.06, o); }
         mesh(cyl(.05, .07, 3.6, 7), IRON, 0, -3, 1.8, -1.4, o); mesh(box(.3, .4, .3), 0x1a1e24, K.glass, -3, 3.7, -1.4, o); solid(o, v); }
       V.pcv.p = V.pc.p; V.pcv.torch = V.pc.torch;

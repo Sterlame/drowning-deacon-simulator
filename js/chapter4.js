@@ -1,9 +1,9 @@
 // Chapter four: Simon. Seven floors: the hall, the library, the lift shaft, the science floor, the flats, the last landing, and the roof.
 // Words in story4.js, places in uni.js and climb.js. Nobody is ever shown going, or on the steps. The ring only gets smaller, and only while nobody is looking at it.
-import * as Y from './story4.js?v=20261231e';
-import { cell, PANES, CASES, RINGAT, setCase, WET, SHUT } from './level.js?v=20261231e';
-import { person, extra, pose, kit } from './scene.js?v=20261231e';
-import { SILK } from './uni.js?v=20261231e';
+import * as Y from './story4.js?v=20261231f';
+import { cell, PANES, CASES, RINGAT, setCase, WET, SHUT } from './level.js?v=20261231f';
+import { person, extra, pose, kit } from './scene.js?v=20261231f';
+import { SILK } from './uni.js?v=20261231f';
 import { Group } from '../vendor/three.min.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), ease = x => x * x * (3 - 2 * x);

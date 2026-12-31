@@ -59,7 +59,7 @@ export const TALK = {
     { label: 'a' }, ['elsie', 'He said he was tired. He said they never stopped talking to him, day or night. I told him he ought to put his foot down. I thought he meant **us**.'], { goto: 'z' },
     { label: 'b' }, ['harold', 'No.'], ['elsie', 'Yes.'], { wait: 2 }, ['elsie', 'I wasn’t frightened of him. I was frightened of whatever it was he kept looking at.'], { goto: 'z' },
     { label: 'c' }, ['elsie', 'He used to say he’d had six friends, and that you were the funniest people he’d ever met. He wrote to you all, every Christmas.'], ['inner', 'I had never had a letter from him. I told her we’d been very young.'],
-    { label: 'z' }, ['elsie', 'We let our birds go before we left. It didn’t seem fair to leave them shut in. But they won’t go. They keep on flying back down to the village. It’s the lights, I think. They think it’s the morning.'],
+    { label: 'z' }, ['elsie', 'We let our birds go before we left. It didn’t seem fair to leave them shut in.'], ['elsie', 'But they won’t go. They keep on flying back down to the village. It’s the lights, I think. They think it’s the morning.'],
   ],
   // Somebody in the headlights, thirty yards off. There is time to do one thing
   road: [
@@ -121,10 +121,10 @@ export const WALLS = [
 ];
 export const STOPPED = ['There was more. I didn’t read it.'];
 // with the constable, or without him
-export const CAR = ['The car started first time. I’ve never understood that.', 'Somebody had pushed a notebook in through the window, and it had landed on the seat. “Painted,” it said, at the top. Underneath, he’d managed three more words. “Some people died.”', 'I put it in the glove box, and I shut it.', 'There was one light still on in the village. I told myself he’d have gone up the hill.'];
+export const CAR = ['The car started first time. I’ve never understood that.', 'Somebody had pushed a notebook in through the window, and it had landed on the seat. “Painted,” it said, at the top.', 'Underneath, he’d managed three more words. “Some people died.”', 'I put it in the glove box, and I shut it.', 'There was one light still on in the village. I told myself he’d have gone up the hill.'];
 export const CAR2 = ['The car started first time. I’ve never understood that.', 'The constable sat in the back, like a child. He didn’t say anything until we got to the top.', '“Some people died, sir,” he said. “I’ll leave it at that, if you don’t mind.”', 'I said I didn’t mind. I could have asked him how many.', '“I’m going to put that I never went in,” he said. “Is that all right?”'];
 export const ENDING = [
-  { shot: 'leaving', lines: ['Suppose it was true, what he’d written up there. Then God had told it to the one man who couldn’t bear to hear it. And suppose it wasn’t. Then Bartholomew had been shut up in there with it for ten years, all on his own.', 'I tried to work out which was worse.'] },
+  { shot: 'leaving', lines: ['Suppose it was true, what he’d written up there. Then God had told it to the one man who couldn’t bear to hear it.', 'And suppose it wasn’t. Then Bartholomew had been shut up in there with it for ten years, all on his own.', 'I tried to work out which was worse.'] },
   { shot: 'still', lines: ['By the morning, the whole valley was under water. It was so beautiful that you’d have wanted to paint it.'], hold: 2 },
 ];
 export const LOOK = {

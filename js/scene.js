@@ -1,21 +1,21 @@
 // A real 3D world drawn very small: textured in code, lit by a carried lantern, then
 // dithered, scaled up in hard pixels, and finished with glow and soft-focus edges.
 import * as T from '../vendor/three.min.js';
-import { W, H, cell, LEVEL, LOOSE, LIGHTS, PANS, FLOATERS, roomOf } from './level.js?v=20261231e';
-import { build, smallThing, COATS, outfit } from './places.js?v=20261231e';
-import { estate } from './estate.js?v=20261231e';
-import { float } from './float.js?v=20261231e';
-import { edges } from './edges.js?v=20261231e';
-import { extras } from './extras.js?v=20261231e';
-import { joins } from './joins.js?v=20261231e';
-import { valley } from './valley.js?v=20261231e';
-import { uni } from './uni.js?v=20261231e';
-import { gaol } from './gaol.js?v=20261231e';
-import { ark } from './ark.js?v=20261231e';
-import { last } from './last.js?v=20261231e';
-import { stages, STAGES } from './stages.js?v=20261231e';
-import { oil } from './oil.js?v=20261231e';
-import { faces } from './faces.js?v=20261231e';
+import { W, H, cell, LEVEL, LOOSE, LIGHTS, PANS, FLOATERS, roomOf } from './level.js?v=20261231f';
+import { build, smallThing, COATS, outfit } from './places.js?v=20261231f';
+import { estate } from './estate.js?v=20261231f';
+import { float } from './float.js?v=20261231f';
+import { edges } from './edges.js?v=20261231f';
+import { extras } from './extras.js?v=20261231f';
+import { joins } from './joins.js?v=20261231f';
+import { valley } from './valley.js?v=20261231f';
+import { uni } from './uni.js?v=20261231f';
+import { gaol } from './gaol.js?v=20261231f';
+import { ark } from './ark.js?v=20261231f';
+import { last } from './last.js?v=20261231f';
+import { stages, STAGES } from './stages.js?v=20261231f';
+import { oil } from './oil.js?v=20261231f';
+import { faces } from './faces.js?v=20261231f';
 
 // One tile step is exactly 16 pixels across and 12 down, so every tile edge draws the same clean stair.
 const PPU = 16 * Math.SQRT2, SIN = .75, COS = Math.sqrt(1 - SIN * SIN);

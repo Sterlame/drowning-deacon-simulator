@@ -1,6 +1,6 @@
 // The sets for chapter one: the church, the city, the rooms of the tower. Built from the pieces in scene.js.
 import * as T from '../vendor/three.min.js';
-import { cell, LEVEL, LIGHTS } from './level.js?v=20261231e';
+import { cell, LEVEL, LIGHTS } from './level.js?v=20261231f';
 
 export function build(kit) {
   const { mesh, box, cyl, ball, slab, K, rnd, pick, LAMPS, house, person, bake, extra, shatter } = kit, PI = Math.PI, IRON = 0x2c3440, OAK = 0x5a3626, STONE = 0x9a9094, TRIM = 0xb8a070;

@@ -1,8 +1,10 @@
 // Chapter two: the poor district, and Jacob's church. Its own dice, so nothing in chapter one moves when this changes.
 import * as T from '../vendor/three.min.js';
-import { cell } from './level.js?v=20261231e';
+import { insides } from './insides.js?v=20261231f';
+import { cell } from './level.js?v=20261231f';
 
 export function estate(kit) {
+  const inside = insides(kit);
   const { mesh, box, cyl, ball, slab, K, LAMPS: ALL, extra, person } = kit, D = 44, LAMPS = { push: (...l) => l.forEach(([x, y, z, ...o]) => ALL.push([x, y, z + D, ...o])) }, PI = Math.PI, IRON = 0x2c3440, CONC = 0x74767a, CONC2 = 0x63656a, STAIN = 0x4c4e52, PEBBLE = 0x7c6c5c;
   let seed = 4021; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, pick = a => a[rnd() * a.length | 0], some = p => rnd() < p;
   const live = new T.Group(), heads = new T.Group(), Y = 1;
@@ -37,7 +39,7 @@ export function estate(kit) {
     mesh(box(w, h, d), PEBBLE, K.quay, w / 2, h / 2, d / 2, g); mesh(box(w + .12, .7, d + .12), 0x54504c, K.brick, w / 2, .35, d / 2, g); for (let i = 0; i < 26; i++) { const q = .5 + rnd() * 1.8; mesh(box(.16 + rnd() * .5, q, .02), pick([0x5c5046, 0x4c463e]), K.quay, rnd() * w, h - q / 2 - rnd() * .4, Zf + .012, g); }
     const s = new T.Shape(); s.moveTo(-d / 2 - .4, 0); s.lineTo(d / 2 + .4, 0); s.lineTo(0, 1.55); s.closePath(); const q = new T.ExtrudeGeometry(s, { depth: w + .7, bevelEnabled: false }); q.translate(0, 0, -(w + .7) / 2); q.rotateY(PI / 2); mesh(q, 0x43474c, K.tile, w / 2, h, d / 2, g); for (const [a, b, u] of [[2.2, 1.5, 1.7], [7.6, 1.1, 1.3], [5, 2.4, 1]]) { const m = mesh(box(u, .06, 1.2), pick([0x6a6e70, 0x54708a, 0x5c5a54]), K.cloth, a, h + 1.55 - (d / 2 - b) * 0 - .74, d / 2 + b, g); m.rotation.x = .31; } mesh(box(w + .74, .16, .24), 0x5c5a58, K.quay, w / 2, h + 1.56, d / 2, g); mesh(box(w + .7, .1, .16), 0x8a8478, 0, w / 2, h - .02, d + .42, g);
     // the porch, two concrete posts and a slab; the door left open and the light on
-    const P = 5; mesh(box(3.4, .26, 1.9), CONC, K.quay, P, 2.95, Zf + .85, g); for (const a of [-1.45, 1.45]) mesh(box(.26, 2.8, .26), CONC2, K.quay, P + a, 1.45, Zf + 1.55, g); mesh(box(1.9, 2.5, .16), 0x2a2420, 0, P, 1.45, Zf + .02, g); mesh(box(1.5, 2.2, .18), 0xffa85c, K.glow, P, 1.4, Zf + .03, g, .2); for (const a of [-1, 1]) { const m = mesh(box(.86, 2.25, .1), 0x5c3a2c, K.wood, P + a * 1.18, 1.42, Zf + .42, g); m.rotation.y = a * -1.15; }
+    const P = 5; mesh(box(3.4, .26, 1.9), CONC, K.quay, P, 2.95, Zf + .85, g); for (const a of [-1.45, 1.45]) mesh(box(.26, 2.8, .26), CONC2, K.quay, P + a, 1.45, Zf + 1.55, g); mesh(box(1.9, 2.5, .16), 0x2a2420, 0, P, 1.45, Zf + .02, g); inside(g, P, .3, Zf + .11, 1.5, 2.2, 'hall', .2); for (const a of [-1, 1]) { const m = mesh(box(.86, 2.25, .1), 0x5c3a2c, K.wood, P + a * 1.18, 1.42, Zf + .42, g); m.rotation.y = a * -1.15; }
     for (let i = 0; i < 3; i++) mesh(box(5.4 - i * .5, .16, 1.5 - i * .42), CONC, K.quay, P, .08 + i * .15, Zf + .75 - i * .12, g);
     // windows: narrow, high up, wired. One of them has been a board since somebody threw something
     for (const a of [.95, 2, 8.1, 9.1, 10.1]) { const bad = a === 9.1; mesh(box(.62, 1.75, .1), 0x8a8478, K.quay, a, 2.5, Zf + .02, g); if (bad) mesh(box(.5, 1.6, .14), 0x7a5a3c, K.wood, a, 2.5, Zf + .03, g); else { for (let i = 0; i < 5; i++) mesh(box(.44, .27, .12), pick([0x6a8a94, 0xa87a3a, 0x7a4a4a, 0x5a7a6a]), K.glow, a, 1.82 + i * .32, Zf + .03, g, .42); mesh(box(.05, 1.6, .15), IRON, 0, a, 2.5, Zf + .03, g); } } for (const b of [1.6, 3.4, 5.4, 7.2]) { mesh(box(.1, 1.5, .6), 0x8a8478, K.quay, w + .02, 2.5, b, g); mesh(box(.12, 1.3, .44), 0x6a8a94, K.glow, w + .03, 2.5, b, g, .35); }

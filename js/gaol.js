@@ -1,8 +1,10 @@
 // Chapter five: the prison, the yard, the dream, and the three places Matthew remembers. Its own dice, like estate.js.
 import * as T from '../vendor/three.min.js';
-import { cell, CELLS, AISLES, ROWS } from './level.js?v=20261231e';
+import { insides } from './insides.js?v=20261231f';
+import { cell, CELLS, AISLES, ROWS } from './level.js?v=20261231f';
 
 export function gaol(kit) {
+  const inside = insides(kit);
   const { mesh, box, cyl, ball, slab, K, LAMPS, bake, time, NOISE } = kit, PI = Math.PI, IRON = 0x2c3440, OAK = 0x4a3226; let seed = 7331; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, pick = a => a[rnd() * a.length | 0];
   const live = new T.Group(), grp = (root, x, y, z, r = 0) => { const g = new T.Group(); g.position.set(x, y, z); g.rotation.y = r; root.add(g); return g; }, BOOKS = [0x7a3a2c, 0x2c4a5a, 0x4a5a3c, 0x8a6a3a, 0x50405a, 0x9a4a30, 0x2a3a4a, 0xb09050];
   const solid = (g, to = live) => { const m = bake(g); m.frustumCulled = true; const o = new T.Group(); o.add(m); to.add(o); return o; };
@@ -50,7 +52,7 @@ export function gaol(kit) {
     { const g = grp(root, 28.9, 0, 1037.6); mesh(box(3, 1.2, .9), 0x8a8478, K.quay, 0, .6, 0, g); mesh(box(3.2, .1, 1.1), 0xb8302a, K.cloth, 0, 1.24, 0, g); for (const s of [-1, 1]) { mesh(cyl(.07, .09, .4, 8), 0xe8dcc0, 0, s * 1.1, 1.48, 0, g); mesh(ball(.09, 7, 6), 0xffc870, K.glow, s * 1.1, 1.76, 0, g, 2.4); } LAMPS.push([28.9, 2.4, 1036.6, 14, 7, 0xffb860]); }
     for (let i = 0; i < 7; i++) { const a = -PI / 2 + i * .42, r = 4.4; mesh(cyl(.2, .26, 7, 9), 0x8a8478, K.quay, 28.4 + Math.cos(a) * r, 5.6, 1009 + Math.sin(a) * r * .9 - .6, root); } { const g = grp(root, 31.6, 4, 1004.8); mesh(cyl(.75, .75, 1.7, 18), 0xffd890, K.glow, 0, 1.4, 0, g, 1.3); mesh(new T.ConeGeometry(1.1, .9, 18), 0xa8302a, K.tile, 0, 2.7, 0, g); mesh(cyl(.9, 1, .5, 18), 0x5a5560, K.quay, 0, .3, 0, g); LAMPS.push([30.4, 6, 1006.4, 18, 9, 0xffc878]); }
     const GLOW = [0xff5a4a, 0xffb840, 0x58e0a0, 0xff70b8, 0x60b0ff]; for (const z of [1005.6, 1012.4]) { for (const x of [10, 17, 24]) mesh(cyl(.05, .07, 3.6, 6), IRON, 0, x, 5.8, z, root); for (let i = 0; i < 22; i++) { const x = 10 + i / 21 * 14; if (rnd() < .55) mesh(ball(.1, 6, 5), GLOW[i % 5], K.glow, x, 7.4 - Math.abs(Math.sin(i / 21 * PI * 2)) * .7, z, root, 1.6); } } LAMPS.push([20, 6.4, 1008, 9, 7, 0xff70b0], [14, 6.4, 1009, 8, 7, 0x70a8ff]);
-    { const g = grp(root, 8.7, 4, 1008.8, PI / 2); mesh(box(3, 4.2, .4), 0x7d7580, K.quay, 0, 2.1, -.2, g); mesh(box(1.7, 3, .1), 0xffd8a0, K.glow, 0, 1.5, .03, g, .9); LAMPS.push([10, 6, 1008.8, 12, 6, 0xffd090, 'door5']); }
+    { const g = grp(root, 8.7, 4, 1008.8, PI / 2); mesh(box(3, 4.2, .4), 0x7d7580, K.quay, 0, 2.1, -.2, g); inside(g, 0, 0, .05, 1.7, 3, 'nave', .8); LAMPS.push([10, 6, 1008.8, 12, 6, 0xffd090, 'door5']); }
     for (let i = 0; i < 60; i++) { const x = 9 + rnd() * 24, z = 1004 + rnd() * 34, y = -1 - rnd() * 3; if (cell(x | 0, z | 0).t !== 'sea') continue; const m = mesh(box(.5 + rnd() * 1.6, .3 + rnd(), .4 + rnd()), pick([0x2a3a3c, 0x344446, 0x243234]), K.rock, x, y, z, root); m.rotation.set(rnd(), rnd() * 3, rnd()); }
 
     // ---------- the library on Harbour Street. It closed at five, and it had a radiator

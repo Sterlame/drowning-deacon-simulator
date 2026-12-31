@@ -82,7 +82,7 @@ export const TALK = {
   ],
   // ---------- and after he's told it
   silence: [
-    ['john', 'I’ve tried to do as I was told ever since.'], ['john', 'And when the water came, the voice spoke to me again. It said, “Build a ship, and fill it with the people that nobody else would want.” So I sent out the buses, and I found you.'], { wait: 1.6 },
+    ['john', 'I’ve tried to do as I was told ever since.'], ['john', 'And when the water came, the voice spoke to me again. It said, “Build a ship, and fill it with the people that nobody else would want.”'], ['john', 'So I sent out the buses, and I found you.'], { wait: 1.6 },
     ['inner', 'There was a man at the next table with his hands over his face. He was crying. A lot of them were.'], ['inner', 'I’d heard John tell that story once before, one Christmas, when there were only the seven of us in the room. It hadn’t ended like that.'],
     ['john', 'Is there anybody who’d like to say something?'],
     { label: 'q' }, { choices: [['Stand up.', 'stand'], ['Look at Matthew.', 'look'], ['Look at John.', 'him'], ['Say nothing.', 'no']] },

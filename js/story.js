@@ -43,7 +43,7 @@ export const BEATS = [
     'I’m sorry, I said... I don’t know who to.'] },
   { id: 'pew', quest: 'goodbye', at: [20.9, 138.6], r: 2, label: 'Grandmother’s pew', todo: 'My grandmother’s pew.', up: 2, lines: [
     'My grandmother sat here every Sunday of her life, at this end, where she could keep an eye on the priest.',
-    'She could forgive a thief. She could forgive a drunk, and in our family she got the practice. What she couldn’t forgive was a man who said his prayers and didn’t mean them.',
+    'She could forgive a thief. She could forgive a drunk, and in our family she got the practice.', 'What she couldn’t forgive was a man who said his prayers and didn’t mean them.',
     'I don’t know when I stopped meaning mine. She’d have wanted to know the day.'] },
   { id: 'box', quest: 'goodbye', at: [22.5, 129.7], label: 'The confessional', todo: 'The confessional.', up: 3.6, lines: [
     'They sat on that side and I sat on this, in the dark, and they believed there was somebody else in here with us.',
@@ -198,12 +198,12 @@ export const TALK = {
   officer: [
     ['officer', 'Father! Is that real? The collar? I’ve already had two today who turned out to be on their way to a party.'], ['officer', 'Oh, thank God. Sorry. There’s a man up the lighthouse.'],
     ['officer', 'He went round the cordon in the night. The first we knew of it was the lamp coming on, and that hasn’t been lit since my dad was a boy.'], ['officer', 'I shouted up. He was very polite. He said not to go to any trouble. He’s one of yours. Thomas something.'],
-    ['priest', 'I trained with him.'], ['officer', 'Then you’ll know what to say to him.'], ['officer', 'I took the course. They give you a card. You say your name, and you ask him his, and you keep him talking. I’ve told him my name four times.'], ['officer', 'He wants somebody who can talk to him about God. I do traffic.'],
+    ['priest', 'I trained with him.'], ['officer', 'Then you’ll know what to say to him.'], ['officer', 'I took the course. They give you a card. You say your name, and you ask him his, and you keep him talking.'], ['officer', 'I’ve told him my name four times.'], ['officer', 'He wants somebody who can talk to him about God. I do traffic.'],
     { choices: [['I’ll go up.', 'yes'], ['I’m not the man you want.', 'sure', 'h'], ['He’s in God’s hands.', 'hands', 'a']] },
     { label: 'sure' }, ['officer', 'No. Well. I’m not either.'], ['officer', 'But you’re the one with the collar, and I’m the one with the whistle, and that’s everybody.'], { goto: 'yes' },
     { label: 'hands' }, ['officer', 'Right. But God doesn’t have a boat out there, and neither do I.'],
     { label: 'yes' }, ['inner', 'I’d lost my faith, and I was going up there anyway. I didn’t have a word for whatever that was.'],
-    ['officer', 'When that cliff goes, the tower goes after it. The engineer said an hour. Then he got in his car.'], ['officer', 'The causeway went at four this morning. There’s only the old breakwater left, out past the fish dock, and that’s shut. It’s been shut thirty years.'], ['officer', 'I’m not telling you to use it, Father. I’m telling you it’s shut.'],
+    ['officer', 'When that cliff goes, the tower goes after it. The engineer said an hour.'], ['officer', 'Then he got in his car.'], ['officer', 'The causeway went at four this morning. There’s only the old breakwater left, out past the fish dock, and that’s shut. It’s been shut thirty years.'], ['officer', 'I’m not telling you to use it, Father. I’m telling you it’s shut.'],
     ['officer', 'There’s a megaphone on the harbour wall, if you’d rather. And if he does ask, it’s Colin.'],
   ],
   // The episode's argument, in this game's own telling. The priest never answers him.

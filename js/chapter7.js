@@ -1,11 +1,11 @@
 // Chapter seven: everybody. Five days' work, and somebody who needs him to stop on every one of them. Words in story7.js, places in last.js.
-import * as Y from './story7.js?v=20261231e';
-import { cell, MOUND, TENTS, LASTTENT, GAP6, BOARDS6 } from './level.js?v=20261231e';
-import { person, extra, pose, kneel, lying, AREAS, REST, kit } from './scene.js?v=20261231e';
-import { SHOTS } from './films.js?v=20261231e';
-import * as M from './path.js?v=20261231e';
-import { drowned } from './paintings.js?v=20261231e';
-import { pump7, stoop } from './pump.js?v=20261231e';
+import * as Y from './story7.js?v=20261231f';
+import { cell, MOUND, TENTS, LASTTENT, GAP6, BOARDS6 } from './level.js?v=20261231f';
+import { person, extra, pose, kneel, lying, AREAS, REST, kit } from './scene.js?v=20261231f';
+import { SHOTS } from './films.js?v=20261231f';
+import * as M from './path.js?v=20261231f';
+import { drowned } from './paintings.js?v=20261231f';
+import { pump7, stoop } from './pump.js?v=20261231f';
 import { Group, TorusGeometry } from '../vendor/three.min.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), hi = (x, z) => cell(clamp(x, 1, 62) | 0, z | 0).h;
@@ -83,7 +83,7 @@ export function chapter7({ ask, pair, setLens, setSet, S, P, view, audio, fx, he
   function gathered() { C.group = LASTS(); seat(136); crowd.forEach(c => { if (c.on) { c.x = c.tx; c.z = c.tz; c.y = 1; } }); for (const [, ids] of GROUPS()) for (const id of ids) { const [x, z] = SETTLE[id]; put(id, x, z, Math.atan2(19.5 - x, 1324 - z)); folk[id].y = 1; } mother(); T.carpet.visible = true; C.knock = 2.4; }
   const mother = () => { put('mum7', 27.4, 1332.9, -2.4); folk.mum7.y = 1; N7.kids.position.set(26.6, 1, 1333.5); C.kids7 = 1; C.gush = 0; };
   // the same room, and something else happening in it
-  function turn(n) { Object.assign(C, { check: n, t: 0, gone: 0, there: 0, stage: 0, knock: 0, busy: 0, heard: 0, n: 0, flow: 0, goal: '' }); damp(1); view.setArea('hold'); view.setMood('hold7'); C.open = n === 10 ? 1 : 0; if (n === 9) { C.knock = way() === 'c' ? 8 : 6.5; fx.swell('patter', .16, 6, 200, 2); } if (n === 10) { C.busy = 1; place([19.5, 1326.5], 0); fx.swell('patter', .1, 2, 200, 2); fx.swell('flood', .5, 5, 200, 2); wait(1200, asking); } quest(); save(); }
+  function turn(n) { Object.assign(C, { check: n, t: 0, gone: 0, there: 0, stage: 0, knock: 0, busy: 0, heard: 0, n: 0, flow: 0, goal: '' }); damp(1); view.setArea('hold'); view.setMood('hold7'); C.open = n === 10 ? 1 : 0; if (n === 9) { C.knock = way() === 'c' ? 8 : 6.5; fx.swell('patter', .16, 6, 200, 2); } if (n === 10) { S.sea = 1.03; C.busy = 1; place([19.5, 1326.5], 0); fx.swell('patter', .1, 2, 200, 2); fx.swell('flood', .5, 5, 200, 2); wait(1200, asking); } quest(); save(); }
   function fallen() { put('jacob', FRONT[0] - .9, FRONT[1] + .3, -Math.PI / 2 - .15, { lie: 1 }); put('matt', FRONT[0] - .7, FRONT[1] + 1.5, -Math.PI / 2 + .12, { lie: 1 }); }
 
   // ================= MONDAY. Three planks, and five gaps
@@ -259,7 +259,7 @@ export function chapter7({ ask, pair, setLens, setSet, S, P, view, audio, fx, he
     if (n === 30) { C.stage = 5; wait(1700, () => { tell(Y.FLOOD7.she); fx.swell('flood', .25, 1, 200, 2); }); wait(5400, () => { C.end = 1; S.fin = 'p_table'; S.mode = 'fade'; hud(false); black(1); say([]); setSet(null); setLens(null); fx.swell('flood', 0, .1, .1, 2); wait(900, () => filmed([{ shot: 'p_smile', lines: Y.FLOOD7.him, hold: 2.4 }], () => { finish(); [0, 1.5, 3, 4.5].forEach(t => { wait(1400 + t * 1000, () => fx.play('creak', 0, .3, .9)); wait(1800 + t * 1000, () => fx.play('suck', 0, .3)); }); }, true)); }); } quest();
   }
   // it's always coming in faster than it's going out. For a bit, you wouldn't know
-  function flooding(dt) { if (C.end) return; if (C.stage > 3 && C.eye) { const k = Math.min(1, (C.n + C.stroke) / 30), e = C.eye.p; for (const [i, a, b] of [[0, 20.7, 20.1], [1, 5.1, 4.1], [2, 1340.2, 1337.4]]) e[i] += (a + (b - a) * k - e[i]) * Math.min(1, dt * .8); } const n = C.n, to = C.stage < 3 ? .96 + n * .07 : C.stage === 3 ? Math.min(1.86, 1.52 + C.t * .0032) : n < 11 ? 1.62 - n * .055 : Math.min(1.98, 1.1 + (n - 10) * .048); S.sea += (Math.min(2.02, to) - S.sea) * Math.min(1, dt * .6); if (C.stage === 3) { const w = Y.FLOOD7.worry[C.worry]; if (w && C.t > w[2] && !S.busy && S.mode === 'play') { C.worry++; tell([w]); } if (C.fix === 3 || C.fix > 5) C.swing += dt * 4.2; } }
+  function flooding(dt) { if (C.end) return; if (C.stage > 3 && C.eye) { const k = Math.min(1, (C.n + C.stroke) / 30), e = C.eye.p; for (const [i, a, b] of [[0, 20.7, 20.1], [1, 5.1, 4.1], [2, 1340.2, 1337.4]]) e[i] += (a + (b - a) * k - e[i]) * Math.min(1, dt * .8); } const n = C.n, to = C.stage < 3 ? 1.07 + n * .08 : C.stage === 3 ? Math.min(1.86, 1.52 + C.t * .0032) : n < 11 ? 1.62 - n * .055 : Math.min(1.98, 1.1 + (n - 10) * .048); S.sea += (Math.min(2.02, to) - S.sea) * Math.min(1, dt * .6); if (C.stage === 3) { const w = Y.FLOOD7.worry[C.worry]; if (w && C.t > w[2] && !S.busy && S.mode === 'play') { C.worry++; tell([w]); } if (C.fix === 3 || C.fix > 5) C.swing += dt * 4.2; } }
   function spots() {
     if (folk && kind() === 'flood' && C.stage === 4) return [{ x: P.x, z: P.z, r: 9, label: Y.TAKE.pump7, go: pumping }]; if (!folk || C.busy) return []; if (kind() === 'flood') return C.stage === 3 ? mending() : []; const q = m(), k = kind(); if (k === 'mon') return monday(); if (k === 'tue') return tuesday(); if (k === 'wed') return wednesday(); if (k === 'eve') return evening(); if (k === 'thu') return thursday(); if (k === 'fri') return friday();
     if (k === 'after') { if (C.wave) return []; return q.coats ? [] : [{ x: FRONT[0] + .4, z: FRONT[1] - .2, r: 2.4, label: Y.TAKE.hand, go: () => { C.kneel = 1; place([FRONT[0] + .5, FRONT[1] - .5], .25); fx.play('cloth', 0, 1); talk('coats', () => { q.coats = 1; C.kneel = 0; C.busy = 1; put('john', 30.5, 1356.2, 0); quest(); wait(1500, () => kind() === 'after' && speak()); }); } }]; }
@@ -310,6 +310,7 @@ export function chapter7({ ask, pair, setLens, setSet, S, P, view, audio, fx, he
   }
   function frame(dt, t) {
     if (S.ch !== 7 && !C.film) { hidden(); return; } make(); const F = C.film, k = kind(), a = view.area(); view.stops.ring7.visible = false; CR.show(a === 'front' && (k === 'after' || k === 'thu' && (!C.night || C.seen > 0)) && !F || a === 'hold' && inside(k) && (k !== 'hold' || C.group + C.open > 0)); if (crowd.some(c => c.on)) people(dt, t); jobs(dt, t, F);
+    if (a !== 'hold') T.out.all.visible = false;
     if (a === 'hold') { { const o = C.open ? 1 - C.force * .62 : 0; C.leaf += (o - C.leaf) * Math.min(1, dt * (C.force ? 9 : 3)); } T.leaf.forEach(l => { l.rotation.y = l.side * -C.leaf * 1.7; }); T.bar.position.y = 2.9 + Math.min(1, C.leaf * 6) * 1.7; T.bar.visible = inside(k) && C.leaf < .3 && !C.open; const up = k === 'hold' && C.group >= LASTS(); C.out = (C.out ?? 0) + ((up ? .74 : .02) - (C.out ?? 0)) * Math.min(1, dt * .8); T.out.frame(t, { on: C.leaf > .02, out: !!C.eye, mud: k === 'hold', level: k === 'hold' ? C.out : Math.max(.8, S.sea - .03) }); view.setMood('hold7', { open7: C.leaf * 1.4, job7: k === 'fri' ? 1 : .45 }); }
     if (a === 'front' && k === 'rain') L.tents.visible = false; N7.kids.visible = a === 'hold' && !!C.kids7 && !F; if (a === 'hold') { C.stroke = Math.min(1, (C.stroke ?? 1) + dt / 1.02); const fl = k === 'flood', want = !fl ? 0 : C.stage >= 4 ? Math.sin(C.stroke * Math.PI * 2) * .2 : C.fix === 3 || C.fix > 5 ? Math.sin(C.swing) * .17 : 0; C.beam = (C.beam || 0) + (want - (C.beam || 0)) * Math.min(1, dt * 16); }
     Q7.frame(dt, t, { on: a === 'hold' && !F, fix: k === 'flood' && C.stage >= 3 ? C.fix : -1, bar: k === 'flood' && C.stage < 4 && C.fix < 1 && C.open, beam: C.beam || 0, hits: C.hits, jolt: C.jolt, wheels: C.wheels, gush: C.gush && k === 'flood', sea: S.sea, P, face: hero.rotation.y });

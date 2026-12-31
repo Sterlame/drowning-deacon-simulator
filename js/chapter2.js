@@ -1,8 +1,8 @@
 // Chapter two: Jacob. The people on the walk, the raft, the three tides, and the wall. The words are in story2.js, the place is in estate.js.
-import * as Y from './story2.js?v=20261231e';
-import { cell } from './level.js?v=20261231e';
-import { WATERS, JETSAM, BRIDGE, RUSH, WEIR, SCHOOL, SLIDE, LAND, ONWARD } from './float.js?v=20261231e';
-import { person, extra, pose, kit } from './scene.js?v=20261231e';
+import * as Y from './story2.js?v=20261231f';
+import { cell } from './level.js?v=20261231f';
+import { WATERS, JETSAM, BRIDGE, RUSH, WEIR, SCHOOL, SLIDE, LAND, ONWARD } from './float.js?v=20261231f';
+import { person, extra, pose, kit } from './scene.js?v=20261231f';
 import { Group, Mesh, Vector3, Matrix4 } from '../vendor/three.min.js';
 
 // where a save puts you back

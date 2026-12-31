@@ -12,7 +12,7 @@ export const INTRO = [
   { shot: 'strings', lines: ['It was like going back to a puppet show you loved as a child. The story’s as good as it ever was. But now you’ve seen the strings.'] },
   { shot: 'stars', lines: ['I lay and looked at the stars instead. All of that, and for thirty years I’d told people it had been made with them in mind.'] },
   { shot: 'small', lines: ['I wanted to believe it again. I’d have given anything. That surprised me. I’d expected to feel free.'], fx: [[1, 'gull', .5, .5]] },
-  { shot: 'line', lines: ['Seven of us had trained together, and I’d lost Thomas. But if any of the others still had his faith, it would be Jacob.', 'He had a church down in the flats. I would go and ask him how he’d kept it.'] },
+  { shot: 'line', lines: ['Seven of us had trained together, and I’d lost Thomas. But if any of the others still had his faith, it would be Jacob.', 'He had a church down in the flats. I would go and ask him how he’d kept his faith.'] },
 ];
 export const OFF = ['The sea was coming up the road behind me. I turned my back on it, and I walked.'];
 export const NARRATION = [
@@ -66,7 +66,7 @@ export const TALK = {
   // The other side
   land: [
     ['girl', 'This is you. Go down past the garages, and he’ll be outside.'], ['priest', 'Come with me, both of you. Jacob will know what to do.'], ['girl', 'We can’t. We’ve got to be back before it gets dark.'], ['priest', 'Is there somebody at home?'], { wait: 1.6 }, ['boy', 'We left the light on.'], ['girl', 'You’re too heavy, anyway. It goes much faster without you.'],
-    ['inner', 'I should have stopped them. I’ve gone over it a good many times since.'], ['inner', 'But they were having such a lovely time. I didn’t want to be the one who told them what it was.'],
+    ['inner', 'I should have stopped them. I’ve gone over it a good many times since.'], ['inner', 'But they were having such a lovely time. I didn’t want to be the one who spoiled it.'],
   ],
   // He owns the terrace. His father sat dying, and only one man would sit with him
   pell: [
@@ -94,7 +94,7 @@ export const TALK = {
   steps: [
     { show: 'steps' }, ['jacob', 'It’s only cheese. I ran out of butter on Thursday.'], ['inner', 'It was the best thing I have ever eaten. I nearly said grace.'], ['jacob', 'Let’s see your hands. Dear me. You haven’t done a lot of this, have you?'], ['priest', 'I’ve written a lot of sermons.'], ['jacob', 'They’ll hurt tomorrow. Put them in salt water. We’re not short of it.'],
     { show: 'block' }, ['jacob', 'You’ve been up to see her on the third floor, then. There were forty-four families in that block. Two lifts, and in all my time I’ve never seen both of them working.'],
-    ['jacob', 'There was a man on the second floor who died of a bad tooth. It got into his blood. He’d known about it for weeks, but they’d have stopped him a morning’s pay to go and have it out.'], ['jacob', 'I’ve had women at this door at four in the morning, with the children in their coats. Then I’d have the husbands at five, asking where they’d gone. I kept a cricket bat in the pulpit.'], ['inner', 'He wasn’t complaining. He might have been reading me the meter.'],
+    ['jacob', 'There was a man on the second floor who died of a bad tooth. It got into his blood. He’d known about it for weeks, but they’d have stopped him a morning’s pay to go and have it out.'], ['jacob', 'I’ve had women at this door at four in the morning, with the children in their coats. Then I’d have the husbands at five, asking where they’d gone. I kept a cricket bat in the pulpit.'], ['inner', 'He wasn’t complaining. I think he’d stopped being surprised, years ago.'],
     { show: 'steps' }, ['priest', 'How did you stand it?'], ['jacob', 'I didn’t. I packed it in, the first winter.'], ['jacob', 'There was a baby, on the sixth floor. It cried for two days. Everybody on that landing heard it, and everybody thought that somebody else had gone in.'], { wait: 3 },
     ['jacob', 'I carried it to the grave myself. It weighed less than one of those bags.'], ['jacob', 'You remember what they taught us to say. That it’s all part of a plan. I’d said it dozens of times. I had my mouth open to say it, and I looked at the mother.'], { wait: 1.6 }, ['jacob', 'So I shut it again, and I held her coat.'],
     ['jacob', 'Then I went home and packed. I had my hand on the front door when somebody knocked on the other side of it. It was a woman from the fourth floor. She wanted to know if I could come and look at her boiler.'], ['priest', 'So you stayed.'], ['jacob', 'I stayed to do the boiler. That was nineteen years ago.'], ['jacob', 'Somebody has to be in, when they knock.'],
@@ -106,7 +106,7 @@ export const TALK = {
     { show: 'march' }, ['jacob', 'So the people on the island tried to get them back. They’d watched how it was done. They marched up and down in rows, and they raised the flag every morning.'], ['jacob', 'They were getting the place ready, for the man who was going to come. **John Frum**, they called him.'], ['jacob', 'They still do it, every year. They’re very good at it. It’s **beautiful**.'],
     { show: 'elder' }, ['jacob', 'And the man from the television went up to one of the old men, and asked him how he could go on believing it. All those years, and John Frum had never come.'], ['jacob', 'The old man was ever so polite about it. He said, how long have **you** been waiting for yours?'],
     { show: 'steps' }, { wait: 1.2 }, ['jacob', 'I stood there with the iron in my hand, and I thought, that’s me. I put on the clothes, and I do the movements, and I tell everybody he’s coming.'], ['jacob', 'I burnt a hole in the collar.'], ['jacob', 'And at least **they’d** seen a plane.'], ['priest', 'What did you do?'], ['jacob', 'I went to bed. I slept for nine hours. I hadn’t done that since I was ordained. It was like putting down a piano.'],
-    ['inner', 'I’d thought there were two kinds of priest. There were the ones who had kept it, and there was me. It had never crossed my mind that a man could lose it, and just go on turning up for work.'],
+    ['inner', 'I’d thought there were two kinds of priest. There were the ones who had kept their faith, and there was me. It had never crossed my mind that a man could lose his, and just go on turning up for work.'],
     ['priest', 'Don’t you miss it?'], ['jacob', 'I’ve sat with a lot of people while they died. I used to watch for the soul. I did, I’d lean right in. There’s a person there, and then there isn’t. That’s all I ever saw.'], ['jacob', 'And that’s not a judgement on anybody, out there. It’s **water**. It doesn’t know we’re here.'],
     { show: 'face' }, ['priest', 'Then why are you doing this? It’s going to come over that wall, Jacob. You know it is.'], ['jacob', 'I expect so. About midnight, I should think.'], ['priest', 'So come with me. There’s still a road.'],
     ['jacob', 'You’ve met them. There’s her upstairs, who won’t leave her telephone. There’s old Pell, who’s got eleven houses and nowhere to go. There’s those two, out there on a door, and I’ve never once found out who they belong to.'], ['jacob', 'They’re not ready. They’re not **going** to be ready. So somebody’s got to hold it off them for a bit longer. That’s all this is.'], { wait: 1.8 },
@@ -134,13 +134,13 @@ export const CLASS = [
   { shot: 'comma', lines: ['When we were students, he once argued with a bishop for an hour and a half about a comma. We all missed our supper.'] },
   { shot: 'comma2', lines: ['He lost, and he still wouldn’t sit down. He said that if it was the word of God, then somebody ought to be careful with it.', 'That was the man I’d come to ask.'], fx: [[2.5, 'wood', -.3, .5]] },
 ];
-export const TIDE = { one: 'It wasn’t going to work. You could see that from the third floor. He must have been able to see it, too.', two: 'Neither of us had said a word for an hour. I still hadn’t asked him.', three: 'Leave that end, it’s **gone**. Come back here and do the corner.' };
+export const TIDE = { one: 'The wall wasn’t going to work. You could see that from the third floor. He must have been able to see it, too.', two: 'Neither of us had said a word for an hour. I still hadn’t asked him.', three: 'Leave that end, it’s **gone**. Come back here and do the corner.' };
 const work = (n, at = .3, gap = 1.9) => Array.from({ length: n }, (_, i) => [at + i * gap, ['shovel', 'sack', 'pat'][i % 3], i % 2 ? .3 : -.2, .8]);
 export const HOURS = [
-  { shot: 'hands', lines: ['After a while I stopped counting them.'], fx: work(4) },
+  { shot: 'hands', lines: ['After a while I stopped counting the bags.'], fx: work(4) },
   { shot: 'bags', lines: ['The two of them tied up their boat, and held the bags open for us. Nobody ever came to call them in.'], fx: [[1.1, 'shovel', -.1, .8], [2.9, 'shovel', -.1, .8], [4.7, 'shovel', -.1, .8]] },
   { shot: 'flask', lines: ['The woman from the bus stop came down to us, in the end. She’d brought him his flask. She’d washed it.'], fx: [[3, 'metal', -.1, .25, 900], ...work(3, .6)] },
-  { shot: 'rent', lines: ['Mr Pell took off his good coat, and folded it. He did eleven of them, and wrote each one down.'], fx: [[2.2, 'sack', 0, 1], [3, 'pat', 0, .9], [5.4, 'dry', .1, 1]] },
+  { shot: 'rent', lines: ['Mr Pell took off his good coat, and folded it. He filled eleven bags, and wrote each one down.'], fx: [[2.2, 'sack', 0, 1], [3, 'pat', 0, .9], [5.4, 'dry', .1, 1]] },
   { shot: 'third', lines: ['And on the third floor, somebody put her lamp in the window, so that we could see what we were doing.'], fx: work(3, .2) },
   { shot: 'backs', lines: ['Some time after dark I felt something coming. It was very close. I thought, this is it. He’s going to speak to me.'], fx: work(5) },
   { shot: 'sway', lines: ['I was hungry. I hadn’t eaten since Tuesday.'], fx: [[.4, 'sack', 0, .8]] },

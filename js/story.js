@@ -29,34 +29,34 @@ export const QUESTS = {
 // { do: 'candles' } is something he does, between two thoughts. A beat with no quest can be left alone
 export const BEATS = [
   { id: 'door', quest: 'door', at: [30.4, 133.6], label: 'Go to the door', todo: 'Go to the church door.', lines: [
-    'They’d been coming all week, in wet shoes, wanting to be told that it was going to stop.',
+    'They’d been coming all week, in wet shoes, wanting to be told that the sea was going to stop.',
     { film: [
       { shot: 'parted', lines: ['They’d remind me that God had spoken to a sea once before, and it had listened.'] },
       { shot: 'street', lines: ['And couldn’t I ask Him to do it again?', 'By Friday, if possible. On their street.'] }] },
     'I had always answered that door. That night I sat in the dark and kept still, until whoever it was had gone away.',
     'I thought I would go down and look at the sea for myself. But I would say goodbye to the church first.'] },
   { id: 'candles', quest: 'goodbye', at: [28.6, 130], label: 'Candles', todo: 'The candles.', up: 2, lines: [
-    'They’d lit these on the Sunday. I never came out to them.',
+    'They’d lit these candles on the Sunday, and waited for me. I never came out to them.',
     'You light a candle so that something goes on praying after you’ve gone home. I used to say that to the children.',
     'I stood there for a good while. They were only burning.',
     { do: 'candles' },
     'I’m sorry, I said... I don’t know who to.'] },
   { id: 'pew', quest: 'goodbye', at: [20.9, 138.6], r: 2, label: 'Grandmother’s pew', todo: 'My grandmother’s pew.', up: 2, lines: [
     'My grandmother sat here every Sunday of her life, at this end, where she could keep an eye on the priest.',
-    'She could forgive a thief. She could forgive a drunk, and in our family she got the practice. What she couldn’t forgive was a man who said it and didn’t mean it.',
-    'I don’t know when I stopped meaning it. I’d have liked to be able to tell her the day.'] },
+    'She could forgive a thief. She could forgive a drunk, and in our family she got the practice. What she couldn’t forgive was a man who said his prayers and didn’t mean them.',
+    'I don’t know when I stopped meaning mine. She’d have wanted to know the day.'] },
   { id: 'box', quest: 'goodbye', at: [22.5, 129.7], label: 'The confessional', todo: 'The confessional.', up: 3.6, lines: [
     'They sat on that side and I sat on this, in the dark, and they believed there was somebody else in here with us.',
     'So did I, for years. I’d say the words over them, and I could feel Him listening.',
     'And then there was a day when it was only me, and the smell of the polish. I said the words anyway. They went home forgiven.',
     'I would like to know who by.'] },
   { id: 'radio', quest: 'voice', at: [9.4, 122.6], label: 'Turn off the radio', todo: 'the radio', up: 2.2, lines: [
-    'There was a man on it every hour. It was going to stop, he said. Over and over, he promised us it was only temporary.',
+    'There was a man on the radio every hour. The water was going to stop, he said. Over and over, he promised us it was only temporary.',
     'I wondered if he believed any of it. Or if he and I were just good at the same thing, and both went home afterwards and sat in the dark.'] },
   { id: 'tv', quest: 'voice', at: [9.4, 125.2], label: 'Turn off the television', todo: 'the television', up: 2.4, lines: [
     'Some years ago I sat in this chair and watched the news, and there was a wedding on it.',
     { film: [
-      { shot: 'wedding', lines: ['It was a village, on the other side of the world. They were dancing in the yard.', 'Somebody was watching them from the air. He took it for something else, and he pressed a button.', 'And it was over, that quickly.'] },
+      { shot: 'wedding', lines: ['It was a village, on the other side of the world. They were dancing in the yard.', 'Somebody was watching them from the air. He took the wedding for something else, and he pressed a button.', 'And it was over, that quickly.'] },
       { shot: 'bride', lines: ['They showed the bride. She was standing where the dancing had been. Everybody she loved had come to that wedding.', 'Now it was only her, in a wedding dress gone red. And she had never even seen what did it.'] },
       { shot: 'prayed', lines: ['I prayed for her, and I prayed for the man who’d pressed the button.', 'I didn’t choose to. It was just what I did, when I was faced with a thing like that. And it had always helped.'] }] },
     'Tonight it was our own coast. Our own people, on their own roofs.',
@@ -80,7 +80,7 @@ export const NARRATION = [
   { id: 'square', zone: [15.5, 85, 25, 93], lines: ['It was still raining. I don’t know why I’d thought it wouldn’t be.'] },
   { id: 'tanks', zone: [29, 88, 34, 94], lines: ['There were tanks in the road. I wondered what they were planning to do to it.'] },
   { id: 'riot', zone: [42, 70, 48, 73.5], lines: [{ t: 'Keep moving, Father.', who: 'riot' }] },
-  { id: 'quay2', zone: [35, 45, 43, 49], lines: ['I was waiting for somebody to ask me something. I dreaded it, and nobody did.'] },
+  { id: 'quay2', zone: [35, 45, 43, 49], lines: ['I was waiting for somebody to ask me why God had let this happen. I dreaded it, and nobody did.'] },
   { id: 'm2', zone: [44, 272, 48, 275], lines: ['The sea went back and showed me the road. I’ve preached on that.'] },
   { id: 'm6', zone: [7, 226, 10, 227], lines: ['Some part of me, much older than prayers, had taken a look at that water and made up its mind.'] },
   { id: 't2', zone: [44, 157, 56, 169], lines: ['He’d been living here. He’d swept.'] },
@@ -88,7 +88,7 @@ export const NARRATION = [
 
 // Seen from the railing, the first sight of the harbour
 export const VISTA = {
-  crowd: ['And at the bottom of the town, people had come down to watch it go.', 'They’d brought flasks, and some folding chairs.'],
+  crowd: ['And at the bottom of the town, people had come down to watch the sea come in.', 'They’d brought flasks, and some folding chairs.'],
   waves: ['You can’t really think about a wave that size. You look at it, and your mind very politely hands it back.'],
   cliff: ['On the eastern side the cliffs had begun to lean. They’d got the families out the day before.'],
   fall: [],
@@ -151,7 +151,7 @@ export const TALK = {
     { label: 'counts' }, ['visitor', 'You’re sure.'], ['priest', 'I said it over him. I don’t know who else there is that could unsay it.'], ['visitor', 'No.'], ['visitor', 'No, that’s right. Nobody’s unsaid it.'], { goto: 'end' },
     { label: 'dont' }, ['visitor', 'You always used to know.'], ['priest', 'I always used to say so.'], ['visitor', 'He had every jar in that shed labelled. Thirty-one years. He couldn’t stand not knowing what a thing was.'], ['visitor', 'Thank you for not telling me a story, Father. I’ve heard enough of those this week.'],
     { label: 'end' }, ['visitor', 'Would it be all right if I went in and sat down?'], ['priest', 'It’s dark in there. I’ve put the candles out.'],
-    ['visitor', 'That’s all right. I don’t need you to say anything. I’d just like to sit where I sat when we did it.'], ['inner', 'I told her it was open. It had always been open. That was the only part I’d never had to work at.'],
+    ['visitor', 'That’s all right. I don’t need you to say anything. I’d just like to sit where I sat when we buried him.'], ['inner', 'I told her it was open. It had always been open. That was the only part I’d never had to work at.'],
   ],
   // Nineteen, holding a road, against what they haven't said
   soldier: [
@@ -172,8 +172,8 @@ export const TALK = {
     { choices: [['God hasn’t forgotten you.', 'myst', 'a'], ['What did you do, before?', 'before'], ['I’ve stopped believing in Him.', 'stop', 'h']] },
     { label: 'myst' }, ['beggar', 'Oh, I know He hasn’t. Perfect memory. It’s all written down, isn’t it?'], ['beggar', 'No, what I wonder about is whether He’s sorry.'], ['inner', 'I had a line for most things. I went looking for one for that, and there was nothing there.'], { goto: 'end' },
     { label: 'before' }, ['beggar', 'I was a surveyor.'], ['beggar', 'Coastal.'], ['beggar', 'I wrote them a report about it. It was a good report. It had a map, with the wet part coloured in.'], ['priest', 'What did they say?'], ['beggar', 'They said the blue was too much.'], ['inner', 'He wasn’t bitter. He might have been telling me about a horse that lost.'], { goto: 'end' },
-    { label: 'stop' }, ['beggar', 'When was this?'], ['priest', 'Monday.'], ['beggar', 'Monday. And you’ve still got the collar on.'], ['priest', 'I don’t have another shirt.'], ['inner', 'He laughed until he had to hold on to the railing. Then he moved his blanket up, and I sat down.'], ['beggar', 'You’ll be all right. It’s not so bad, down here. People stop asking you things.'],
-    { label: 'end' }, ['beggar', 'Go on, if you’re going. It’s all downhill from here. I used to charge for that one.'],
+    { label: 'stop' }, ['beggar', 'When was this?'], ['priest', 'Monday.'], ['beggar', 'Monday. And you’ve still got the collar on.'], ['priest', 'I don’t have another shirt.'], ['inner', 'He had a very big laugh. People turned round. Then he moved his blanket up, and I sat down.'], ['beggar', 'You’ll be all right. It’s not so bad, down here. People stop asking you things.'],
+    { label: 'end' }, ['beggar', 'Go on, if you’re going. It’s all downhill from here.'],
   ],
   // He wants somebody to be sorry
   protester: [
@@ -181,8 +181,8 @@ export const TALK = {
     ['priest', 'What does your sign say?'], ['protester', 'It said SHAME ON YOU. The bottom half’s run.'], ['protester', 'It just says SHAME now. I’ve had a lot more people stop and talk to me since.'],
     { choices: [['Shouting won’t turn it back.', 'anger', 'a'], ['What do you want them to do?', 'list'], ['Are you frightened?', 'fear', 'h']] },
     { label: 'anger' }, ['protester', 'No. What’ve you been doing about it? Praying?'], ['protester', 'And how’s that going?'], ['inner', 'I thought about it. I must have thought about it for some time, because he gave me half of his sandwich.'], { goto: 'end' },
-    { label: 'list' }, ['protester', 'Say it. That’s all. One of them, out on those steps, in the rain, saying: we knew.'], ['protester', 'Somebody wrote it all down for them, years back. Which streets. What year. They put it in a drawer and built apartments.'], ['protester', 'It won’t bring back a brick. I’m not stupid. I’d just like to be drowned by somebody who’s sorry.'], { goto: 'end' },
-    { label: 'fear' }, ['protester', 'I was. Then I made a sign.'], ['protester', 'You’re up there on your own with it, aren’t you? In that great big building. I couldn’t do that. I’d lose my mind.'], ['inner', 'He offered me a corner of the banner to hold. I held it for a minute. It was heavier than it looked.'],
+    { label: 'list' }, ['protester', 'Own up. That’s all. One of them, out on those steps, in the rain, saying: we knew.'], ['protester', 'Somebody wrote it all down for them, years back. Which streets. What year. They put it in a drawer and built apartments.'], ['protester', 'It won’t bring back a brick. I’m not stupid. I’d just like to be drowned by somebody who’s sorry.'], { goto: 'end' },
+    { label: 'fear' }, ['protester', 'I was. Then I made a sign.'], ['protester', 'You’re up in that church on your own, aren’t you? In that great big building. I couldn’t do that. I’d lose my mind.'], ['inner', 'He offered me a corner of the banner to hold. I held it for a minute. It was heavier than it looked.'],
     { label: 'end' }, ['protester', 'If you want to get past, one of those crates still moves. The right-hand one.'], ['protester', 'Not the left. Martin’s asleep on it.'],
   ],
   // Eleven hours in a helmet
@@ -244,7 +244,7 @@ export const AFTER = {
   out: [],
   rail: [2.4, 'He wasn’t there.', 4, 'There was the whole town, with its lights on, and the sea at the bottom step.', 3, 'Thirty years I’d been talking. I stood there, and not one word came.'],
   wind: ['The lamp was running down. It wants winding every few hours. He’d written that on a card, and drawn a little picture of the handle.', 'So I wound it.'],
-  shake: ['Then the stairs moved, and my legs made up their minds.'],
+  shake: ['Then the stairs moved, and I was already running.'],
 };
 export const ENDING = [
   { shot: 'sinks', lines: ['I don’t remember how I got back. There wasn’t a way to.'], fx: [[.6, 'rumble', .3, .7], [3, 'groan', .2, .6]] },

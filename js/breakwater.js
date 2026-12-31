@@ -1,6 +1,6 @@
 // The way out to the light. There is one tide, and it keeps its own time: it lies still, draws right back, comes in all
 // at once, stands, and goes down. It never stops or starts again on his account. Nothing here is told to the player.
-import { cell, LOOSE, STOPS, setLoose, FLOATERS } from './level.js?v=20261231b';
+import { cell, LOOSE, STOPS, setLoose, FLOATERS } from './level.js?v=20261231c';
 export const TIDE = { calm: 2.6, draw: 9.2, out: 1.8, depth: 1.86, rise: .9, hold: 4.6, fall: 1.3 }; // seconds, and how far down it goes
 const RUN = 10;
 const smooth = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };

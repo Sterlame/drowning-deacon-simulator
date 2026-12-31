@@ -1,6 +1,6 @@
 // Chapter six: the block, the mountain with the ark on it, the supper, and John's road. Its own dice, like gaol.js.
 import * as T from '../vendor/three.min.js';
-import { DOORS6, SHUTTER, GAP6 } from './level.js?v=20261231b';
+import { DOORS6, SHUTTER, GAP6 } from './level.js?v=20261231c';
 
 export function ark(kit) {
   const { mesh, box, cyl, ball, slab, K, LAMPS, bake, extra } = kit, PI = Math.PI, IRON = 0x2c3440, OAK = 0x4a3226, PINE = 0xa8794a; let seed = 6607; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, pick = a => a[rnd() * a.length | 0];

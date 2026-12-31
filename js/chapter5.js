@@ -1,7 +1,7 @@
 // Chapter five: Matthew. Four days, three memories, three dreams. Words in story5.js, places in gaol.js.
-import * as Y from './story5.js?v=20261231b';
-import { cell, CELLS, AISLES, ROWS, DREAMED } from './level.js?v=20261231b';
-import { person, extra, pose, kit } from './scene.js?v=20261231b';
+import * as Y from './story5.js?v=20261231c';
+import { cell, CELLS, AISLES, ROWS, DREAMED } from './level.js?v=20261231c';
+import { person, extra, pose, kit } from './scene.js?v=20261231c';
 import { Group } from '../vendor/three.min.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
@@ -18,7 +18,7 @@ export function chapter5({ S, P, view, audio, fx, hero, say, talk, filmed, gaze,
   function make() {
     if (folk) return; folk = {}; const add = (id, k, x, y, z, r, room, o = {}) => { const g = person(k); pose(g, k); g.visible = false; view.S.add(g); return folk[id] = { id, k, g, x, y, z, r, room, ph: 0, mv: 0, look: 0, ...o }; };
     add('pryce', 'pryce', 26.6, 4, 929.2, -1.2, 'wing'); add('cook', 'cook', 8.4, 0, 936.2, 1.57, 'wing'); add('lad', 'lad', 21.6, 4, 929.4, .3, 'wing'); add('matt', 'matt', ...[BUNK[0], 4, BUNK[1]], -1.57, 'wing', { sit: .62 }); add('mary', 'mary', 14.6, 1, 1050.5, Math.PI, 'mlib'); add('pc2', 'pc', 19.9, .1, 1093.4, 1.2, 'mshop'); for (const [id, k, x, z, rr, o] of [['b1', 'con0', 8.6, 926.5, 1.45, 1], ['b2', 'con1', 12.6, 926.5, 1.45, 1], ['b3', 'con3', 13.9, 926.3, .4, 0], ['b5', 'con2', 24.6, 926.5, 1.45, 1]]) add(id, k, x, 4, z, rr, 'wing', o ? { sit: .62 } : {}); add('one', 'simon', 0, 4, 0, 0, 'dream'); add('two', 'thomas', 0, 4, 0, 0, 'dream');
-    const line = [['con1', 9.4, 4, 929.2, 0, 0, 2], ['con2', 12.7, 4, 929.25, .2, 0, 3], ['con0', 14.2, 4, 929.2, -.2, 0, 1], ['con3', 23.4, 4, 928.5, 0, 0, 1], ['con0', 14.05, 0, 935.8, 1.57, 1, 2], ['con1', 14.05, 0, 937.4, 1.57, 1, 1], ['con3', 15.95, 0, 936.4, -1.57, 1, 2], ['con2', 18.45, 0, 936, 1.57, 1, 1], ['con0', 20.35, 0, 937.6, -1.57, 1, 1], ['con3', 20.35, 0, 935.6, -1.57, 1, 2], ['con1', 16.05, 0, 942.8, 1.57, 1, 1], ['con2', 17.95, 0, 941.6, -1.57, 1, 1], ['con0', 22.95, 0, 942.6, -1.57, 1, 1], ['con3', 11, 0, 938.3, Math.PI, 0, 1, 1], ['con1', 11, 0, 939.6, Math.PI, 0, 1, 1], ['con2', 11.1, 0, 940.9, Math.PI, 0, 1, 1]]; // until: the last day that they are there
+    const line = [['con1', 9.4, 4, 929.2, 0, 0, 2], ['con2', 12.7, 4, 929.25, .2, 0, 3], ['con0', 14.2, 4, 929.2, -.2, 0, 1], ['con3', 23.4, 4, 928.5, 0, 0, 1], ['con0', 14.05, 0, 935.8, 1.57, 1, 2], ['con1', 14.05, 0, 937.4, 1.57, 1, 1], ['con3', 15.95, 0, 936.4, -1.57, 1, 2], ['con2', 18.45, 0, 936, 1.57, 1, 1], ['con0', 20.35, 0, 937.6, -1.57, 1, 1], ['con3', 20.35, 0, 935.6, -1.57, 1, 2], ['con1', 16.05, 0, 942.8, 1.57, 1, 1], ['con2', 17.95, 0, 941.6, -1.57, 1, 1], ['con0', 22.95, 0, 942.6, -1.57, 1, 1], ['con3', 11, 0, 938.3, Math.PI, 0, 1, 1], ['con1', 11, 0, 939.6, Math.PI, 0, 1, 1], ['con2', 11.1, 0, 940.9, Math.PI, 0, 1, 1]]; // until: the last day they are there
     for (const [k, x, y, z, r, seat, until, q] of line) { const g = extra(k, !!seat); g.position.set(x, y + (seat ? .02 : 0), z); g.rotation.y = r; g.visible = false; view.S.add(g); cons.push({ g, until, seat, x, z, q }); }
     for (let i = 0; i < 13; i++) { const g = person('con' + i % 4); g.visible = false; view.S.add(g); ring.push(g); }
     for (const k of ['inmate', 'matty', 'mattyx', 'matty2', 'matty3']) { const g = person(k); pose(g, k); g.visible = false; view.S.add(g); skins[k] = g; g.self = 1; }

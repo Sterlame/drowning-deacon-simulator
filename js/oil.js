@@ -2,7 +2,7 @@
 // laid over the finished picture and lit only by what is burning. It is made of real pictures, four or five hundred years old:
 // van Eyck's singers, Fouquet's red angels and his Virgin, Grünewald's angel in feathers and his hands, and Bruegel's fallen ones.
 import * as T from '../vendor/three.min.js';
-import { loadHand, scrawl, panel } from './ink.js?v=20261231b';
+import { loadHand, scrawl, panel } from './ink.js?v=20261231c';
 
 const WIDE = 32.8, HIGH = 9, FLOOR = 3, DOOR = 724.5, WX = 7.98, WZ = 705.98, LEFT = DOOR - WZ, N = 34; // the two walls, end to end, start at the door
 export const along = (x, z) => x < WX + .3 ? DOOR - z : LEFT + x - WX; // how far along it something is

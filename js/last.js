@@ -1,6 +1,6 @@
 // Chapter seven: the ark with its paint on, and everybody. Its own dice, like gaol.js.
 import * as T from '../vendor/three.min.js';
-import { TENTS, LASTTENT, MOUND } from './level.js?v=20261231b';
+import { TENTS, LASTTENT, MOUND } from './level.js?v=20261231c';
 
 export function last(kit) {
   const { mesh, box, cyl, ball, slab, K, LAMPS, bake, extra } = kit, PI = Math.PI, IRON = 0x2c3440, OAK = 0x4a3226, PINE = 0xa8794a; let seed = 9173; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, pick = a => a[rnd() * a.length | 0];

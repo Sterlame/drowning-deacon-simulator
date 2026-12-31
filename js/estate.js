@@ -1,6 +1,6 @@
 // Chapter two: the poor district, and Jacob's church. Its own dice, so nothing in chapter one moves when this changes.
 import * as T from '../vendor/three.min.js';
-import { cell } from './level.js?v=20261231b';
+import { cell } from './level.js?v=20261231c';
 
 export function estate(kit) {
   const { mesh, box, cyl, ball, slab, K, LAMPS: ALL, extra, person } = kit, D = 44, LAMPS = { push: (...l) => l.forEach(([x, y, z, ...o]) => ALL.push([x, y, z + D, ...o])) }, PI = Math.PI, IRON = 0x2c3440, CONC = 0x74767a, CONC2 = 0x63656a, STAIN = 0x4c4e52, PEBBLE = 0x7c6c5c;

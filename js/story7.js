@@ -15,10 +15,10 @@ export const TALK = {
   ],
   bags7: [['inner', 'x']], pile7: [['inner', 'x']], saw7: [['inner', 'x']],
   terry1: [
-    ['terry', 'You’re the priest, aren’t you? Matthew said.'], ['priest', 'I used to be.'], ['terry', 'I’m Terry. I’m in your row, at the far end. Would you put your name on this for me? It’s for **blankets**. We’ve only got one between three of us, and Kit’s been coughing since Thursday.'], ['priest', 'Has the nurse seen him?'], ['terry', 'She’s the one who said blankets. I’ve been up to the stores twice, and they say that it’s up to John, and I can’t get near John. But if there’s a priest standing next to me, they’ll have to listen.'],
+    ['terry', 'You’re the priest, aren’t you? Matthew said.'], ['priest', 'I used to be.'], ['terry', 'I’m Terry. I’m in your row, at the far end. Would you put your name on this for me? It’s for **blankets**. We’ve only got one between three of us, and Kit’s been coughing since Thursday.'], ['priest', 'Has the nurse seen him?'], ['terry', 'She’s the one who said blankets. I’ve been up to the stores twice, and they say it’s up to John, and I can’t get near John. But if there’s a priest standing next to me, they’ll have to listen.'],
     ['priest', 'You want me to come with you? Now?'], ['terry', 'They shut at five.'], ['priest', 'I’ve got to have this wall done by tonight.'], ['terry', 'I know. I wouldn’t ask, only he’s really not well.'],
     { choices: [['Go with him.', 'go'], ['Keep working.', 'stay']] },
-    { label: 'go' }, { tag: 'w_terry' }, ['terry', 'Thank you. Honestly. I didn’t think that you would.'], { goto: 'z' },
+    { label: 'go' }, { tag: 'w_terry' }, ['terry', 'Thank you. Honestly. I didn’t think you would.'], { goto: 'z' },
     { label: 'stay' }, ['priest', 'Let me get this wall done first. Ask me tomorrow.'], ['terry', 'All right. I’ll come and find you tomorrow.'], { label: 'z' },
   ],
   // ================= TUESDAY
@@ -43,7 +43,7 @@ export const TALK = {
   box7: [
     ['clip', 'Is that all of them? You are quick.'], ['priest', 'I’ve run out of numbers. That was the last one in the box.'], ['clip', 'No, that’s right. It’s four hundred.'], ['priest', 'Four hundred on this deck.'], { wait: 1.6 }, ['clip', 'Four hundred on the ship.'], ['priest', 'There are four thousand people in those tents.'], ['clip', 'I know how many there are. I’m the one who counts them.'],
     { choices: [['Does John know?', 'a'], ['Do they know?', 'b'], ['What happens to the rest of them?', 'c']] },
-    { label: 'a' }, ['clip', 'He drew it.'], { goto: 'z' }, { label: 'b' }, ['clip', 'No. And I’d be very grateful if they didn’t hear it from you.'], { goto: 'z' }, { label: 'c' }, ['clip', 'He says that there’ll be a way, when it comes to it. I’ve decided to believe him.'],
+    { label: 'a' }, ['clip', 'He drew it.'], { goto: 'z' }, { label: 'b' }, ['clip', 'No. And I’d be very grateful if they didn’t hear it from you.'], { goto: 'z' }, { label: 'c' }, ['clip', 'He says there’ll be a way, when it comes to it. I’ve decided to believe him.'],
     { label: 'z' }, ['clip', 'I don’t sleep very well, if that’s what you were going to ask me.'],
   ],
   key1: [
@@ -51,21 +51,21 @@ export const TALK = {
     ['cleaner', 'Listen. The water got into the bottom row last night. There’s thirty-one people down there with nowhere to lie down, and some of them are only little. And there are all these rooms. I’ve not got a key. **You** have.'], ['priest', 'They’d be found.'], ['cleaner', 'I’d have them out by six, before anybody’s up. I’d mop the floor. Nobody would ever know.'],
     { choices: [['Give her the key.', 'go'], ['Keep working.', 'stay']] },
     { label: 'go' }, { tag: 'w_key' }, ['cleaner', 'God bless you. Am I allowed to say that to you?'], { goto: 'z' },
-    { label: 'stay' }, ['priest', 'I’ll ask somebody about it in the morning.'], ['cleaner', 'All right, Father.'], ['inner', 'She knew that I wouldn’t.'], { label: 'z' },
+    { label: 'stay' }, ['priest', 'I’ll ask somebody about it in the morning.'], ['cleaner', 'All right, Father.'], ['inner', 'She knew I wouldn’t.'], { label: 'z' },
   ],
   // ---------- the evening
   news: [
-    ['matt', 'I’ve seen **Bartholomew**.'], { wait: 1.4 }, ['priest', 'Where?'], ['matt', 'Here. He’s been here the whole time. He paints the tar on, up at the front. I said hello, and he went and hid behind a barrel.'], ['priest', 'How did he look?'], ['matt', 'Old. He looks like me. He said that he was sorry, and I didn’t know what for, so I told him that it was all right.'],
+    ['matt', 'I’ve seen **Bartholomew**.'], { wait: 1.4 }, ['priest', 'Where?'], ['matt', 'Here. He’s been here the whole time. He paints the tar on, up at the front. I said hello, and he went and hid behind a barrel.'], ['priest', 'How did he look?'], ['matt', 'Old. He looks like me. He said he was sorry, and I didn’t know what for, so I told him it was all right.'],
     ['priest', 'I went to his church. He’d written all over the walls. He’d written that the water could be **stopped**, and that somebody had told him how to do it.'], ['matt', 'And you believe that?'], ['priest', 'I don’t know. But I read as much of it as I could stand, and I don’t think he was making it up.'], ['matt', 'Then go and ask him. He’s in the last tent, right down at the far end. Nobody’s put theirs next to it.'],
   ],
   tiny7arm: [
     ['tiny', 'Hello! Sit down, if you want to.'], ['inner', 'Somebody had pinned his sleeve up at the elbow. They’d done it very neatly.'], { wait: 1.8 }, ['priest', 'I tied it, Tiny. I did tie it.'], ['tiny', 'I know you did. I watched you do it.'], { wait: 1.4 }, ['tiny', 'There were two lads sitting underneath, having their dinner. So I caught it.'],
     { choices: [['Does it hurt?', 'a'], ['I shouldn’t have gone.', 'b'], ['Kit’s going to be all right.', 'c']] },
-    { label: 'a' }, ['tiny', 'My hand hurts. It’s that one, though. It’s the one that I haven’t got.'], { goto: 'z' }, { label: 'b' }, ['tiny', 'Then he’d have died. The nurse told me.'], { wait: 1.4 }, ['tiny', 'I wish that they’d put two people on that rope.'], { goto: 'z' }, { label: 'c' }, ['tiny', 'Is he? Oh, that’s good. I was going to ask you.'], ['inner', 'He meant it. I couldn’t look at him.'],
-    { label: 'z' }, ['tiny', 'They’re going to put me on the door. She says that you only need one arm for a door.'],
+    { label: 'a' }, ['tiny', 'My hand hurts. It’s that one, though. It’s the one I haven’t got.'], { goto: 'z' }, { label: 'b' }, ['tiny', 'Then he’d have died. The nurse told me.'], { wait: 1.4 }, ['tiny', 'I wish they’d put two people on that rope.'], { goto: 'z' }, { label: 'c' }, ['tiny', 'Is he? Oh, that’s good. I was going to ask you.'], ['inner', 'He meant it. I couldn’t look at him.'],
+    { label: 'z' }, ['tiny', 'They’re going to put me on the door. She says you only need one arm for a door.'],
   ],
   tiny7: [
-    ['tiny', 'They’re going to put me on the door on Friday. She says that I’m the right size for it.'], ['priest', 'That’s good.'], { wait: 1.2 }, ['tiny', 'Did they tell you about Kit?'], ['priest', 'Yes.'], { wait: 1.4 }, ['tiny', 'I could have held that rope by myself for a bit. If you’d asked me.'], { wait: 1.6 }, ['priest', 'I know.'],
+    ['tiny', 'They’re going to put me on the door on Friday. She says I’m the right size for it.'], ['priest', 'That’s good.'], { wait: 1.2 }, ['tiny', 'Did they tell you about Kit?'], ['priest', 'Yes.'], { wait: 1.4 }, ['tiny', 'I could have held that rope by myself for a bit. If you’d asked me.'], { wait: 1.6 }, ['priest', 'I know.'],
   ],
   barth7: [
     ['inner', 'He was drawing on a piece of wet cardboard with a nail. When I came in, he covered it up with his arm.'], ['priest', 'Hello, Bartholomew.'], { wait: 1.8 }, ['barth', 'I’m better now.'], ['priest', 'I went to your church. I read the walls.'], ['barth', 'All of it?'], ['priest', 'No. I couldn’t finish it.'], ['barth', 'Good. Don’t.'],
@@ -76,7 +76,7 @@ export const TALK = {
   ],
   // ================= THURSDAY
   thu7: [
-    ['clip', 'I need a fence along the front of the ship by tonight. The wire’s over there, and the nails are in those crates.'], ['priest', 'What’s the fence for?'], ['clip', 'There’s a man down there who’s been telling people things. It’s making them very upset.'], ['priest', 'What’s he been telling them?'], ['clip', 'How many beds there are.'], { wait: 1.6 }, ['clip', 'I did wonder how he’d found that out.'], ['priest', 'It wasn’t me.'], ['clip', 'No. I didn’t think that it was. You’ve never said a word to anybody.'],
+    ['clip', 'I need a fence along the front of the ship by tonight. The wire’s over there, and the nails are in those crates.'], ['priest', 'What’s the fence for?'], ['clip', 'There’s a man down there who’s been telling people things. It’s making them very upset.'], ['priest', 'What’s he been telling them?'], ['clip', 'How many beds there are.'], { wait: 1.6 }, ['clip', 'I did wonder how he’d found that out.'], ['priest', 'It wasn’t me.'], ['clip', 'No. I didn’t think it was. You’ve never said a word to anybody.'],
   ],
   nail7: [
     ['girl', 'You dropped this.'], ['inner', 'She pushed a nail through the wire to me. It was the girl with the door.'], ['priest', 'Thank you. Are you two all right?'], ['girl', 'We’ve got eleven now. True things. Have you got another one?'], { wait: 2 }, ['priest', 'I’m a bit busy just now.'], ['boy', 'That’s twelve.'],
@@ -85,23 +85,23 @@ export const TALK = {
     ['soup', 'Can I just squeeze through? I’ve left the soup on.'], ['priest', 'I’ve got to close this one up now. You’ll have to go round.'], ['soup', 'Round what?'], { wait: 1.8 }, ['inner', 'I held it up against the post, and I started to nail it in. She stood there and watched me. She was still holding the ladle.'],
   ],
   guns1: [
-    ['dennis', 'Can I ask you something? What’s in those boxes?'], ['priest', 'Which boxes?'], ['dennis', 'Those long ones. They came up on the lorry last night, and it took two men to lift each of them. I’ve got two hundred people in my soup queue asking me what’s in them. They think that it’s **guns**.'],
+    ['dennis', 'Can I ask you something? What’s in those boxes?'], ['priest', 'Which boxes?'], ['dennis', 'Those long ones. They came up on the lorry last night, and it took two men to lift each of them. I’ve got two hundred people in my soup queue asking me what’s in them. They think it’s **guns**.'],
     { choices: [['It’s guns, Norman.', 'go'], ['It’s nails.', 'stay']] },
-    { label: 'go' }, { tag: 'w_guns' }, ['dennis', 'How many?'], ['priest', 'Twelve, in the one that I opened.'], { wait: 1.4 }, ['dennis', 'Right. Thank you. I’d sooner know.'], { goto: 'z' },
+    { label: 'go' }, { tag: 'w_guns' }, ['dennis', 'How many?'], ['priest', 'Twelve, in the one I opened.'], { wait: 1.4 }, ['dennis', 'Right. Thank you. I’d sooner know.'], { goto: 'z' },
     { label: 'stay' }, ['dennis', 'Only nails?'], ['priest', 'I’ve just opened one. I needed some nails.'], ['dennis', 'Oh, that’s good. I’ll tell them that. They’ll be ever so relieved.'], { label: 'z' },
   ],
   lamps7: [['clip', 'That’s lovely and straight. There’s just the lamps to do. They’re all pointing at the ship. Would you turn them round for me? I want them pointing at the **tents**.'], ['priest', 'You want to be able to see them.'], ['clip', 'It’s so that nobody trips over.']],
   jacob7: [
     ['jacob', 'I thought that was you.'], ['priest', 'Jacob?'], ['jacob', 'You’ve put that up nice and straight.'], ['inner', 'He put his sandbag down in the mud, on the other side of the wire. He’d carried it the whole way.'], ['priest', 'What happened to your wall?'], ['jacob', 'It went on the Thursday. I got them all up on the roof. Old Pell, and the two with the door, and the lady from the third floor.'], ['jacob', 'And then a boat came by, and we got them off, one at a time. So that’s one thing I’ve done.'],
-    ['priest', 'Why have you come up here?'], ['jacob', 'I heard that there was a ship. I thought, good, somebody’s done something sensible. And then I counted the tents. And then I found somebody who could tell me how many beds there are.'], { wait: 2 }, ['jacob', 'Did **you** know?'],
+    ['priest', 'Why have you come up here?'], ['jacob', 'I heard there was a ship. I thought, good, somebody’s done something sensible. And then I counted the tents. And then I found somebody who could tell me how many beds there are.'], { wait: 2 }, ['jacob', 'Did **you** know?'],
     { choices: [['I put the numbers on the doors.', 'a'], ['I’ve been busy.', 'b'], ['What are you going to do?', 'c']] },
     { label: 'a' }, ['jacob', 'So you’ve known since yesterday.'], { goto: 'z' }, { label: 'b' }, ['jacob', 'Yes. I can see that.'], { goto: 'z' }, { label: 'c' }, ['jacob', 'I’m going to tell them. That’s all. They built it. They’ve got a right to know who it’s for.'],
-    { label: 'z' }, ['jacob', 'Who’s this John? They talk about him down here as if he was God. Matthew says that the two of you know him.'], ['priest', 'We trained together. He isn’t what he says he is.'], ['jacob', 'Then come round here and **say** so. They’ll listen to me about the beds, because they can count. They won’t listen to me about him. They’d listen to you.'], ['priest', 'I’m not a priest any more.'], ['jacob', 'I never was much of one. I still did the job.'], { wait: 1.6 }, ['priest', 'I’ll come tomorrow. I’ve got to finish this first.'],
+    { label: 'z' }, ['jacob', 'Who’s this John? They talk about him down here as if he was God. Matthew says the two of you know him.'], ['priest', 'We trained together. He isn’t what he says he is.'], ['jacob', 'Then come round here and **say** so. They’ll listen to me about the beds, because they can count. They won’t listen to me about him. They’d listen to you.'], ['priest', 'I’m not a priest any more.'], ['jacob', 'I never was much of one. I still did the job.'], { wait: 1.6 }, ['priest', 'I’ll come tomorrow. I’ve got to finish this first.'],
     ['inner', 'He looked at the fence. Then he picked up his sandbag.'],
   ],
   // ================= FRIDAY
   matt8: [
-    ['matt', 'Can you hear them?'], ['priest', 'I can hear somebody.'], ['matt', 'It’s all of them. They’ve put down their tools. Jacob’s got them counting out loud.'], ['matt', 'John’s down there, too. He’s got those men in the yellow coats standing in a line. I don’t like it. I’m going down there.'], ['priest', 'Matthew, don’t. Think of your hip.'], ['matt', 'A policeman told me to let go of Mary, once. He was ever so polite about it, and I did what I was told. I’ve thought about it every day since.'],
+    ['matt', 'Can you hear them?'], ['priest', 'I can hear somebody.'], ['matt', 'It’s all of them. They’ve put down their tools. Jacob’s got them counting out loud.'], ['matt', 'John’s down there, too. He’s got those men in the yellow coats standing in a line. I don’t like it. I’m going down there.'], ['priest', 'Matthew, don’t. Think of your hip.'], ['matt', 'A policeman told me to let go of Mary, once. He was very nice about it, and I wouldn’t. So I’m not going to stand up here and let go of Jacob.'],
     { wait: 1.2 }, ['matt', 'Jacob’s asking for you. He wants you to tell them about John. What he told us that Christmas. About the other car.'],
     { choices: [['I’ll come now.', 'a'], ['It’s too late for that.', 'b'], ['After this door.', 'c']] },
     { label: 'a' }, ['inner', 'I meant it. I put the hammer down. Then I saw that the top hinge was loose.'], { goto: 'z' }, { label: 'b' }, ['matt', 'It isn’t. That’s why he’s asking.'], { goto: 'z' }, { label: 'c' }, ['matt', 'It’s a door.'],
@@ -118,7 +118,7 @@ export const TALK = {
   daniel7: [
     ['daniel', 'Father? It’s me. It’s Danny.'], ['priest', 'Danny! Did you find your sister?'], ['daniel', 'She was still at the station. She’d fallen asleep on the desk with the microphone on. I had to bang on the glass.'], ['priest', 'What did she say?'], ['daniel', 'She hit me. And then she wouldn’t let go of me for about an hour.'],
     { choices: [['Is she here?', 'a'], ['Did you tell her about the car?', 'b']] },
-    { label: 'a' }, ['daniel', 'That’s her on the loudspeaker, in the mornings. She still gets nervous. I go and stand where she can see me.'], { goto: 'z' }, { label: 'b' }, ['daniel', 'I told her that I was sorry about it. She said, “What car?” She’d forgotten all about it.'],
+    { label: 'a' }, ['daniel', 'That’s her on the loudspeaker, in the mornings. She still gets nervous. I go and stand where she can see me.'], { goto: 'z' }, { label: 'b' }, ['daniel', 'I told her I was sorry about it. She said, “What car?” She’d forgotten all about it.'],
     { label: 'z' }, ['daniel', 'I’d have missed this. I think about that a lot. I’d have missed all of this.'],
   ],
   walter7: [
@@ -128,7 +128,7 @@ export const TALK = {
     { label: 'z' }, ['walter', 'I’ll tell you what I don’t understand, though. It’s the drawings. I can’t find where they’ve put everybody.'],
   ],
   ma7: [
-    ['duffel', 'It’s the vicar!'], ['ma', 'He’s a **priest**, love.'], ['duffel', 'You said that you’d be five minutes.'], ['priest', 'I did say that. I’m sorry. I got held up.'], ['duffel', 'For **weeks**?'],
+    ['duffel', 'It’s the vicar!'], ['ma', 'He’s a **priest**, love.'], ['duffel', 'You said you’d be five minutes.'], ['priest', 'I did say that. I’m sorry. I got held up.'], ['duffel', 'For **weeks**?'],
     { choices: [['Did he ever get his breakfast?', 'a'], ['How are you?', 'b']] },
     { label: 'a' }, ['ma', 'He had toast. I burnt it, and he ate three slices.'], { goto: 'z' }, { label: 'b' }, ['ma', 'I’m tired. But I go to sleep now, and then it’s morning. I’d forgotten that it’s supposed to work like that.'],
     { label: 'z' }, ['ma', 'It isn’t gone, you know. I still have bad nights. I go and wake Josie up, and she sits with me until it’s light.'], ['duffel', 'I’m awake as well. I just don’t tell them.'],
@@ -149,11 +149,11 @@ export const TALK = {
     ['fiddle', 'You never told me how many.'], { wait: 1.6 }, ['priest', 'Do you want me to tell you?'], { wait: 1.6 }, ['fiddle', 'Not today. But I’m going to come and ask you, and when I do, I want you to say it.'], ['priest', 'I will.'],
     { choices: [['Are you still playing?', 'a'], ['How’s your hand?', 'b']] },
     { label: 'a' }, ['fiddle', 'I’m trying to learn a slow one. I’m terrible at it.'], { goto: 'z' }, { label: 'b' }, ['fiddle', 'It’s better. It aches when it rains.'],
-    { label: 'z' }, ['fiddle', 'People ask me for a dance. I tell them that I don’t know any.'],
+    { label: 'z' }, ['fiddle', 'People ask me for a dance. I tell them I don’t know any.'],
   ],
   suit7: [
-    ['suit', 'You’re standing in the queue. It starts back there.'], ['priest', 'Did you ever move that line on your map?'], ['suit', 'I went straight back to the office and moved it. Four streets. Then I wrote to every house that we’d turned down, and I told them that it was our mistake.'], ['priest', 'So did they get their money?'], { wait: 1.6 }, ['suit', 'There wasn’t any money. The office went under on the Monday.'],
-    ['suit', 'But a man in row eight has got my letter pinned up in his tent. He says it’s the only time that anybody’s ever said sorry to him in writing.'],
+    ['suit', 'You’re standing in the queue. It starts back there.'], ['priest', 'Did you ever move that line on your map?'], ['suit', 'I went straight back to the office and moved it. Four streets. Then I wrote to every house that we’d turned down, and I told them it was our mistake.'], ['priest', 'So did they get their money?'], { wait: 1.6 }, ['suit', 'There wasn’t any money. The office went under on the Monday.'],
+    ['suit', 'But a man in row eight has got my letter pinned up in his tent. He says it’s the only time anybody’s ever said sorry to him in writing.'],
     { choices: [['What’s this queue for?', 'a'], ['Are you all right?', 'b']] },
     { label: 'a' }, ['suit', 'It’s for soup. It used to run out before it got to the back row, so I’ve changed which end it starts from.'], { goto: 'z' }, { label: 'b' }, ['suit', 'I’m better when I’ve got something to count.'],
     { label: 'z' }, ['suit', 'There’s something wrong with their numbers, though. I’ve asked to see the cabin list twice. They keep telling me that it’s being typed.'],
@@ -168,21 +168,21 @@ export const TALK = {
     ['inner', 'She was giving out socks. They were all grey.'], ['josie', 'What size are…'], { wait: 1.8 }, ['josie', 'Oh.'], ['priest', 'Hello, Josie.'], { wait: 1.4 }, ['josie', 'I had a whole speech ready for if I ever saw you again. I’ve been practising it.'],
     { choices: [['You can say it, if you want to.', 'a'], ['I’m sorry.', 'b'], ['He was my friend.', 'c']] },
     { label: 'a' }, ['josie', 'I’ve forgotten how it went. It was really good.'], { goto: 'z' }, { label: 'b' }, ['josie', 'I know you are. You said it all the way down the stairs.'], { goto: 'z' }, { label: 'c' }, ['josie', 'He was mine, too.'],
-    { label: 'z' }, { wait: 1.6 }, ['josie', 'He was always so nice to me. That’s what I can’t get past. He was being nice to me the **whole** time.'], { wait: 1.4 }, ['josie', 'Do you still see him? When you shut your eyes?'], ['priest', 'Yes.'], ['josie', 'Good. I thought that it was only me.'], { wait: 1.2 }, ['josie', 'You never told me what your favourite colour is.'], ['priest', 'I still don’t know.'], ['josie', 'Well, think about it. I’ve only got grey, but I’m asking everybody anyway.'],
+    { label: 'z' }, { wait: 1.6 }, ['josie', 'He was always so nice to me. That’s what I can’t get past. He was being nice to me the **whole** time.'], { wait: 1.4 }, ['josie', 'Do you still see him? When you shut your eyes?'], ['priest', 'Yes.'], ['josie', 'Good. I thought it was only me.'], { wait: 1.2 }, ['josie', 'You never told me what your favourite colour is.'], ['priest', 'I still don’t know.'], ['josie', 'Well, think about it. I’ve only got grey, but I’m asking everybody anyway.'],
   ],
   // ================= the door
   roof7: [['josie', 'Is there room for some more?'], ['priest', 'How many of you are there?'], ['josie', 'It’s all of us who came down the stairs. I’ve been counting them the whole way up the hill.'], ['inner', 'I counted them in through the door. Then I counted them again.'], { unless: 'w_kit', goto: 'z' }, ['inner', 'There was one more than there should have been. It was Kit. He was walking by himself, and he was only a bit out of breath.'], { label: 'z' }],
   roof7one: [['josie', 'Is there room for one more?'], { wait: 1.6 }, ['inner', 'She held out her hand, and I took hold of it. I didn’t let go of it until she was right inside.'], { unless: 'w_kit', goto: 'z' }, ['inner', 'Kit was behind her. He was walking by himself, and he was only a bit out of breath.'], { label: 'z' }],
-  lad7no: [['lad', 'You told me that it was only a story. So I thought, then it’s **our** boat. We’re the ones who built it.'], ['inner', 'He’d been right at the front, next to Jacob. There was a hole in his sleeve, and he kept putting his finger through it.']],
-  lad7yes: [['lad', 'You told me that it was true.'], ['inner', 'They’d given him a yellow coat, and a gun. He’d stood in that line with the rest of them. He hadn’t fired his. He wanted me to look inside it, and see that he hadn’t.'], { wait: 1.6 }, ['priest', 'I know I did.'], ['lad', 'You could have **said**.'], ['priest', 'Yes. I could have said.']],
+  lad7no: [['lad', 'You told me it was only a story. So I thought, then it’s **our** boat. We’re the ones who built it.'], ['inner', 'He’d been right at the front, next to Jacob. There was a hole in his sleeve, and he kept putting his finger through it.']],
+  lad7yes: [['lad', 'You told me it was true.'], ['inner', 'They’d given him a yellow coat, and a gun. He’d stood in that line with the rest of them. He hadn’t fired his. He wanted me to look inside it, and see he hadn’t.'], { wait: 1.6 }, ['priest', 'I know I did.'], ['lad', 'You could have **said**.'], ['priest', 'Yes. I could have said.']],
   lad7asked: [['lad', 'I asked you if it was true. You told me to go to sleep.'], ['priest', 'I know.'], ['lad', 'I didn’t go to sleep. I thought about it all night. And then I thought, well, he’d have said, if it was **bad**.']],
   den7no: [['dennis', 'I’ve brought the big pan with me. There’s four thousand people out there, and not one of them’s had their dinner.']],
-  den7yes: [['dennis', 'You told me that he was a proper one.'], { wait: 1.6 }, ['priest', 'I know I did.'], ['dennis', 'I used to save him the middle of the **loaf**.']],
+  den7yes: [['dennis', 'You told me he was a proper one.'], { wait: 1.6 }, ['priest', 'I know I did.'], ['dennis', 'I used to save him the middle of the **loaf**.']],
   den7asked: [['dennis', 'I asked you if it was true, and you never said. I kept meaning to ask you again.'], ['priest', 'I kept hoping that you would.']],
   clean7: [['cleaner', 'Are you letting people in, Father?'], ['priest', 'Yes.'], ['cleaner', '**All** of them?'], ['priest', 'All of them.'], ['cleaner', 'Then somebody had better show them where the sheets are.']],
   mop7: [['inner', 'There was a mop leaning against the wall, just inside the door. Nobody had moved it. I didn’t move it either.']],
   kids7: [['girl', 'Can we come on? We haven’t got any money.'], ['priest', 'You don’t need any money.'], ['boy', 'I **told** you.'], ['priest', 'Who’s looking after the two of you?'], ['girl', 'I’m looking after him.'], ['boy', 'I’m looking after **her**.']],
-  coats7: [['clip', 'Is it all right if we come in?'], { wait: 1.6 }, ['inner', 'There were nine of them, in yellow coats. They’d turned the coats inside out.'], ['clip', 'I did count you. All of you, every night. I want you to know that I did count you.'], { wait: 1.4 }, ['priest', 'Mind the step.']],
+  coats7: [['clip', 'Is it all right if we come in?'], { wait: 1.6 }, ['inner', 'There were nine of them, in yellow coats. They’d turned the coats inside out.'], ['clip', 'I did count you. All of you, every night. I want you to know I did count you.'], { wait: 1.4 }, ['priest', 'Mind the step.']],
   rich7: [['posh', 'We did pay for it, you know.'], ['priest', 'I know you did.'], ['posh', 'I don’t mind where I go. I can stand.'], ['inner', 'She’d brought the carpet. She unrolled it on the wet boards, just inside the door, for whoever was coming in next.']],
   // ================= somebody's still out there. What gets said in the middle of it depends on what he's told them all, the whole way through (see QUOTES)
   room7: [['inner', 'x']],
@@ -190,17 +190,17 @@ export const TALK = {
   rainc: [
     ['inner', 'There was about a room’s worth of land left, and he was standing in the middle of it.'], { wait: 1.4 }, ['priest', 'Bartholomew. Come inside.'], { wait: 1.6 }, ['barth', 'Do they want me to?'], ['priest', 'Of course they do. They’ve kept you a place.'], { wait: 2 }, ['barth', 'I could hear them from out here.'],
     { choices: [['They didn’t mean it.', 'a'], ['It wasn’t your fault.', 'b'], ['God forgives you.', 'c']] },
-    { label: 'a' }, ['barth', 'She did. She used to say good morning to me.'], { goto: 'z' }, { label: 'b' }, ['barth', 'Whose was it, then?'], { goto: 'z' }, { label: 'c' }, ['barth', 'You don’t think that there’s anybody up there. Matthew told me.'],
-    { label: 'z' }, { wait: 1.6 }, ['barth', 'He told me about Simon. He said that Simon found out what people wanted to hear, and then he said it to them. John was just the same.'], { wait: 1.8 }, ['barth', 'You’re no different from them.'], { wait: 1.6 }, ['priest', 'I’m trying to help you.'], ['barth', 'So were they.'], { wait: 2.2 },
+    { label: 'a' }, ['barth', 'She did. She used to say good morning to me.'], { goto: 'z' }, { label: 'b' }, ['barth', 'Whose was it, then?'], { goto: 'z' }, { label: 'c' }, ['barth', 'You don’t think there’s anybody up there. Matthew told me.'],
+    { label: 'z' }, { wait: 1.6 }, ['barth', 'He told me about Simon. He said Simon found out what people wanted to hear, and then he said it to them. John was just the same.'], { wait: 1.8 }, ['barth', 'You’re no different from them.'], { wait: 1.6 }, ['priest', 'I’m trying to help you.'], ['barth', 'So were they.'], { wait: 2.2 },
     ['inner', 'I took hold of his sleeve. He took my hand off it, one finger at a time, and he gave it back to me.'], ['barth', 'Go inside. You’re getting wet.'], { wait: 1.4 }, ['inner', 'Then the water came in over the tops of my shoes.'],
   ],
   // ---------- and if he's told them the truth
   rainh: [
     ['inner', 'There was about a room’s worth of land left, and he was standing in the middle of it.'], { wait: 1.4 }, ['priest', 'Bartholomew. Come inside.'], { wait: 1.6 }, ['barth', 'Do they want me to?'], ['priest', 'No.'], { wait: 2 },
     ['priest', 'Nobody’s going to want the bunk next to yours. There’s a woman in there who’s going to look at you every morning for the rest of your life, and you’ll know what she’s thinking.'],
-    { choices: [['I’m not going to tell you that it’s all right.', 'a'], ['I’ll have the bunk next to you.', 'b'], ['I’m frightened of you.', 'c']] },
+    { choices: [['I’m not going to tell you it’s all right.', 'a'], ['I’ll have the bunk next to you.', 'b'], ['I’m frightened of you.', 'c']] },
     { label: 'a' }, ['inner', 'He nodded, very slowly. I think he’d been waiting for somebody not to.'], { goto: 'z' }, { label: 'b' }, ['inner', 'He shook his head, as if I’d got a sum wrong.'], { goto: 'z' }, { label: 'c' }, ['inner', 'He didn’t look surprised.'],
-    { label: 'z' }, { wait: 1.6 }, ['priest', 'But I read your walls, and I believe you. It can be stopped, and you know how to do it.'], { wait: 1.4 }, ['priest', 'It’s going to be horrible for you in there. I still think that it’s worth it.'], { wait: 2.8 },
+    { label: 'z' }, { wait: 1.6 }, ['priest', 'But I read your walls, and I believe you. It can be stopped, and you know how to do it.'], { wait: 1.4 }, ['priest', 'It’s going to be horrible for you in there. I still think it’s worth it.'], { wait: 2.8 },
     ['inner', 'He didn’t say anything. But he looked at me. All the time I’d known him, he’d looked just over the top of my head.'], { wait: 2 }, ['inner', 'I turned round, and I started to walk back.'],
   ],
   // ---------- he left him, and then he changed his mind
@@ -214,8 +214,8 @@ export const TALK = {
   ],
   // ---------- keeping the door open
   bail7: [
-    ['priest', 'Listen to me! We **need** him!'], ['mum7', 'What for?'], ['priest', 'He knows how to stop the water. He wrote it on his walls, and I’ve read it. I should have told you before now.'], { wait: 1.4 }, ['josie', 'How do you know that it’s true?'], ['priest', 'I don’t know. I believe him.'], { wait: 1.8 },
-    ['priest', 'He’s the only real hope that we’ve got. So get hold of something, and start **bailing**.'], { wait: 2.4 }, ['inner', 'Nobody moved. Then the woman from the valley got up, and she took the big pan off Norman.'], { wait: 1.2 }, ['mum7', 'Well, don’t just stand there.'], { wait: 1.6 },
+    ['priest', 'Listen to me! We **need** him!'], ['mum7', 'What for?'], ['priest', 'He knows how to stop the water. He wrote it on his walls, and I’ve read it. I should have told you before now.'], { wait: 1.4 }, ['josie', 'How do you know it’s true?'], ['priest', 'I don’t know. I believe him.'], { wait: 1.8 },
+    ['priest', 'He’s the only real hope we’ve got. So get hold of something, and start **bailing**.'], { wait: 2.4 }, ['inner', 'Nobody moved. Then the woman from the valley got up, and she took the big pan off Norman.'], { wait: 1.2 }, ['mum7', 'Well, don’t just stand there.'], { wait: 1.6 },
     ['clip', 'There’s a pump. It’s under that sheet. We never finished it. It’s supposed to have a handle, and we’d run out of wood.'], ['priest', 'How long has it got to be?'], { wait: 1.4 }, ['clip', 'About as long as the bar on that door.'],
   ],
   bar7: [['tiny', 'If you take that, Father, I can’t lock it again.'], ['priest', 'I know.'], { wait: 1.6 }, ['inner', 'He got hold of the other end, and he helped me lift it down.']],
@@ -238,19 +238,19 @@ export const NIGHT = {
   wed: ['There were nineteen tents in the bottom row when I went to sleep.', 'In the morning there were six.'],
   wed_go: ['All thirty-one of them slept on the green carpet. I was told that one of the children had asked if it was grass.', 'They didn’t wake up in time.', 'There was a bus outside in the morning, with its engine running. It was going down the hill. There isn’t anything **down** the hill.', 'She’d left the mop by the door, and the floor was clean.'],
   terry: ['Terry’s bed was empty. They’d come for him in the night, and they’d had the list with them. His name was at the top of it, and mine was underneath.', 'Somebody had drawn a line through mine.'],
-  thu: ['Norman told all of them that it was only nails. He said that you could hear them breathing out.', 'So on the Friday, when they went up to that wire, they weren’t frightened. They took the children with them, so that they could see.'],
-  thu_go: ['Norman told them. Some of them decided that they weren’t going to wait.', 'Eleven men went over the wire at two o’clock in the morning, to get to those boxes first.', 'Somebody had already opened them.'],
+  thu: ['Norman told all of them that it was only nails. He said you could hear them breathing out.', 'So on the Friday, when they went up to that wire, they weren’t frightened. They took the children with them, so that they could see.'],
+  thu_go: ['Norman told them. Some of them decided they weren’t going to wait.', 'Eleven men went over the wire at two o’clock in the morning, to get to those boxes first.', 'Somebody had already opened them.'],
   bunk: ['I didn’t see it. They’d given me a bunk inside the ship that night. It had a number on the door.', 'Somebody told me that John had asked for me by name. They couldn’t remember which **name** he’d used.'],
 };
 export const FOUND = { pencil: ['There was a pencil in the sawdust, with somebody’s teeth marks in it. It was Terry’s.'], hands: ['There was a man’s cap by the ladder. Nobody had picked it up.'] };
 export const YARD7 = { eve: ['They let us off at six o’clock. I went down to the tents.'], known: ['There were people in those tents that I knew. The last time I’d seen them, they were going down a flight of stairs.'], josie: ['There was a girl at the end of the row, folding up socks. I nearly turned round.'], sea: ['You could see the sea from up there. You didn’t have to look for it any more.'], quake: ['The hill moved. It did that most days. You waited until it had stopped, and then you picked up your tools again.'], down: ['They’d all moved back. Nobody was making a sound.'] };
 export const SPEAK = 'Speak';
-export const SAID = ['I’ve never been able to remember what it was.', 'I’ve asked people since. They’ve all told me something different.'];
-export const WAVE = ['People will tell you that I led them. They weren’t behind me. I was in it. I was only the bit at the front.', 'I felt sorry for the ones in the yellow coats. But you can’t shoot the **sea**.'];
+export const SAID = ['I’ve never been able to remember what I said.', 'I’ve asked people since. They’ve all told me something different.'];
+export const WAVE = ['People will tell you I led them. I didn’t. I was one of them, and I happened to be at the front.', 'I felt sorry for the ones in the yellow coats. But you can’t shoot the **sea**.'];
 export const STICK = ['Nobody could tell me what had happened to John. I found his stick.'];
 export const SPOKE = [
   { shot: 'p_said', lines: SAID, hold: 2 },
-  { shot: 'p_wave', lines: ['People will tell you that I led them. They weren’t behind me. I was in it. I was only the bit at the front.'], hold: 3.4 },
+  { shot: 'p_wave', lines: ['People will tell you I led them. I didn’t. I was one of them, and I happened to be at the front.'], hold: 3.4 },
   { shot: 'p_ramp', lines: ['I felt sorry for the ones in the yellow coats. But you can’t shoot the **sea**.'], hold: 2.4 },
 ];
 export const DOOR7 = { arm: ['Tiny was on the door. He’d worked out how to lift the bar with one arm.'], open: 'Open it', off: ['It was a good door. It shut perfectly.', 'And then somebody **knocked** on it.'] };
@@ -262,8 +262,8 @@ export const NARRATION = [];
 // ================= the man who isn't knocking
 // What they say about him, with him standing there. Only the people he really said it to, and only what he really said. The last one in each list is for when there's nothing else
 export const QUOTES = {
-  c: [['guns1', 'dennis', 'That’s what you said about those boxes. You told me that it was only **nails**.'], ['asklad', 'lad', 'You told me that John’s story was true. You looked right at me, and you told me that it was true.'], ['askden', 'dennis', 'You told me that John’s story was true, as well.'], ['lad2', 'lad', 'You told me that they wouldn’t leave us in there. And then they left us in there.'], ['kids', 'girl', 'You said that God was watching over us. That’s a nice thing. It isn’t a true thing.'], ['walter', 'walter', 'You told me that I couldn’t have known about that wall. I’d just **told** you that I knew.'], ['', 'soup', 'You put the numbers on those doors. You knew how many beds there were, and you never told us.']],
-  h: [['guns1', 'dennis', 'I asked him what was in those boxes, and he told me that it was guns. Nobody else would tell me.'], ['asklad', 'lad', 'I asked him if John’s story was true, and he told me that it wasn’t. I didn’t want him to. But he told me.'], ['askden', 'dennis', 'I asked him if John’s story was true, and he told me that it wasn’t. I didn’t want him to. But he told me.'], ['kids', 'girl', 'He told us a true thing. He’s the only grown-up who did.'], ['suit', 'suit', 'I asked him if I’d done something wrong, and he told me that I had. Everybody else was so kind about it.'], ['fiddle', 'fiddle', 'He told me to stop playing. He was right.'], ['', 'josie', 'Simon always told me what I wanted to hear. Father’s never done that.']],
+  c: [['guns1', 'dennis', 'That’s what you said about those boxes. You told me it was only **nails**.'], ['asklad', 'lad', 'You told me John’s story was true. You looked right at me, and you told me it was true.'], ['askden', 'dennis', 'You told me John’s story was true, as well.'], ['lad2', 'lad', 'You told me they wouldn’t leave us in there. And then they left us in there.'], ['kids', 'girl', 'You said that God was watching over us. That’s a nice thing. It isn’t a true thing.'], ['walter', 'walter', 'You told me I couldn’t have known about that wall. I’d just **told** you that I knew.'], ['', 'soup', 'You put the numbers on those doors. You knew how many beds there were, and you never told us.']],
+  h: [['guns1', 'dennis', 'I asked him what was in those boxes, and he told me it was guns. Nobody else would tell me.'], ['asklad', 'lad', 'I asked him if John’s story was true, and he told me it wasn’t. I didn’t want him to. But he told me.'], ['askden', 'dennis', 'I asked him if John’s story was true, and he told me it wasn’t. I didn’t want him to. But he told me.'], ['kids', 'girl', 'He told us a true thing. He’s the only grown-up who did.'], ['suit', 'suit', 'I asked him if I’d done something wrong, and he told me I had. Everybody else was so kind about it.'], ['fiddle', 'fiddle', 'He told me to stop playing. He was right.'], ['', 'josie', 'Simon always told me what I wanted to hear. Father’s never done that.']],
 };
 export const ROOM = {
   start: [['inner', 'Then it went quiet. I stood there with my hand on the door, and nobody knocked.'], { wait: 2.2 }, ['tiny', 'There’s still a man out there.'], ['priest', 'Then let him in.'], ['tiny', 'He isn’t knocking. He’s just standing there in the rain. He hasn’t got any shoes on.'], { wait: 1.4 }, ['priest', 'What does he look like?'], ['tiny', 'He’s got tar all over his hands.'], { wait: 1.8 }, ['priest', 'It’s **Bartholomew**.'], { wait: 1.4 },
@@ -271,7 +271,7 @@ export const ROOM = {
     { wait: 1.2 }, ['girl', 'What did he do?'], { wait: 1.8 }, ['inner', 'Nobody would tell her. They all looked at me.']],
   c: [['priest', 'It’s nothing for you to worry about.'], ['mum7', 'Don’t tell her **that**.']], h: [['priest', 'He hurt some people. They died.'], { wait: 1.6 }, ['girl', 'Is that true?'], ['priest', 'Yes.'], { wait: 1.2 }, ['posh', 'And you want to let him **in**?']],
   ask: [['He hurt some people. They died.', 'h'], ['Nothing. He’s been ill, that’s all.', 'c']], tip: { h: [['girl', 'Is that true?'], ['priest', 'Yes.'], { wait: 1.2 }, ['mum7', 'Thank you.']], c: [['mum7', 'Don’t tell her **that**.']] },
-  so: { c: [['soup', 'So what is it that you’re not telling us **now**?'], { wait: 1.6 }], h: [['tiny', 'I think that we should let him say.'], { wait: 1.2 }] },
+  so: { c: [['soup', 'So what is it that you’re not telling us **now**?'], { wait: 1.6 }], h: [['tiny', 'I think we should let him say.'], { wait: 1.2 }] },
   end: [['inner', 'Bartholomew knew how to stop the water. He was the only person alive who did, and I was the only person in that room who knew it.'], { wait: 1.6 }, ['tiny', 'What do you want me to do, Father? I can’t stand here with it open.']],
   what: [['Go out and get him.', 'go'], ['Leave him.', 'leave'], ['Keep the door open.', 'open']],
   go: { c: [['priest', 'I’m going out there to get him.'], ['tiny', 'I’ll keep it open for you. I promise.']], h: [['priest', 'I’m going out there to get him.'], ['tiny', 'Be quick, then.']] },
@@ -284,15 +284,15 @@ export const FIN = { p_table: 'Room for one more', p_socks: 'Grey socks', p_late
 export const LAST = {
   p_table: 'It was the first morning without any rain. He’s going to show us what to do about the water. He wanted to finish the game first.',
   p_socks: 'Nobody will talk to him yet. But he’s in here, and he’s warm, and he knows how to stop it.',
-  p_late: 'He knows how to stop it. But they all nearly drowned because of the two of us, and nobody will do anything that he says.',
-  p_sunk: 'He was right outside the first time that he knocked. If I’d opened it then, we could have shut it again.',
+  p_late: 'He knows how to stop it. But they all nearly drowned because of the two of us, and nobody will do anything he says.',
+  p_sunk: 'He was right outside the first time he knocked. If I’d opened it then, we could have shut it again.',
   p_wood: 'Without him, it might never stop raining. The food won’t last very long. After that, all we’ve got is the wood.',
   p_raft: 'I’d lied to them too many times for them to believe me about him. Now there’s nobody on that ship who knows that it can be stopped.',
   p_under: 'I told people what they wanted to hear. So did Simon, and so did John. When I needed them to believe me, they’d stopped.',
 };
 export const RAIN7 = { gone: ['I looked back once. I couldn’t see him for the rain.'], shut: ['They’d shut the door.'], two: ['After a while, I could hear that there were two of us walking.'], none: ['Nobody answered.'], hear: ['I could hear them all in there. Somebody was telling the children that it was only the **wind**.'], under: ['Simon and John were there already.', 'They’d kept me a place.'] };
 export const SHUT7 = {
-  first: ['Somebody knocked. I thought that somebody knocked.'], nails: ['dennis', 'That’s only nails, Father. They work loose.'], no: [['clip', 'There’s nobody there. It’s only the wood. It does that.'], ['posh', 'He’ll have found somewhere to go. They always do.'], ['tiny', 'I’m not allowed to open it. I’m sorry.'], ['boy', 'Is there somebody out there?'], ['girl', 'No. Go to sleep.']],
+  first: ['Somebody knocked. I thought somebody knocked.'], nails: ['dennis', 'That’s only nails, Father. They work loose.'], no: [['clip', 'There’s nobody there. It’s only the wood. It does that.'], ['posh', 'He’ll have found somewhere to go. They always do.'], ['tiny', 'I’m not allowed to open it. I’m sorry.'], ['boy', 'Is there somebody out there?'], ['girl', 'No. Go to sleep.']],
   over: ['It had stopped.'], float: ['Then the floor moved. It went one way, and then it came back again.'],
   heard: ['Somebody knocked.'], josie: ['josie', 'That’s him. Aren’t you going to open it?'], quiet: ['josie', 'He’s not knocking as hard.'], gone: ['josie', 'He’s stopped knocking.'],
   in: ['He was standing right up against it. He came in with the sea.'], shove: [['tiny', 'Push! Everybody **push**!'], ['dennis', 'It won’t go!'], ['', 'Somebody got in next to me, and put his shoulder against it. It was him.']], done: ['It shut.'], bar: ['tiny', 'It’s shut now, Father.'], help: 'I know. Help me with the bar.', nobody: ['There wasn’t anybody there.', 'There was only the sea. It had been leaning on that door the whole time.'], push: [['tiny', 'Push! Everybody **push**!'], ['dennis', 'It won’t go!'], ['clip', 'Somebody get on that pump!'], ['lad', 'It hasn’t got a **handle**!']], last: ['It was a good door. It wouldn’t shut.'],

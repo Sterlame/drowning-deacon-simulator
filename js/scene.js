@@ -1,21 +1,21 @@
 // A real 3D world drawn very small: textured in code, lit by a carried lantern, then
 // dithered, scaled up in hard pixels, and finished with glow and soft-focus edges.
 import * as T from '../vendor/three.min.js';
-import { W, H, cell, LEVEL, LOOSE, LIGHTS, PANS, FLOATERS, roomOf } from './level.js?v=20261231b';
-import { build, smallThing, COATS, outfit } from './places.js?v=20261231b';
-import { estate } from './estate.js?v=20261231b';
-import { float } from './float.js?v=20261231b';
-import { edges } from './edges.js?v=20261231b';
-import { extras } from './extras.js?v=20261231b';
-import { joins } from './joins.js?v=20261231b';
-import { valley } from './valley.js?v=20261231b';
-import { uni } from './uni.js?v=20261231b';
-import { gaol } from './gaol.js?v=20261231b';
-import { ark } from './ark.js?v=20261231b';
-import { last } from './last.js?v=20261231b';
-import { stages, STAGES } from './stages.js?v=20261231b';
-import { oil } from './oil.js?v=20261231b';
-import { faces } from './faces.js?v=20261231b';
+import { W, H, cell, LEVEL, LOOSE, LIGHTS, PANS, FLOATERS, roomOf } from './level.js?v=20261231c';
+import { build, smallThing, COATS, outfit } from './places.js?v=20261231c';
+import { estate } from './estate.js?v=20261231c';
+import { float } from './float.js?v=20261231c';
+import { edges } from './edges.js?v=20261231c';
+import { extras } from './extras.js?v=20261231c';
+import { joins } from './joins.js?v=20261231c';
+import { valley } from './valley.js?v=20261231c';
+import { uni } from './uni.js?v=20261231c';
+import { gaol } from './gaol.js?v=20261231c';
+import { ark } from './ark.js?v=20261231c';
+import { last } from './last.js?v=20261231c';
+import { stages, STAGES } from './stages.js?v=20261231c';
+import { oil } from './oil.js?v=20261231c';
+import { faces } from './faces.js?v=20261231c';
 
 // One tile step is exactly 16 pixels across and 12 down, so every tile edge draws the same clean stair.
 const PPU = 16 * Math.SQRT2, SIN = .75, COS = Math.sqrt(1 - SIN * SIN);
@@ -495,8 +495,8 @@ export function createScene(canvas) {
     if (k === 'car') { mesh(box(2.7, .34, 1.34), c, 0, 0, .33, 0, o); mesh(box(1.5, .42, 1.2), 0x101a24, K.glass, 0, .72, 0, o, .3); mesh(box(1.46, .1, 1.3), c, 0, 0, .95, 0, o); for (const a of [-1, 1]) { for (const b of [-1, 1]) { mesh(cyl(.25, .25, .2, 14).rotateX(Math.PI / 2), 0x14161c, 0, a * .82, .24, b * .6, o); mesh(box(.08, .42, .08), c, 0, a * .7, .72, b * .6, o); mesh(box(.06, .12, .24), a > 0 ? 0xffd890 : 0xb02820, K.glow, a * 1.36, .38, b * .44, o, a > 0 ? .9 : .7); } mesh(box(.1, .1, 1.3), 0x8a8e94, 0, a * 1.38, .2, 0, o); } }
     const m = bake(o); m.frustumCulled = true; const g = new T.Group(); g.add(m); live.add(g); return g; });
 
-  // the two pans in the weight room, on their chains. There's paint on the one that wants the crates
-  const pans = PANS.map(([x0, z0, x1, z1]) => { const o = new T.Group(); for (let i = 0; i < 9; i++) mesh(box(3, .14, .33), pick([0x8a6240, 0x7a5236]), K.wood, 0, -.07, -1.32 + i * .33, o); for (const a of [-1, 1]) { mesh(box(.14, .2, 3), 0x2c3440, 0, a * 1.43, -.12, 0, o); for (const b of [-1, 1]) { const c = mesh(cyl(.035, .035, 3.9, 6), 0x2c3440, 0, a * .72, 1.8, b * .72, o); c.rotation.set(-b * .37, 0, a * .37); } } mesh(cyl(.05, .05, 9, 6), 0x2c3440, 0, 0, 8, 0, o); if (x0 < 10) for (const [a, b] of [[-.5, 1], [.5, 1]]) more.bay(o, a * 1.1, b * .86, 0); const m = bake(o); m.frustumCulled = true; const g = new T.Group(); g.add(m); g.position.set((x0 + x1 + 1) / 2, 8, (z0 + z1 + 1) / 2); live.add(g); return g; });
+  // the two pans in the weight room, on their chains.
+  const pans = PANS.map(([x0, z0, x1, z1]) => { const o = new T.Group(); for (let i = 0; i < 9; i++) mesh(box(3, .14, .33), pick([0x8a6240, 0x7a5236]), K.wood, 0, -.07, -1.32 + i * .33, o); for (const a of [-1, 1]) { mesh(box(.14, .2, 3), 0x2c3440, 0, a * 1.43, -.12, 0, o); for (const b of [-1, 1]) { const c = mesh(cyl(.035, .035, 3.9, 6), 0x2c3440, 0, a * .72, 1.8, b * .72, o); c.rotation.set(-b * .37, 0, a * .37); } } mesh(cyl(.05, .05, 9, 6), 0x2c3440, 0, 0, 8, 0, o); const m = bake(o); m.frustumCulled = true; const g = new T.Group(); g.add(m); g.position.set((x0 + x1 + 1) / 2, 8, (z0 + z1 + 1) / 2); live.add(g); return g; });
 
   const cam = new T.OrthographicCamera(-1, 1, 1, -1, 1, 141), cam2o = new T.OrthographicCamera(-1, 1, 1, -1, 1, 141), pcam = new T.PerspectiveCamera(50, 1, .3, 420), pcam2 = new T.PerspectiveCamera(50, 1, .3, 420); // the second pair is for filming: st.cine = { p, t, fov }
   const rt = (o = {}) => new T.WebGLRenderTarget(4, 4, { minFilter: T.NearestFilter, magFilter: T.NearestFilter, ...o }), lin = { minFilter: T.LinearFilter, magFilter: T.LinearFilter, depthBuffer: false };

@@ -1,9 +1,9 @@
 // Chapter four: Simon. Seven floors: the hall, the library, the lift shaft, the science floor, the flats, the last landing, and the roof.
 // Words in story4.js, places in uni.js and climb.js. Nobody is ever shown going, or on the steps. The ring only gets smaller, and only while nobody is looking at it.
-import * as Y from './story4.js?v=20261231b';
-import { cell, PANES, CASES, RINGAT, setCase, WET, SHUT } from './level.js?v=20261231b';
-import { person, extra, pose, kit } from './scene.js?v=20261231b';
-import { SILK } from './uni.js?v=20261231b';
+import * as Y from './story4.js?v=20261231c';
+import { cell, PANES, CASES, RINGAT, setCase, WET, SHUT } from './level.js?v=20261231c';
+import { person, extra, pose, kit } from './scene.js?v=20261231c';
+import { SILK } from './uni.js?v=20261231c';
 import { Group } from '../vendor/three.min.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), ease = x => x * x * (3 - 2 * x);
@@ -160,7 +160,7 @@ export function chapter4({ S, P, view, audio, fx, hero, say, talk, filmed, gaze,
 
   // ---------- Simon
   function simon() { C.check = 10; place([16.1, 881.1], -2.36); snap(); save(); talk('simon', () => { quest(); $goal(false); filmed(Y.TAKE4, dark, true); }); }
-  // he walks the two of you across the roof, and there isn't any picture. The button comes when she says that she's scared. If you never press it, it presses itself
+  // he walks the two of you across the roof, and there isn't any picture. The button comes when she says she's scared. If you never press it, it presses itself
   let D = null; const $act = document.getElementById('act');
   function dark() { D = C.dk = { t: 0, n: -1, hold: .9, step: .5, gust: 1.6, on: 0, end: 0 }; S.mode = 'read'; black(1); hud(true); writeWall('', 0, 1, ''); }
   const FAR = Y.DARK4.findIndex(q => q[0] === 'josie');

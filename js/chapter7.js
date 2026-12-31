@@ -1,11 +1,11 @@
 // Chapter seven: everybody. Five days' work, and somebody who needs him to stop on every one of them. Words in story7.js, places in last.js.
-import * as Y from './story7.js?v=20261231b';
-import { cell, MOUND, TENTS, LASTTENT, GAP6, BOARDS6 } from './level.js?v=20261231b';
-import { person, extra, pose, kneel, lying, AREAS, REST, kit } from './scene.js?v=20261231b';
-import { SHOTS } from './films.js?v=20261231b';
-import * as M from './path.js?v=20261231b';
-import { drowned } from './paintings.js?v=20261231b';
-import { pump7, stoop } from './pump.js?v=20261231b';
+import * as Y from './story7.js?v=20261231c';
+import { cell, MOUND, TENTS, LASTTENT, GAP6, BOARDS6 } from './level.js?v=20261231c';
+import { person, extra, pose, kneel, lying, AREAS, REST, kit } from './scene.js?v=20261231c';
+import { SHOTS } from './films.js?v=20261231c';
+import * as M from './path.js?v=20261231c';
+import { drowned } from './paintings.js?v=20261231c';
+import { pump7, stoop } from './pump.js?v=20261231c';
 import { Group, TorusGeometry } from '../vendor/three.min.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), hi = (x, z) => cell(clamp(x, 1, 62) | 0, z | 0).h;
@@ -160,7 +160,7 @@ export function chapter7({ ask, pair, setLens, setSet, S, P, view, audio, fx, he
   }
 
   // ================= afterwards
-  // It goes black, and there's one thing to press. What he said is nobody's business, and it's the only thing that nobody agrees about
+  // It goes black, and there's one thing to press. What he said is nobody's business, and it's the only thing nobody agrees about
   function speak() {
     talk('speak', () => { C.busy = 1; say([]); hud(false); black(1); audio.cut(); S.mode = 'fade'; let on = 1; const beat = () => { if (on && kind() === 'after') { fx.play('heart', 0, 1); wait(1150, beat); } }; wait(900, beat);
       wait(1600, () => ask(Y.SPEAK, () => { on = 0; wait(1700, () => { fx.play('rumble', 0, 1.2); fx.swell('protest', 1, 2.4, 5, 3); shake(.4); audio.whole(); }); wait(2600, () => filmed(Y.SPOKE, () => { hud(true); black(0); S.mode = 'play'; begin(7, 1); snap(); }, true)); })); });

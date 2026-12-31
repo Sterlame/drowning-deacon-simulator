@@ -37,7 +37,7 @@ export const TALK = {
   farmer: [
     { show: 'farmer' }, ['farmer', 'You’re going the wrong way! There’s nothing down there but water.'], ['priest', 'I’m trying to get to the church.'], ['farmer', 'Then don’t go by the **signs**. We turned them all round this morning, so that the police wouldn’t get to him before we did.'], ['priest', 'Before you did what?'], { wait: 2 },
     ['farmer', 'The river’s over the road, down by the mill. It comes in surges. You want to let one go by, and then drive straight through, and don’t stop for anything.'],
-    { choices: [['How many have you got in there?', 'a'], ['Do you know Father Bartholomew?', 'b']] },
+    { choices: [['How many sheep have you got in there?', 'a'], ['Do you know Father Bartholomew?', 'b']] },
     { label: 'a' }, ['farmer', 'Sixty-one. I had ninety this morning. I could hear the rest of them, and I couldn’t get to them.'], { goto: 'z' },
     { label: 'b' }, ['farmer', 'I thought I did. He buried my mother, and he did it beautifully. He cried more than I did.'], ['farmer', 'All day I’ve been trying to make that be the same man.'],
     { label: 'z' }, ['farmer', 'If you meet him on that road, don’t you get out of the car.'], ['priest', 'He’s a friend of mine.'], ['farmer', 'He was a friend of ours.'],
@@ -48,7 +48,7 @@ export const TALK = {
     { choices: [['What did he do?', 'a'], ['We have to forgive him.', 'b'], ['Are you all right?', 'c']] },
     { label: 'a' }, ['mum', 'You know what he did. I’m not saying it out loud with those two in the car.'], ['inner', 'I didn’t know. I nodded. I didn’t want to be the only person in that valley who had to be told.'], { goto: 'z' },
     { label: 'b' }, ['mum', 'Do we? Then you do it. You’re dressed for it. I’ve got to get two children up a hill.'], { goto: 'z' },
-    { label: 'c' }, ['mum', 'There was a meeting before he came, about whether we wanted him. They told us he’d been ill. I said that everybody deserves a second chance. I put my hand up.'], ['inner', 'She was looking at her hand, on the steering wheel.'],
+    { label: 'c' }, ['mum', 'There was a meeting before he came, about whether we wanted him. They told us he’d been ill. I said everybody deserves a second chance. I put my hand up.'], ['inner', 'She was looking at her hand, on the steering wheel.'],
     { label: 'z' }, ['mum', 'He never looked at you when he was talking to you. He’d look just over the top of your head. I thought he was **shy**. I used to feel sorry for him.'], ['mum', 'If you see a shoe in the road, it’s my daughter’s. A little red one. We’ve all been dropping things, the whole way up, and nobody dared to stop.'],
   ],
   // She took him his dinners. What you need from them: which way the birds went
@@ -56,9 +56,9 @@ export const TALK = {
     { show: 'harold' }, ['harold', 'You want to turn round, son.'], ['elsie', 'He can’t turn round here, Harold. There’s a ditch.'], ['harold', 'They’re going to hang that priest, if they find him.'], ['elsie', 'They’re not going to hang him. Nobody does that any more.'], ['harold', 'They took a rope with them.'], { wait: 1.6 },
     ['elsie', 'I used to do his dinners, Tuesdays and Fridays. He’d be up on his ladder, painting the walls. He always thanked me. And then he’d thank somebody who was standing behind me.'], ['harold', 'There was never anybody behind her. I was in the car.'],
     { choices: [['Was he ill?', 'a'], ['Were you frightened of him?', 'b'], ['Did he ever talk about his friends?', 'c']] },
-    { label: 'a' }, ['elsie', 'He said he was tired. He said that they never stopped talking to him, day or night. I told him he ought to put his foot down. I thought he meant **us**.'], { goto: 'z' },
+    { label: 'a' }, ['elsie', 'He said he was tired. He said they never stopped talking to him, day or night. I told him he ought to put his foot down. I thought he meant **us**.'], { goto: 'z' },
     { label: 'b' }, ['harold', 'No.'], ['elsie', 'Yes.'], { wait: 2 }, ['elsie', 'I wasn’t frightened of him. I was frightened of whatever it was he kept looking at.'], { goto: 'z' },
-    { label: 'c' }, ['elsie', 'He used to say he’d had six friends, and that you were the funniest people he’d ever met. He wrote to you all, every Christmas.'], ['inner', 'I had never had a letter from him. I told her that we’d been very young.'],
+    { label: 'c' }, ['elsie', 'He used to say he’d had six friends, and that you were the funniest people he’d ever met. He wrote to you all, every Christmas.'], ['inner', 'I had never had a letter from him. I told her we’d been very young.'],
     { label: 'z' }, ['elsie', 'We let our birds go before we left. It didn’t seem fair to leave them shut in. But they won’t go. They keep on flying back down to the village. It’s the lights, I think. They think it’s the morning.'],
   ],
   // Somebody in the headlights, thirty yards off. There is time to do one thing
@@ -68,7 +68,7 @@ export const TALK = {
   ],
   // The same constable, an hour later, outside his mother's house, with the water coming up
   pc2: [
-    { show: 'pcv' }, ['pc', 'Did you find him, sir?'], ['priest', 'No.'], ['pc', 'I said that I’d go in a minute. And then I thought I’d just come down here first, and turn the light off.'], { wait: 1.6 }, ['pc', 'It’s still on. I couldn’t do it.'],
+    { show: 'pcv' }, ['pc', 'Did you find him, sir?'], ['priest', 'No.'], ['pc', 'I said I’d go in a minute. And then I thought I’d just come down here first, and turn the light off.'], { wait: 1.6 }, ['pc', 'It’s still on. I couldn’t do it.'],
     { choices: [['Get in the car.', 'a'], ['Where’s your hat?', 'b']] },
     { label: 'b' }, ['pc', 'I left it in the church. I’m not going back in for it.'], { wait: 1.4 }, ['pc', 'Would you?'],
     { label: 'a' }, ['priest', 'Come on. Get in the car.'], ['pc', 'I’m supposed to stay until I’m relieved, sir.'], ['priest', 'I’m relieving you.'],
@@ -76,7 +76,7 @@ export const TALK = {
   // Twenty-two, and the only one who stayed
   pc: [
     { show: 'pc' }, ['pc', 'The road’s closed, sir. Are you family?'], ['priest', 'I’m a friend. We trained together.'], ['pc', 'Has he got any family? Only, somebody’s going to have to tell them.'], ['inner', 'I’d eaten breakfast with him every day for six years. I didn’t know if he had a brother.'],
-    ['pc', 'They sent four of us to arrest him. The other three have got children, so I said that they could go.'], ['pc', 'He’s gone up the hill. We could hear him for about an hour, shouting.'], ['priest', 'At you?'], ['pc', 'No, sir. At the sky.'],
+    ['pc', 'They sent four of us to arrest him. The other three have got children, so I said they could go.'], ['pc', 'He’s gone up the hill. We could hear him for about an hour, shouting.'], ['priest', 'At you?'], ['pc', 'No, sir. At the sky.'],
     { choices: [['What was he shouting?', 'a'], ['Are you going after him?', 'b'], ['You should go home.', 'c']] },
     { label: 'a' }, ['pc', '“Ask somebody else.” He just kept on saying it. “Please. Ask somebody else.”'], { goto: 'z' },
     { label: 'b' }, ['pc', 'On my own? I’m twenty-two, sir. I’ve got a torch and a whistle.'], ['pc', 'I keep telling myself that I’ll go in a minute.'], { goto: 'z' },
@@ -90,7 +90,7 @@ export const LIT = [
   ['I’ve been in cathedrals. I had never seen anything like it.'],
   ['They were all singing. It was only paint. I put my hand over my ear.'],
   ['This one wasn’t singing. It was looking up, at something in the corner.'],
-  ['When I first came in, its eyes were shut.', 'My legs went. I would like to be able to say that I knelt.', 'There was writing on every wall, as high as he could reach.'],
+  ['When I first came in, its eyes were shut.', 'My legs went. I would like to be able to say I knelt.', 'There was writing on every wall, as high as he could reach.'],
 ];
 export const FURTHER = ['Another candle had lit, further in. I hadn’t touched it.'];
 export const BACK = ['I put my hand on the door. Then I took it off again.'];
@@ -106,11 +106,11 @@ export const NAMED = ['Thomas', 'Jacob', 'Simon', 'Matthew', 'John'], ANYBODY = 
 export const WALLS = [
   'There is an angel who is older than the light. When God made the light, He needed somebody to hold the dark, and He gave it to this one.',
   'Don’t hate him. He was given the work that nobody else wanted. He has never once complained.',
-  'The others only sing. They have been singing since the first morning, and they have never looked down at us.', { me: 'It was beautiful. I want to be fair to him.' },
+  'The others only sing. They have been singing since the first morning, and they have never looked down at us.', { me: 'It was beautiful. Nobody had warned me about that.' },
   'I asked them to help the woman at number six. I held her hand, and I asked them all night. They said, hush, listen, this is the best part.',
-  'The dark one looks down. He is the only one who does.', 'He isn’t cruel. He told me that he was sorry about her.', { me: 'I knew the handwriting. He used to do all our birthday cards.' },
+  'The dark one looks down. He is the only one who does.', 'He isn’t cruel. He told me he was sorry about her.', { me: 'I knew the handwriting. He used to do all our birthday cards.' },
   'He has come to me on forty nights. It hurts to hear him. He knows it does, and he tries to be quick.',
-  'He says that the water is coming, and that it can be stopped.', 'He has told me what I would have to do.',
+  'He says the water is coming, and that it can be stopped.', 'He has told me what I would have to do.',
   'I said, ask somebody braver. I said, there were seven of us.', { names: 'I gave him all your names.' }, { stay: 1 }, 3,
   'The singing is so loud now that I can’t hear what people say to me. I watch their mouths, and I smile.',
   'I have put gold on everything. I thought it would make it easier to look at.',
@@ -119,18 +119,18 @@ export const WALLS = [
   'You did the wings very well.', { behind: 'He is standing behind you while you read this.' }, 4,
   'If this is Your face, then please, look at somebody else.', 'Please.',
 ];
-export const STOPPED = ['There was more. I didn’t read it. I’ve never told anybody that.'];
+export const STOPPED = ['There was more. I didn’t read it.'];
 // with the constable, or without him
 export const CAR = ['The car started first time. I’ve never understood that.', 'There was one light still on in the village. I told myself that he’d have gone up the hill.'];
-export const CAR2 = ['The car started first time. I’ve never understood that.', 'The constable sat in the back, like a child. He didn’t say anything until we got to the top. Then he said, “I’m going to say that I never went in, sir. Is that all right?”'];
+export const CAR2 = ['The car started first time. I’ve never understood that.', 'The constable sat in the back, like a child. He didn’t say anything until we got to the top. Then he said, “I’m going to say I never went in, sir. Is that all right?”'];
 export const ENDING = [
-  { shot: 'leaving', lines: ['Suppose it was true. Then God had told it to the one man who couldn’t bear to hear it. And suppose it wasn’t. Then Bartholomew had been shut up in there with it for ten years, all on his own.', 'I tried to work out which was worse.'] },
+  { shot: 'leaving', lines: ['Suppose it was true, what he’d written up there. Then God had told it to the one man who couldn’t bear to hear it. And suppose it wasn’t. Then Bartholomew had been shut up in there with it for ten years, all on his own.', 'I tried to work out which was worse.'] },
   { shot: 'still', lines: ['By the morning, the whole valley was under water. It was so beautiful that you’d have wanted to paint it.'], hold: 2 },
 ];
 export const LOOK = {
   board: ['HARVEST SUPPER. BRING A PLATE. Somebody had brought one, and left it on the wall.'], pub: ['There were two pints on the bar, poured out and not touched. The money was there for one of them.'], cages: ['Nine or ten birdcages, with all the little doors open.'], word: ['Somebody had painted a word on his front door. The rain had nearly washed it off.'],
   table: ['There was only one chair. He’d laid the table for two.'], jar: ['A jar with FOOD written on it. It was full of gold leaf.'], bed: ['He’d nailed a blanket over the window, and pushed his bed round so that it faced the wall.'],
-  drawer: ['There were six letters in the drawer, one for each of us, addressed to the old college. It was knocked down years ago. The post office had sent all of them back to him.', 'I opened mine. “I am much better now,” it said. “I hope that you are all still laughing.”'],
+  drawer: ['There were six letters in the drawer, one for each of us, addressed to the old college. It was knocked down years ago. The post office had sent all of them back to him.', 'I opened mine. “I am much better now,” it said. “I hope you are all still laughing.”'],
 };
 export const GOAL = { dark: 'It’s too dark to see.', further: 'Something’s burning, further in.', corner: 'It’s looking up at something.', wall: 'There’s writing all over the walls.', drive: 'Down into the valley, to the church.', foot: 'On foot, to the church.', church: 'There’s something in the church.', out: 'Back to the bridge.' };
 export const QUESTS = { find: 'Find Bartholomew', out: 'Get out' };

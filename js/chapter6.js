@@ -1,8 +1,8 @@
 // Chapter six: John. A corridor filling up, a hatch, five men on a chain, some soup, a bridge, and a road, twice.
 // Words in story6.js, places in ark.js.
-import * as Y from './story6.js?v=20261231b';
-import { cell, DOORS6, SHUTTER, TRAIL, GAP6, BOARDS6 } from './level.js?v=20261231b';
-import { person, extra, pose, AREAS, REST, kit } from './scene.js?v=20261231b';
+import * as Y from './story6.js?v=20261231c';
+import { cell, DOORS6, SHUTTER, TRAIL, GAP6, BOARDS6 } from './level.js?v=20261231c';
+import { person, extra, pose, AREAS, REST, kit } from './scene.js?v=20261231c';
 import { Object3D } from '../vendor/three.min.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
@@ -153,7 +153,7 @@ export function chapter6({ scene, S, P, view, audio, fx, hero, say, talk, filmed
   }
   function quiet() { const q = m(); talk('silence', () => { q.silence = 1; C.jt = 0; C.jgo = 1; S.mode = 'fade'; wait(2600, () => { S.mode = 'play'; talk('friend', () => { q.friend = 1; save(); next(7); }); }); }); }
 
-  // ---------- the road, the way that he tells it, and then the way that he told it the first time
+  // ---------- the road, the way he tells it, and then the way he told it the first time
   const BOX = [20.6, 1269.6], VERGE = [30.4, 1268.7], DOOR = [28.72, 1266.72], WRECK = [[29.5, 1264, 32.3, 1267.35]];
   function road(dt) {
     const one = kind() === 'road1', Q = one ? Y.ROAD1 : Y.ROAD2; if (S.busy || C.end) return; const tell = k => { if (!C.said[k]) { C.said[k] = 1; say(Q[k]); quest(); return true; } };

@@ -103,19 +103,19 @@ export const SEVEN = [
 ];
 
 export const LOOK = {
-  gate: ['An iron gate in the harbour wall, chained. DANGER, it says. It was put there by people who meant it.'],
+  gate: ['An iron gate in the harbour wall, chained. DANGER, it said. It had been put there by people who meant it.'],
   keepout: ['NO PERSONS BEYOND THIS POINT. Under it, in pencil, a child had written: what about dogs.'],
   notes: ['Notes, pushed under the door and pinned to it. Most of them were only names.'],
-  angel: ['Saint somebody. The hands went in the first tremor. He’s still blessing us with the wrists.'],
+  angel: ['Saint somebody. The hands went in the first tremor. He was still blessing us with the wrists.'],
   martin: ['Martin. He’d taken his boots off, and put them side by side.'],
   bench: ['A child’s shoe, set down very neatly, as if for the night.'],
   van: ['Police vans, nose to tail. In the last one a man was asleep with his hat on his knees.'],
   screens: ['A shop full of televisions, all left on. The same man was on every one of them, promising.'],
-  chair: ['He offers me his flask. He says you get a better view from the left.'],
+  chair: ['He offered me his flask. He told me that you got a better view from the left.'],
   stall: ['Mackerel, laid out in rows, very straight. There was a price on them.'],
   trawler: ['The Good Intent. Her nets were still wet. There was a mug on the shelf in the wheelhouse, and it hadn’t spilled.'],
   scope: ['A coin telescope, pointed at the lighthouse. I didn’t have a coin. Somebody had left it running.', 'There was a man up there, in the lamp room. He was cleaning the glass.'],
-  boat: ['No oars, and a hole in it the size of a fist. HOPE, it says on the stern. I think that was just what it was called.'],
+  boat: ['No oars, and a hole in it the size of a fist. HOPE, it said on the stern. I think that was just what it was called.'],
   nets: ['Nets, folded properly. Somebody expected to be back at work.'],
   horn: ['I got as far as lifting it.', 'Then I thought of him up there with the whole sea bellowing, and some fool on the ground joining in.', 'You don’t call a man down like a cat. I left it on the wall, and went to fetch him.'],
   cups: ['Two cups on the table. One of them hadn’t been used.', 'I had a feeling it was mine.'],
@@ -163,14 +163,14 @@ export const TALK = {
     { choices: [['Bless him.', 'bless', 'a'], ['I’m not sure it works any more.', 'hand', 'h']] },
     { label: 'bless' }, ['inner', 'He took his helmet off for it. It had left a line right across his forehead.'], ['inner', 'My arm knew the way. It had done it ten thousand times, and it didn’t ask me.'], ['soldier', 'Thank you, Father. Do you get anything back from it, or does it only go one way?'], ['priest', 'Only one way.'], { goto: 'end' },
     { label: 'hand' }, ['soldier', 'Nor does this.'], ['inner', 'He gave the tank a pat, as if it were a cow.'], ['soldier', 'Do it anyway. I won’t tell if you don’t.'], ['inner', 'So I did it, and neither of us believed in it, and he stood up a bit straighter.'],
-    { label: 'end' }, ['soldier', 'Listen. I can’t let you down the road. But there are steps back there, under the wall. They go down to the old towpath.'], ['soldier', 'I’ve been told to hold a road. Nobody’s said a word to me about a path.'],
+    { label: 'end' }, ['soldier', 'Listen. I can’t let you through on the road. But there are steps back there, under the wall. They go down to the old towpath.'], ['soldier', 'I’ve been told to hold a road. Nobody’s said a word to me about a path.'],
   ],
   // He used to survey the coast. He told them
   beggar: [
     ['beggar', 'If that’s a leaflet I’ll need something dry to read it on.'], ['priest', 'I don’t have any left.'], ['beggar', 'Then sit down, you’re in my light.'],
     ['beggar', 'Nine years I’ve had these steps. This morning a man in a very good coat sat down next to me and asked how you start.'], ['beggar', 'I said, well, first you lose the house. He said, done that. He was almost proud. I think he’d expected it to be harder.'],
     { choices: [['God hasn’t forgotten you.', 'myst', 'a'], ['What did you do, before?', 'before'], ['I’ve stopped believing in Him.', 'stop', 'h']] },
-    { label: 'myst' }, ['beggar', 'Oh, I know He hasn’t. Perfect memory. It’s all written down, isn’t it?'], ['beggar', 'No, what I wonder about is whether He’s sorry.'], ['inner', 'I had a line for most things. I went looking for that one, and no words met me there.'], { goto: 'end' },
+    { label: 'myst' }, ['beggar', 'Oh, I know He hasn’t. Perfect memory. It’s all written down, isn’t it?'], ['beggar', 'No, what I wonder about is whether He’s sorry.'], ['inner', 'I had a line for most things. I went looking for one for that, and there was nothing there.'], { goto: 'end' },
     { label: 'before' }, ['beggar', 'I was a surveyor.'], ['beggar', 'Coastal.'], ['beggar', 'I wrote them a report about it. It was a good report. It had a map, with the wet part coloured in.'], ['priest', 'What did they say?'], ['beggar', 'They said the blue was too much.'], ['inner', 'He wasn’t bitter. He might have been telling me about a horse that lost.'], { goto: 'end' },
     { label: 'stop' }, ['beggar', 'When was this?'], ['priest', 'Monday.'], ['beggar', 'Monday. And you’ve still got the collar on.'], ['priest', 'I don’t have another shirt.'], ['inner', 'He laughed until he had to hold on to the railing. Then he moved his blanket up, and I sat down.'], ['beggar', 'You’ll be all right. It’s not so bad, down here. People stop asking you things.'],
     { label: 'end' }, ['beggar', 'Go on, if you’re going. It’s all downhill from here. I used to charge for that one.'],
@@ -196,8 +196,8 @@ export const TALK = {
   ],
   // Decent, and out of his depth
   officer: [
-    ['officer', 'Father! Is that real? The collar? I’ve already had two today who were on their way to a party.'], ['officer', 'Oh, thank God. Sorry. There’s a man up the lighthouse.'],
-    ['officer', 'He went round the cordon in the night. The first we knew of it, the lamp was on, and that hasn’t been lit since my dad was a boy.'], ['officer', 'I shouted up. He was very polite. He said not to go to any trouble. He’s one of yours. Thomas something.'],
+    ['officer', 'Father! Is that real? The collar? I’ve already had two today who turned out to be on their way to a party.'], ['officer', 'Oh, thank God. Sorry. There’s a man up the lighthouse.'],
+    ['officer', 'He went round the cordon in the night. The first we knew of it was the lamp coming on, and that hasn’t been lit since my dad was a boy.'], ['officer', 'I shouted up. He was very polite. He said not to go to any trouble. He’s one of yours. Thomas something.'],
     ['priest', 'I trained with him.'], ['officer', 'Then you’ll know what to say to him.'], ['officer', 'I took the course. They give you a card. You say your name, and you ask him his, and you keep him talking. I’ve told him my name four times.'], ['officer', 'He wants somebody who can talk to him about God. I do traffic.'],
     { choices: [['I’ll go up.', 'yes'], ['I’m not the man you want.', 'sure', 'h'], ['He’s in God’s hands.', 'hands', 'a']] },
     { label: 'sure' }, ['officer', 'No. Well. I’m not either.'], ['officer', 'But you’re the one with the collar, and I’m the one with the whistle, and that’s everybody.'], { goto: 'yes' },
@@ -247,10 +247,7 @@ export const AFTER = {
   shake: ['Then the stairs moved, and my legs made up their minds.'],
 };
 export const ENDING = [
-  { shot: 'back', lines: ['I don’t remember how I got back. There wasn’t a way to.'] },
-  { shot: 'quay', lines: ['I remember the quay, and nobody on it. They’d folded up the chairs.'] },
+  { shot: 'sinks', lines: ['I don’t remember how I got back. There wasn’t a way to.'], fx: [[.6, 'rumble', .3, .7], [3, 'groan', .2, .6]] },
   { shot: 'lean', lines: ['And the lighthouse, leaning out over the water, like someone trying to catch what you said. It was still lit.'], fx: [[.6, 'rumble', .3, .7], [-3.1, 'collapse', .25, 1.1, .88]] },
-  { shot: 'under', lines: ['It went on shining for a while after it went down. It lit the sea from underneath.'], fx: [[.4, 'rumble', 0, .45]] },
-  { shot: 'count', lines: [], hold: 4.6 },
-  { shot: 'gone', lines: ['Then I couldn’t see it any more. Some part of me would like to believe it’s still lit.'] },
+  { shot: 'under', lines: ['It went on shining for a while after it went down. It lit the sea from underneath.', 'Then I couldn’t see it any more. Some part of me would like to believe it’s still lit.'], fx: [[.4, 'rumble', 0, .45]] },
 ];

@@ -1,8 +1,8 @@
 from base import *; import numpy as np, os; from PIL import Image
 import shutil; shutil.copy(ROOT+'/tools/heads.js',ROOT+'/js/_heads.js')
 N=int(sys.argv[1]) if len(sys.argv)>1 else 64
-pg=open_game(int(os.environ.get('PORT','8781'))); K=['priest','thomas','woman','soldier','beggar','protester','officer','riot']
-ids=[f"{k}:fine:{'l' if k=='priest' else 'r'}:{b}:{o}" for k in K for b in (0,1) for o in (0,1,2)]
+pg=open_game(int(os.environ.get('PORT','8781'))); K=sys.argv[2].split(',') if len(sys.argv)>2 else ['priest','thomas','woman','soldier','beggar','protester','officer','riot','jacob']
+ids=[f"{k}:fine:{'l' if k in('priest','inmate','matty','mattyx','widower') else 'r'}:{b}:{o}" for k in K for b in (0,1) for o in (0,1,2)]
 r=pg.evaluate("async([l,n])=>{const H=await import('/js/_heads.js?'+Math.random()),S=await import('/js/scene.js'),T=await import('/vendor/three.min.js');return H.run(S,T,0,l,n)}",[ids,N]); os.remove(ROOT+'/js/_heads.js')
 b=np.array([[0,2],[3,1]])/4; f2=lambda a:np.mod(np.floor(a[0])*.5+np.floor(a[1])**2*.75,1)
 def dith(n):
@@ -16,7 +16,7 @@ os.makedirs(ROOT+'/img/heads',exist_ok=True); NAME={'woman':'visitor'}
 F={}
 for i in ids:
     v=np.array(r[i],float).reshape(N,N,4)[::-1]; F[i]=Image.fromarray((np.dstack([np.clip(grade(v[...,:3]),0,1),v[...,3]>.5])*255).astype('uint8'),'RGBA')
-W=Image.new('RGB',(6*200,8*200),(20,26,44))
+W=Image.new('RGB',(6*200,len(K)*200),(20,26,44))
 for y,k in enumerate(K):
     S=Image.new('RGBA',(N*6,N)); [S.paste(F[i],(N*j,0)) for j,i in enumerate([i for i in ids if i.startswith(k+':')])]; S.quantize(128,method=2,dither=0).save(ROOT+f'/img/heads/{NAME.get(k,k)}.png')
     for j in range(6): im=S.crop((N*j,0,N*j+N,N)).crop((12,2,52,42)).resize((200,200),0); W.paste(im,(200*j,200*y),im)

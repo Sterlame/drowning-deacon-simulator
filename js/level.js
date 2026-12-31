@@ -1,7 +1,7 @@
 // Chapter one, as data. x grows down-right on screen, z grows down-left.
 // Heights are world units; the sea rests at 0. You can climb a step of 0.55.
 // Outdoors is one continuous place. The church and the rooms of the tower sit far off on the same grid.
-export const W = 64, H = 352, SEABED = -3;
+export const W = 64, H = 1728, SEABED = -3;
 const cells = Array.from({ length: W * H }, () => ({ h: SEABED, t: 'sea', solid: false }));
 export const cell = (x, z) => (x < 0 || z < 0 || x >= W || z >= H) ? { h: SEABED, t: 'sea', solid: true } : cells[z * W + x];
 export function fill(x0, z0, x1, z1, h, t, solid = false) { for (let z = z0; z <= z1; z++) for (let x = x0; x <= x1; x++) Object.assign(cell(x, z), { h, t, solid }); }
@@ -77,8 +77,105 @@ export const setLoose = (r, on) => r[2].forEach(([x, z]) => Object.assign(cell(x
 // where you can catch your breath, and where the sea puts you back
 export const STOPS = [[45.5, 296.5], [45.9, 284], [45.6, 274], [31.4, 273.4], [31.5, 266], [33.5, 257], [32, 240], [7.9, 240], [8.5, 227], [44.5, 223.5], [44.5, 207.4], [18.5, 207]];
 
+// ================= CHAPTER TWO. Up from the drowned harbour road, through the underpass, past the flats, to the ground in front of Jacob's church
+fill(30, 354, 62, 360, 1, 'pave', true); fill(36, 360, 55, 360, 1, 'pave'); fill(36, 361, 55, 365, 1, 'road'); fill(43, 366, 55, 366, 1.6, 'wall', true);      // the first street
+fill(56, 360, 56, 365, .55, 'road'); fill(57, 360, 57, 365, .1, 'road'); fill(58, 358, 58, 366, -.4, 'road'); fill(59, 356, 62, 368, -.95, 'road');            // and the end of it that is already the sea's
+fill(30, 361, 35, 379, 1, 'pave', true); fill(36, 366, 36, 378, 1, 'pave'); fill(37, 366, 42, 378, 1, 'road'); fill(43, 366, 43, 379, 1.6, 'wall', true);       // down past the bus stop
+fill(39, 370, 42, 375, .55, 'road'); fill(40, 371, 42, 374, .1, 'road');                                                                                     // where the road has sunk
+fill(30, 379, 46, 379, 1.6, 'wall', true); fill(37, 379, 41, 379, .55, 'road'); fill(37, 380, 41, 380, .2, 'road'); fill(34, 381, 45, 391, -2.6, 'sea');         // the underpass, full
+fill(26, 380, 33, 393, 2.2, 'wall', true); fill(46, 380, 50, 393, 2.2, 'wall', true); fill(34, 392, 45, 393, 1.6, 'wall', true); fill(37, 392, 41, 392, .2, 'road'); fill(37, 393, 41, 393, .55, 'road');
+fill(0, 394, 44, 429, 1, 'pave', true); fill(26, 394, 42, 397, 1, 'road'); fill(43, 394, 43, 398, 1.6, 'wall', true); fill(26, 398, 32, 429, 1, 'road');         // the terrace, and the street down
+fill(10, 411, 25, 418, 1, 'pave');                                                                                                                            // the yard behind the church
+fill(33, 411, 33, 430, 2.75, 'wall', true); fill(34, 412, 44, 425, 1, 'pave', true); fill(41, 412, 44, 425, .55, 'road', true); fill(45, 412, 46, 425, -.4, 'road', true); // the playground, over the wall
+fill(5, 424, 12, 437, 1, 'pave'); fill(5, 424, 12, 424, 2.75, 'wall', true); fill(10, 430, 32, 437, 1, 'pave'); fill(16, 429, 21, 429, 1.3, 'step');               // the forecourt, and the church steps
+fill(0, 424, 4, 440, 1, 'pave', true); fill(5, 438, 32, 438, .55, 'road', true); fill(5, 439, 33, 439, .1, 'road', true); fill(5, 440, 34, 440, -.4, 'road', true); fill(5, 441, 35, 444, -.95, 'road', true);
+fill(33, 431, 33, 438, .55, 'road', true); fill(34, 426, 34, 439, .1, 'road', true); fill(35, 426, 35, 440, -.4, 'road', true); fill(36, 426, 40, 444, -.95, 'road', true);
+fill(8, 458, 19, 467, 7, 'boards'); fill(7, 457, 20, 457, 7, 'pave', true); fill(7, 457, 7, 468, 7, 'pave', true); fill(8, 468, 19, 469, 7, 'pave');              // the third floor, and its balcony
+
+// ================= CHAPTER THREE. The road down into the valley, the village at the bottom of it, one cottage, and what is inside the church
+// the middle of the road, bend by bend; and where the river has decided to cross it: [x, z, which way the water goes]
+export const LANE = [[7, 490], [15, 490.5], [23, 493], [28.5, 499], [31, 506], [37, 510.5], [45, 512], [50, 517], [51, 526], [48, 534], [41, 539.5], [35, 545], [33.5, 553], [36, 561], [43, 566.5], [50, 571.5], [53, 579], [52, 588], [47, 596], [41, 603], [38, 611]];
+export const FORDS = [[29.4, 501.8, -.2], [40.5, 511.4, 1.7], [50.6, 521.8, .05], [44.5, 536.8, .95], [39.8, 564, 2.2], [46.6, 569, 2.15], [52.6, 583, .05]];
+// the wrong turnings: each starts from a bend, and goes nowhere
+export const SPURS = [[4, [30, 513], [26, 519], [20, 523], [13.5, 524]], [11, [29, 547], [22, 549], [17, 554], [14, 560], [9.5, 562]], [17, [56, 594], [59, 600], [57.5, 606]]].map(([i, ...p]) => [LANE[i], ...p]), TURNINGS = [4, 11, 17];
+// what is lying in it: which bend, how far to the next, how far off the middle (minus is the left), how big, what
+export const STREWN = [[6, .35, -1.15, .8, 'tree'], [8, .75, 1.15, .8, 'tree'], [10, .55, -1.1, .8, 'tree'], [11, .45, 1.2, .95, 'car'], [12, .5, -1.1, .75, 'tree'], [14, .45, 1.1, .75, 'tree'], [15, .75, -1.2, .95, 'car'], [17, .6, 1.1, .8, 'tree']].map(([i, k, o, r, t]) => { const [a, b] = LANE[i], [c, d] = LANE[i + 1], L = Math.hypot(c - a, d - b), dx = (c - a) / L, dz = (d - b) / L; return { x: a + (c - a) * k - dz * o, z: b + (d - b) * k + dx * o, r, t, a: Math.atan2(dx, dz), s: Math.sign(o) }; });
+const along = (f, L = LANE) => { for (let i = 0; i < L.length - 1; i++) { const [a, b] = L[i], [c, d] = L[i + 1], n = Math.ceil(Math.hypot(c - a, d - b) * 3); for (let k = 0; k < n; k++) f(a + (c - a) * k / n, b + (d - b) * k / n); } };
+const blob = (x, z, r, f) => { for (let j = Math.floor(z - r); j <= z + r; j++) for (let i = Math.floor(x - r); i <= x + r; i++) if (Math.hypot(i + .5 - x, j + .5 - z) <= r) f(cell(i, j), i, j); };
+along((x, z) => blob(x, z, 11, c => { if (c.t === 'sea') Object.assign(c, { h: 1.5, t: 'field', solid: true }); })); for (const s of SPURS) along((x, z) => blob(x, z, 12, c => { if (c.t === 'sea') Object.assign(c, { h: 1.5, t: 'field', solid: true }); }), s); for (const s of [LANE, ...SPURS]) along((x, z) => blob(x, z, 2.3, c => Object.assign(c, { h: 1.2, t: 'lane', solid: false })), s);
+blob(7.6, 526.6, 5.4, (c, i, j) => { if (c.t !== 'lane') { const d = Math.hypot(i + .5 - 7.6, j + .5 - 526.6); Object.assign(c, d < 2.7 ? { h: 1.5, t: 'field', solid: true } : { h: -.6, t: 'bed', solid: true }); } }); // the last dry bit of somebody's field
+for (const [x, z, a] of FORDS) for (let s = -13; s <= 13; s += .4) blob(x + Math.cos(a) * s + Math.sin(s * .5) * .5, z + Math.sin(a) * s, 1.75, (c, i, j) => { if (c.t === 'lane') Object.assign(c, { h: .55 }); else if (c.t !== 'sea' && c.t !== 'bed') Object.assign(c, { h: -.6, t: 'bed', solid: true }); });
+fill(4, 620, 60, 632, 1, 'field', true); fill(4, 632, 60, 637, 1, 'cobble'); fill(4, 638, 60, 639, .8, 'field', true); fill(4, 640, 60, 641, .3, 'field', true); fill(4, 628, 9, 631, -.8, 'bed', true); fill(4, 632, 9, 637, 1.15, 'pier'); fill(4, 631, 9, 631, 1.7, 'wall', true); fill(4, 638, 9, 638, 1.7, 'wall', true); fill(4, 639, 9, 641, -.8, 'bed', true);
+fill(41, 634, 57, 641, 1.2, 'field'); fill(41, 632, 57, 633, 1.2, 'field', true); fill(47, 634, 51, 641, 1.2, 'cause'); fill(41, 642, 57, 642, 1.9, 'wall', true); fill(41, 638, 41, 642, 1.9, 'wall', true); fill(58, 632, 58, 642, 1.9, 'wall', true); fill(4, 642, 40, 642, -.2, 'field', true);
+fill(8, 686, 17, 694, 7, 'boards'); fill(7, 685, 18, 685, 7, 'pave', true); fill(7, 685, 7, 695, 7, 'pave', true);   // his cottage
+fill(8, 706, 21, 723, 3, 'flag2'); fill(12, 706, 17, 709, 3.4, 'flag2'); fill(7, 705, 22, 705, 3, 'pave', true); fill(7, 705, 7, 724, 3, 'pave', true); // his church
+
+// ================= CHAPTER FOUR. The university: the long hall with the sea coming in at the windows, the library, the porter's desk, and the roof
+// the hall. Eight windows: [z, half as wide, when it is hit]. Two sets of four; the second set goes along like a zip
+export const PANES = [[792, 1.3, 0], [786, 1.3, 2.3], [780, 1.3, .9], [774, 1.3, 3.2], [765.6, 1.55, 0], [762.1, 1.55, .8], [758.6, 1.55, 1.6], [755.1, 1.55, 2.4]];
+fill(8, 746, 14, 800, .15, 'lino'); fill(7, 745, 7, 801, 0, 'pave', true); fill(8, 745, 15, 745, 0, 'pave', true); fill(8, 801, 14, 801, 0, 'pave', true); for (const z of [786, 780, 774]) fill(9, z - 1, 13, z, -.12, 'lino'); fill(8, 768, 14, 770, .4, 'lino'); fill(8, 746, 14, 752, .4, 'lino');
+// the library. One floor of it, mostly gone; the desks are high enough, and nothing else is
+fill(8, 806, 29, 832, -.42, 'boards'); fill(7, 805, 7, 833, 0, 'pave', true); fill(8, 805, 30, 805, 0, 'pave', true); fill(8, 812, 29, 815, SEABED, 'sea'); fill(20, 816, 29, 832, SEABED, 'sea');
+fill(25, 806, 29, 810, 1, 'desk'); fill(24, 807, 24, 809, .55, 'desk'); fill(23, 807, 23, 809, .05, 'desk'); fill(15, 806, 18, 811, 1, 'desk'); fill(19, 807, 19, 809, .55, 'desk'); fill(20, 807, 20, 809, .05, 'desk');
+fill(15, 816, 19, 819, 1, 'desk'); fill(14, 817, 14, 818, .55, 'desk'); fill(13, 817, 13, 818, .05, 'desk'); fill(8, 827, 10, 831, 1, 'desk'); fill(13, 822, 19, 832, SEABED, 'sea'); fill(8, 806, 10, 811, SEABED, 'sea');
+// three bookcases, and the ground each of them makes when it comes down
+export const CASES = [{ x: 17, z: 811.5, len: 4.6, w: 2, cells: [[16, 812, 17, 815, 1, 'shelf']], was: [[16, 812, 17, 815, SEABED, 'sea']] }, { x: 12, z: 822.9, len: 4.6, w: 2, cells: [[11, 823, 12, 823, .05, 'shelf'], [11, 824, 12, 828, .55, 'shelf']], was: [[11, 823, 12, 828, -.42, 'boards']] }, { x: 18, z: 819.5, len: 4.6, w: 2, cells: [[17, 820, 18, 823, 1, 'shelf']], was: [[17, 820, 18, 821, -.42, 'boards'], [17, 822, 18, 823, SEABED, 'sea']] }];
+fill(16, 824, 19, 826, 1, 'desk'); // local history, out on its own
+export const setCase = (i, on) => (on ? CASES[i].cells : CASES[i].was).forEach(c => fill(...c));
+fill(8, 838, 22, 855, 1, 'flag2'); fill(7, 837, 7, 855, 1, 'pave', true); fill(8, 837, 23, 837, 1, 'pave', true); fill(16, 838, 21, 839, 1, 'flag2', true); // the last landing, six floors up
+// the roof
+fill(6, 868, 35, 899, 14, 'leads'); for (const q of [[6, 868, 35, 868], [6, 899, 35, 899], [6, 868, 6, 899], [35, 868, 35, 899]]) fill(...q, 14.8, 'wall', true); fill(8, 869, 12, 871, 14, 'leads', true); fill(13, 878, 15, 880, 14.5, 'desk'); for (const q of [[5, 867, 36, 867], [5, 900, 36, 900], [5, 867, 5, 900], [36, 867, 36, 900]]) fill(...q, 14.8, 'air', true); // and then nothing, for a very long way
+// the lift shaft, from the first floor to the seventh. A ledge on every floor, and whatever is floating in the middle
+fill(7, 1539, 7, 1552, 0, 'pave', true); fill(8, 1539, 29, 1539, 0, 'pave', true); fill(16, 1542, 18, 1545, 1, 'lino'); fill(8, 1542, 9, 1546, 4, 'lino'); fill(8, 1540, 13, 1541, 7, 'lino'); fill(14, 1540, 18, 1541, 10, 'lino'); fill(8, 1547, 9, 1551, 13, 'lino'); fill(19, 1540, 23, 1541, 16, 'lino'); fill(24, 1540, 28, 1541, 19, 'lino');
+// the science floor. Dry lino, and the places where it isn't: [z0, z1]
+export const WET = { a: [1601, 1607], r1: [1591, 1593], r2: [1586, 1588], r3: [1581, 1583], b: [1569, 1576] }, SHUT = 1596;
+fill(8, 1564, 15, 1611, .4, 'lino'); fill(7, 1563, 7, 1612, 0, 'pave', true); fill(8, 1563, 16, 1563, 0, 'pave', true); for (const k in WET) fill(8, WET[k][0], 15, WET[k][1], 0, 'lino'); fill(11, 1572, 12, 1573, .4, 'lino');
+// the student flats: a corridor, two bedrooms, a kitchen, and the top of their own stairs
+fill(7, 1625, 7, 1657, 1, 'pave', true); fill(8, 1625, 24, 1625, 1, 'pave', true); fill(8, 1652, 19, 1656, 1, 'lino'); fill(8, 1651, 23, 1651, 1.75, 'part', true); fill(11, 1651, 12, 1651, 1, 'lino'); fill(8, 1644, 14, 1650, 1, 'rug'); fill(15, 1644, 15, 1650, 1.75, 'part', true); fill(15, 1646, 15, 1647, 1, 'boards'); fill(16, 1644, 23, 1650, 1, 'boards');
+fill(8, 1643, 23, 1643, 1.75, 'part', true); fill(19, 1643, 20, 1643, 1, 'shop'); fill(8, 1634, 23, 1642, 1, 'shop'); fill(8, 1633, 23, 1633, 1.75, 'part', true); fill(10, 1633, 11, 1633, 1, 'lino'); fill(8, 1626, 19, 1632, 1, 'lino');
+export const RINGAT = [23, 888];
+
+// ================= CHAPTER FIVE. A prison: the landing with the cells on it, the hall below, and the yard; then the places Matthew remembers, and the one the priest dreams
+export const CELLS = [9.5, 13.5, 17.5, 21.5, 25.5]; // the middle of each. The third is theirs, the fourth is the lad's
+fill(8, 925, 27, 930, 4, 'slab'); fill(28, 925, 33, 927, 4, 'slab', true); fill(28, 928, 33, 930, 4, 'slab'); for (const x of [11, 15, 19, 23, 27]) fill(x, 925, x, 927, 4, 'slab', true); fill(7, 924, 34, 924, 4, 'pave', true); fill(7, 925, 7, 946, 0, 'pave', true);
+fill(8, 931, 29, 945, 0, 'lino'); fill(30, 939, 33, 945, 0, 'lino'); fill(33, 931, 33, 938, 0, 'lino', true); for (let i = 0; i < 8; i++) fill(30, 931 + i, 32, 931 + i, 3.5 - i * .5, 'slab');
+fill(8, 956, 25, 973, 0, 'cobble'); fill(7, 955, 26, 955, 0, 'pave', true); fill(7, 956, 7, 974, 0, 'pave', true); fill(26, 956, 26, 974, .9, 'wall', true); fill(8, 974, 25, 974, .9, 'wall', true); // the yard
+// the dream: an aisle, a stair, and a roof, in the wrong order
+fill(27, 1020, 30, 1037, 0, 'carpet'); for (let i = 0; i < 8; i++) fill(27, 1012 + i, 30, 1012 + i, 4 - i * .5, 'tstone'); fill(25, 1006, 31, 1011, 4, 'tstone'); fill(9, 1005, 24, 1012, 4, 'leads');
+export const DREAMED = [[28.9, 1035.4], [28.9, 1011], [27.4, 1008.8], [11, 1008.8]];
+fill(8, 1048, 25, 1064, 1, 'rug'); fill(7, 1047, 26, 1047, 1, 'pave', true); fill(7, 1048, 7, 1065, 1, 'pave', true); // the library on Harbour Street
+fill(8, 1072, 20, 1084, 1, 'boards'); fill(7, 1071, 21, 1071, 1, 'pave', true); fill(7, 1072, 7, 1085, 1, 'pave', true); // his house
+// the supermarket. Six aisles, a door at the end of each, and a gap in every row of shelves: [first x, when its door opens]
+export const AISLES = [[8, 0], [12, 3.4], [16, 1.2], [20, 5], [24, 2.3], [28, 6.1]], ROWS = [[11, 1104], [15, 1099], [19, 1107], [23, 1100], [27, 1105]];
+fill(8, 1092, 30, 1116, .1, 'shop'); fill(7, 1091, 31, 1091, 0, 'pave', true); fill(7, 1092, 7, 1117, 0, 'pave', true); for (const [x, g] of ROWS) { fill(x, 1095, x, 1112, .1, 'shop', true); fill(x, g, x, g + 1, .1, 'shop'); }
+
+// ================= CHAPTER SIX. The block under the prison, the mountain with the ark on it, supper, and a road with a bend in it
+// the block: [middle of the door, who is behind it]. The shutter is between the third and the fourth
+export const DOORS6 = [[20, 'dennis'], [25, 'tiny'], [30, ''], [37, ''], [42, 'lad']], SHUTTER = 33;
+fill(8, 1128, 12, 1132, 2, 'slab'); for (let i = 0; i < 4; i++) fill(13 + i, 1128, 13 + i, 1132, 1.6 - i * .4, 'slab'); fill(17, 1128, 32, 1132, 0, 'slab'); fill(33, 1128, 33, 1132, -.25, 'slab'); fill(34, 1128, 45, 1132, -.5, 'slab'); fill(17, 1124, 32, 1126, 0, 'slab', true); fill(34, 1124, 45, 1126, -.5, 'slab', true);
+fill(7, 1127, 46, 1127, 0, 'pave', true); fill(7, 1123, 46, 1123, 0, 'pave', true); fill(7, 1128, 7, 1133, 0, 'pave', true); fill(46, 1123, 46, 1133, 0, 'pave', true); for (const x of [17, 22, 27, 32, 34, 39, 44]) fill(x, 1124, x, 1126, 0, 'pave', true);
+fill(10, 1668, 23, 1679, 0, 'slab'); fill(9, 1667, 24, 1667, 0, 'pave', true); fill(9, 1668, 9, 1680, 0, 'pave', true); // the stores
+// the mountain. Five men go along the bottom, up, and along the top
+export const TRAIL = [[37.4, 1210.5], [10.4, 1210.5], [10.4, 1197.5], [40.2, 1197.5]], GAP6 = [28, 31], BOARDS6 = [1196, 1198, 1195, 1199]; // the rows of the hole that the four new planks go over
+fill(4, 1166, 50, 1218, -2, 'lane', true); fill(6, 1200, 44, 1207, .9, 'field', true); fill(6, 1213, 44, 1217, -.3, 'field', true); fill(6, 1208, 42, 1212, 0, 'lane'); fill(14, 1206, 28, 1207, 0, 'lane'); for (let i = 0; i < 8; i++) fill(8, 1200 + i, 12, 1200 + i, 1.75 - i * .25, 'lane'); fill(8, 1195, 42, 1199, 2, 'lane'); fill(8, 1194, 42, 1194, 1.4, 'field', true); fill(GAP6[0], 1194, GAP6[1], 1199, -2.4, 'lane', true); fill(GAP6[0], 1197, GAP6[1], 1197, 2, 'boards'); fill(4, 1208, 7, 1212, 1.6, 'field', true); fill(4, 1195, 7, 1207, 3, 'field', true);
+fill(8, 1224, 29, 1242, 1, 'boards'); fill(7, 1223, 30, 1223, 1, 'pave', true); fill(7, 1224, 7, 1243, 1, 'pave', true); fill(38, 1226, 50, 1238, 1, 'boards'); fill(37, 1225, 51, 1225, 1, 'pave', true); fill(37, 1226, 37, 1239, 1, 'pave', true); // supper, and where they slept
+fill(0, 1258, 63, 1288, .15, 'field', true); fill(0, 1270, 63, 1274, 0, 'road'); fill(0, 1268, 63, 1269, .15, 'field'); fill(0, 1275, 63, 1276, .15, 'field'); fill(0, 1264, 63, 1267, -.8, 'bed', true); fill(25, 1267, 33, 1267, -.25, 'field'); fill(25, 1266, 33, 1266, -.6, 'field'); // the road, and the bank down to the other car
+
+// ================= CHAPTER SEVEN. A room with a bar in it, the hold, and the ground in front of the door while there is any
+fill(8, 1306, 27, 1316, 1, 'rug'); fill(7, 1305, 28, 1305, 1, 'pave', true); fill(7, 1306, 7, 1317, 1, 'pave', true);
+fill(8, 1324, 31, 1338, 1, 'boards'); fill(7, 1323, 32, 1323, 1, 'pave', true); fill(7, 1324, 7, 1339, 1, 'pave', true);
+export const DRY7 = [[30.5, 1359], [30.5, 1365], [24, 1370], [16, 1373]], MOUND = [15.5, 1373.5], TENTS = [38, 43, 48, 53].flatMap(x => [1362, 1367.4, 1372.8].map(z => [x, z])), LASTTENT = [51.5, 1381.5];
+fill(4, 1344, 58, 1351, 1, 'pave', true); fill(4, 1352, 58, 1382, 1, 'lane'); fill(4, 1383, 58, 1384, .5, 'lane', true); fill(4, 1385, 58, 1386, -.2, 'lane', true); for (let i = 0; i < 7; i++) fill(28, 1352 + i, 32, 1352 + i, 3.1 - i * .3, 'boards');
+for (let k = 0; k < 3; k++) { const [a, b] = DRY7[k], [c, d] = DRY7[k + 1], n = Math.ceil(Math.hypot(c - a, d - b) * 3); for (let i = 0; i <= n; i++) blob(a + (c - a) * i / n, b + (d - b) * i / n, 1.5, c2 => { if (c2.t === 'lane') Object.assign(c2, { h: 1.35, t: 'cause' }); }); } blob(...MOUND, 3.4, c => Object.assign(c, { h: 1.35, t: 'cause' })); blob(...MOUND, 2.5, c => Object.assign(c, { h: 1.75, t: 'field' }));
+fill(13, 1702, 27, 1706, 2, 'pan'); // Tuesday: halfway up the side of the ship, on the scaffolding
+fill(4, 1352, 16, 1360, 2.4, 'field', true); // the hill with the bungalows on it
+
+// the far end of the way round by the school, where the road comes up out of it
+fill(16, 1424, 25, 1461, -.55, 'road'); fill(16, 1453, 51, 1461, -.55, 'road'); fill(43, 1453, 51, 1507, -.55, 'road'); fill(26, 1424, 40, 1452, -.6, 'pave'); fill(16, 1462, 30, 1472, -.6, 'pave'); fill(52, 1452, 63, 1500, -.6, 'pave'); // the streets, under the water
+[[1508, -.85], [1509, -.4], [1510, 0], [1511, .4], [1512, .8]].forEach(([z, h]) => fill(43, z, 51, z, h, 'road')); fill(43, 1513, 51, 1515, 1, 'road');
+
 // which place a spot belongs to. Only the one you are in is ever drawn.
-export const roomOf = (x, z) => z >= 312 ? (x < 21 ? 'shaft' : x < 45.5 ? 'shade' : 'gallery') : z > 198 ? 'mole' : z < 118 ? 'out' : z < 150 ? 'church' : z < 176 ? (x < 21 ? 'foot' : x < 42 ? 'gear' : 'keeper') : x < 24 ? 'lens' : 'lamp';
+export const roomOf = (x, z) => z >= 1690 ? 'scaf' : z >= 1664 ? 'stores' : z >= 1616 ? 'uflat' : z >= 1562 ? 'ulab' : z >= 1536 ? 'ulift' : z >= 1415 ? 'float' : z >= 1341 ? 'front' : z >= 1320 ? 'hold' : z >= 1302 ? 'cabin' : z >= 1252 ? 'jroad' : z >= 1220 ? 'mess' : z >= 1163 ? 'track' : z >= 1121 ? 'block' : z >= 1088 ? 'mshop' : z >= 1068 ? 'mhouse' : z >= 1044 ? 'mlib' : z >= 980 ? 'dream' : z >= 950 ? 'yard' : z >= 918 ? 'wing' : z >= 862 ? 'uroof' : z >= 836 ? 'ustair' : z >= 804 ? 'ulib' : z >= 742 ? 'uhall' : z >= 702 ? 'gold' : z >= 682 ? 'cottage' : z >= 618 ? 'village' : z >= 480 ? 'valley' : z >= 454 ? 'flat' : z >= 354 ? 'estate' : z >= 312 ? (x < 21 ? 'shaft' : x < 45.5 ? 'shade' : 'gallery') : z > 198 ? 'mole' : z < 118 ? 'out' : z < 150 ? 'church' : z < 176 ? (x < 21 ? 'foot' : x < 42 ? 'gear' : 'keeper') : x < 24 ? 'lens' : 'lamp';
 const ring = (cx, cz, r, as) => as.map(a => { const t = a * Math.PI / 180; return { a, x: cx + r * Math.cos(t), z: cz + r * Math.sin(t) }; });
 // the two rooms with a light in them: how many beams, how fast, what there is to stand behind, and the way out
 export const LIGHTS = {

@@ -1,12 +1,25 @@
 import { ORIGIN } from './stages.js';
 import { SHOTS } from './films.js';
-import { createScene, crateMesh, person, HOLD, extra, kit } from './scene.js';
+import { FOLK, createScene, crateMesh, person, HOLD, resting, extra, kit } from './scene.js';
 import { cell, fill, LEVEL, STOPS, LIGHTS, PANS, roomOf } from './level.js';
 import { breakwater } from './breakwater.js';
+import { chapter2 } from './chapter2.js';
+import { chapter3 } from './chapter3.js';
+import { chapter4 } from './chapter4.js';
+import { chapter5 } from './chapter5.js';
+import * as V5 from './story5.js';
+import { chapter6 } from './chapter6.js';
+import * as V6 from './story6.js';
+import { chapter7 } from './chapter7.js';
+import * as V7 from './story7.js';
+import * as Z from './story3.js';
+import * as V4 from './story4.js';
 import * as X from './story.js';
+import * as Y from './story2.js';
 import * as audio from './audio.js';
 import * as fx from './foley.js';
 import { admin } from './admin.js';
+import * as said from './path.js';
 import { Vector3, Group } from '../vendor/three.min.js';
 
 const $ = id => document.getElementById(id), KEY = 'gotf-fan-ch1f', portrait = who => `<i class="head" style="background-image:url(img/heads/${who}.png)"></i>`;
@@ -15,7 +28,7 @@ const ADMIN = !/github\.io$/.test(location.hostname) || /[?&]admin\b/.test(locat
 const STEP = .55, SPEED = 3.3, R = .26, view = createScene($('view'));
 
 // ---------- state
-const S = { mode: 'title', sea: 0, dock: -2, dockOn: false, well: 3.9, wellOn: false, wellT: 0, surge: 0, tide: 0, fade: 0, dark: 0, done: {}, quest: '', mole: 0, dead: 0, wave: null, epi: 0, hide: -1, brake: false, pan: 0, check: 0, arm: 0, handle: false, sweep: 0, safe: 0, a: 0, h: 0, met: {}, heard: {}, busy: false, looks: 0 };
+const S = { ch: 1, mode: 'title', sea: 0, dock: -2, dockOn: false, well: 3.9, wellOn: false, wellT: 0, surge: 0, tide: 0, fade: 0, dark: 0, done: {}, quest: '', mole: 0, dead: 0, wave: null, epi: 0, hide: -1, brake: false, pan: 0, check: 0, arm: 0, handle: false, sweep: 0, safe: 0, a: 0, h: 0, met: {}, heard: {}, busy: false, looks: 0 };
 const P = { x: 10.5, z: 133.8, y: 3, face: 1.57, walk: 0, moving: 0, push: 0, carry: null };
 // where a save puts you back, in order: [x, z, reach, what to do next]
 const CHECKS = [[10.8, 133.9, 0, 'square'], [13.4, 93, 1.2, 'square'], [44.5, 96.5, 2, 'city'], [44.5, 71.5, 1.8, 'harbour'], [30.5, 56, 2.2, 'officer'], [30.5, 44.4, 1.6, 'gap'], [31, 34, 1.6, 'dock'], [17, 30, 3, 'cause'], [45.5, 296.5, 0, 'mole'], [8.5, 227, 0, 'mole'], [13.5, 209.6, 0, 'rock'],
@@ -87,9 +100,10 @@ function balance(dt) {
 const within = (d, x, z) => x >= d.x0 && x < d.x1 && z >= d.z0 && z < d.z1, inWell = (x, z) => within(LEVEL.well, x, z) || (z > 155 && z < 171 && x < 19);
 const mole = breakwater({ S, P, view, audio, fx, shake: v => { quake = Math.max(quake, v); }, washed: () => die('sea', () => { place(STOPS[S.mole], P.face); mole.reset(); }, X.TOWER.washed), reached: i => { S.check = Math.max(S.check, i > 10 ? 10 : i > 7 ? 9 : 8); goal(goalNow()); save(); if (i === 11 && !S.met.shut) { S.met.shut = 1; wait(700, () => S.mode === 'play' && shutBehind()); } } });
 let quake = 0;
-const waterAt = (x, z) => within(LEVEL.dock, x, z) ? S.dock : inWell(x, z) ? S.well : S.sea;
+const waterAt = (x, z) => S.ch > 1 ? two.wetAt(x, z) : within(LEVEL.dock, x, z) ? S.dock : inWell(x, z) ? S.well : S.sea;
 const crateAt = (x, z) => crates.find(c => !c.lost && c.x === x && c.z === z);
-let surface = (x, z) => { x = Math.floor(x); z = Math.floor(z); const c = crateAt(x, z); return c ? c.y + 1 : cell(x, z).h; };
+let two = null; // whichever chapter after the first is being played: chapter2.js, chapter3.js
+let surface = (x, z) => { const q = S.ch > 1 && two?.ground(x, z); if (q) return q; x = Math.floor(x); z = Math.floor(z); const c = crateAt(x, z); return c ? c.y + 1 : cell(x, z).h; };
 // out on the water the drifting jetty counts as ground
 const ground = surface; surface = (x, z) => { const h = ground(x, z); if (z < 200) return h; return Math.max(h, mole.deckAt(x, z)); };
 const ROUND = [[LEVEL.lighthouse.x, LEVEL.lighthouse.z, LEVEL.lighthouse.r + .45], [LEVEL.light2.x, LEVEL.light2.z, LEVEL.lighthouse.r + .45], [12.5, 186.5, 2.15], [36.5, 186.5, 2.05], [33.5, 331.5, 2.6], [53.5, 331.5, 2.75], [50.5, 163.5, 1.15], [31.5, 163.5, .62], [10, 129.5, .7], [10, 138.5, .7], ...LEVEL.pillars.map(p => [p.x, p.z, .74]), ...LIGHTS.shade.pillars.map(p => [p.x, p.z, .74]), [32.6, 184.1, .5]];
@@ -97,9 +111,13 @@ const ROUND = [[LEVEL.lighthouse.x, LEVEL.lighthouse.z, LEVEL.lighthouse.r + .45
 const RECTS = [[14.7, 324, 16.3, 326.3], [6.5, 132.3, 7.95, 135.7], [7.8, 124.6, 8.95, 125.8], [14.75, 122.35, 15.9, 124.5], [8, 122, 9.15, 122.8], [28.95, 129.1, 30.05, 129.75], [20.9, 127.6, 24.1, 129.12], [10.7, 24.7, 13.3, 29.3], [32.4, 27.5, 35, 29.4], [15, 164, 18, 165], [18.5, 186.7, 20.6, 188.5], [30.7, 155, 32.3, 157.85], [48.6, 157.8, 49, 160.2], [35, 50, 36.05, 54],
   ...LEVEL.props.filter(p => p[2] === 'bench').map(([x, z]) => [x + .15, z - .35, x + .85, z + 1.35]), ...LEVEL.pews.flatMap(x => [[x + .15, 130, x + .9, 133.06], [x + .15, 134.94, x + .9, 138.16]])];
 const inRect = (x, z) => RECTS.some(([a, b, c, d]) => Math.hypot(x - Math.max(a, Math.min(c, x)), z - Math.max(b, Math.min(d, z))) < R - .02);
+// nobody can be walked through, unless the chapter says that the crowd is meant to give way
+const inScene = g => { for (; g; g = g.parent) { if (!g.visible) return false; if (g === view.S) return true; } return false; };
+const bodies = (x, z) => FOLK.some(g => { if (g === hero || g.self || !g.parent) return false; const q = g.position, o = g.parent.position; const X = q.x + o.x, Z = q.z + o.z, a = Math.hypot(x - X, z - Z); return a < .5 && Math.abs(q.y + o.y - P.y) < 1.2 && a < Math.hypot(P.x - X, P.z - Z) && inScene(g); });
 function canStand(x, z) {
+  if (S.ch > 1 && (two.block(x, z) || !two.jostle?.() && bodies(x, z))) return false;
   if (inRect(x, z) && !inRect(P.x, P.z)) return false;
-  const base = P.y, wade = inWell(x, z) ? .8 : .3;
+  const base = P.y, wade = inWell(x, z) ? .8 : S.ch > 1 ? two.wade || .5 : .3;
   for (const [a, b] of [[0, 0], [R, 0], [-R, 0], [0, R], [0, -R]]) {
     const i = Math.floor(x + a), j = Math.floor(z + b), h = surface(x + a, z + b);
     if (j > 200 && mole.fallen(i, j)) continue;
@@ -108,7 +126,7 @@ function canStand(x, z) {
     if (waterAt(i, j) - h > wade) return false; if (h < -2 && j > 200) return false;
   }
   if (z > 175 && z < 198 && x > 25) { const q = Math.hypot(x - 36.5, z - 186.5); if (q > 8.95 || q > 5.85 && q < 7.05 && !(S.epi >= 2 && Math.abs(x - 36.5) < .5 && z > 186.5)) return false; }
-  if (z > 312 && x > 46 && Math.hypot(x - 53.5, z - 331.5) > 4.2) return false;
+  if (z > 312 && z < 354 && x > 46 && Math.hypot(x - 53.5, z - 331.5) > 4.2) return false;
   if (z < 118 && walkers.some(w => { const d = Math.hypot(x - w.x, z - w.z); return d < .66 && d < Math.hypot(P.x - w.x, P.z - w.z); })) return false;
   return !ROUND.some(([a, b, r]) => Math.hypot(x - a, z - b) < r);
 }
@@ -133,7 +151,7 @@ function moveCrates(dt) {
   }
 }
 function resetCrate(c) { Object.assign(c, { x: c.home.x, z: c.home.z, fx: undefined, fz: undefined, t: 0, lost: 0 }); c.y = cell(c.x, c.z).h; }
-function puzzleHere() { const { x, z } = P, r = roomOf(x, z), at = i => [r, CHECKS[i]]; if (S.epi) return null; if (r === 'lens') return at(LENS); if (r === 'shade') return at(SHADE); if (r === 'shaft') return at(SHAFT); if (r === 'foot') return ['well', CHECKS[FOOT]]; if (r === 'gear') return at(GEAR); if (r === 'church') return z < 130 && x < 17 ? ['church', [11.5, 129.6]] : null; if (r === 'mole') return ['mole', STOPS[S.mole]]; if (r !== 'out') return null;
+function puzzleHere() { if (S.ch > 1) return null; const { x, z } = P, r = roomOf(x, z), at = i => [r, CHECKS[i]]; if (S.epi) return null; if (r === 'lens') return at(LENS); if (r === 'shade') return at(SHADE); if (r === 'shaft') return at(SHAFT); if (r === 'foot') return ['well', CHECKS[FOOT]]; if (r === 'gear') return at(GEAR); if (r === 'church') return z < 130 && x < 17 ? ['church', [11.5, 129.6]] : null; if (r === 'mole') return ['mole', STOPS[S.mole]]; if (r !== 'out') return null;
   return z > 93.9 && x > 24.9 ? ['tow', [27, 98]] : z > 72 && z < 86 && x > 41 ? ['cart', [44.6, 79.5]] : z >= 36 && z < 46 && x < 34 ? ['street', [31, 44.5]] : z < 36 && z > 23.9 ? ['dock', x < 20 ? [17, 30] : [31, 34]] : null; }
 function resetPuzzle() { // puts back whatever belongs to the place you are in, and stands you at the start of it
   const q = puzzleHere(); if (!q) return; const [set, at] = q; if (set === 'dock') { S.dockOn = false; S.dock = -2; } if (set === 'well') { S.wellOn = false; S.well = 3.9; } if (set === 'gear') { S.arm = 0; S.handle = false; setArm(); } if (set === 'mole') mole.reset(); if (set === 'shaft') { S.brake = false; S.pan = 0; } if (set === 'lens' || set === 'shade') { S.safe = 0; S.hide = -1; S.sweep = -1.2; }
@@ -144,10 +162,11 @@ function place([x, z], face) { hero.rotation.z = 0; P.x = x; P.z = z; P.y = surf
 // ---------- input: a stick wherever the thumb lands, or keys
 const keys = {}, stick = { id: null, x: 0, y: 0, ox: 0, oy: 0 };
 addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
   if (e.target.closest?.('button') && (e.code === 'Enter' || e.code === 'Space')) return;
   keys[e.code] = 1; if (/Arrow|Space/.test(e.code)) e.preventDefault(); if (e.repeat) return;
   if (S.mode === 'talk' && /^Digit[1-4]$/.test(e.code)) $('choices').children[+e.code[5] - 1]?.click();
-  else if (/Space|Enter|KeyE/.test(e.code)) S.mode === 'talk' ? advance() : S.mode === 'reel' || S.mode === 'scene' ? skipLine() : act();
+  else if (/Space|Enter|KeyE/.test(e.code)) S.mode === 'talk' ? advance() : S.mode === 'read' ? readOn() : S.mode === 'reel' || S.mode === 'scene' ? skipLine() : act();
 });
 addEventListener('keyup', e => { keys[e.code] = 0; }); addEventListener('blur', () => { for (const k in keys) keys[k] = 0; });
 const pad = $('pad');
@@ -162,10 +181,11 @@ function input() {
 
 // ---------- a thought comes a letter at a time, resting at the stops, and stays until it is tapped away
 let ink = null; const CPS = 31, REST = { '.': 9, '?': 9, '!': 9, ':': 6, ',': 4, ';': 5 }, took = t => [...t].reduce((n, c, i) => n + (i < t.length - 1 && REST[c] || 1), 0) / CPS;
-function write(el, t) { const a = document.createElement('span'), b = document.createElement('span'); b.className = 'yet'; b.textContent = t; el.replaceChildren(a, b); el.classList.remove('done'); ink = { el, t, a, b, n: 0, c: 0 }; }
+function write(el, t) { t = t.replaceAll('**', ''); const a = document.createElement('span'), b = document.createElement('span'); b.className = 'yet'; b.textContent = t; el.replaceChildren(a, b); el.classList.remove('done'); ink = { el, t, a, b, n: 0, c: 0 }; }
 const written = () => !ink || ink.n >= ink.t.length;
 function settleInk(k) { ink.n = k; ink.a.textContent = ink.t.slice(0, k); ink.b.textContent = ink.t.slice(k); if (k >= ink.t.length) ink.el.classList.add('done'); }
-function writing(dt) { if (written()) return; ink.c += dt * CPS; let k = ink.n; for (; k < ink.t.length;) { const c = REST[ink.t[k - 1]] || 1; if (ink.c < c) break; ink.c -= c; k++; } if (k !== ink.n) settleInk(k); }
+const MUMBLE = { on: (() => { try { return localStorage.getItem('gotf-fan-mumble') !== 'off'; } catch { return true; } })() };
+function writing(dt) { if (written()) return; audio.murmur.follow(ink.n); ink.c += dt * CPS; let k = ink.n; for (; k < ink.t.length;) { const c = REST[ink.t[k - 1]] || 1; if (ink.c < c) break; ink.c -= c; k++; } if (k !== ink.n) settleInk(k); }
 function tap() { if (!written()) { settleInk(ink.t.length); return; } if (shot) shotLine(); else if (S.mode === 'play' || S.mode === 'gaze') nextLine(); }
 // things that happen in the middle of a thought. Each gives back how long it takes
 const ACTS = { candles() { let n = 10; [0, 1350].forEach((ms, k) => { wait(ms + 200, () => fx.play('puff', .15, 1)); for (let i = 0; i < 5; i++) wait(ms + 330 + i * 95, () => view.setCandles(--n)); }); return 3.4; } };
@@ -178,16 +198,18 @@ function nextLine() {
   if (l.film) { const rest = queue, f = after, b = S.busy; after = null; filmed(l.film, () => say(rest, f, b)); return; }
   if (l.do) { n.classList.remove('on'); hold = ACTS[l.do](); return; }
   if (typeof l === 'number') { n.classList.remove('on'); hold = l; return; } // a silence
-  const t = l.t || l; write(n, l.who ? `“${t}”` : t); n.classList.add('on'); hold = S.busy ? 1e9 : took(t) + 3.6 + t.length * .055; audio.voice(l.v); fx.cue(t, 0);
+  const t = l.t || l; n.dataset.who = l.who && X.NAMES[l.who] || ''; write(n, l.who ? `“${t}”` : t); n.classList.add('on'); hold = S.busy ? 1e9 : took(t) + (l.who ? 1.5 + t.length * .032 : 3.6 + t.length * .055); audio.voice(l.v); if (l.who && !l.v && MUMBLE.on) audio.murmur.start(l.who, t, CPS); fx.cue(t, 0);
 }
+say.going = () => queue.length > 0 || hold > 0; say.more = lines => { if (queue.length || hold > 0) queue.push(...lines); else say(lines); }; // after whatever is being said
 const goal = t => { $('todo').textContent = t || ''; };
 const has = id => S.done[id], left = q => X.BEATS.filter(b => b.quest === q && !has(b.id)), QS = ['door', 'goodbye', 'voice', 'leave'];
 const inChurch = () => S.check === 0, stage = () => QS.find(q => left(q).length), hymns = () => crates[0].z > 125;
-const questNow = () => inChurch() ? stage() || 'leave' : S.met.officer ? 'thomas' : 'sea';
+const questNow = () => S.ch > 1 ? 'two' : inChurch() ? stage() || 'leave' : S.met.officer ? 'thomas' : 'sea';
 function quest() { // names the part you are on; the priest says why, once, in passing
-  const q = questNow(), [t, why] = X.QUESTS[q]; $('quest').textContent = t; goal(goalNow()); if (S.quest !== q) { S.quest = q; if (!S.met['q' + q]) { S.met['q' + q] = 1; if (!why) { } else if (hold <= 0 && !queue.length) say([why]); else queue.push(why); } }
+  if (S.ch > 1) { const t = two.quest(); $('quest').textContent = t; $('goal').hidden = !t; goal(two.goal()); return; } const q = questNow(), [t, why] = X.QUESTS[q]; $('quest').textContent = t; goal(goalNow()); if (S.quest !== q) { S.quest = q; if (!S.met['q' + q]) { S.met['q' + q] = 1; if (!why) { } else if (hold <= 0 && !queue.length) say([why]); else queue.push(why); } }
 }
 function goalNow() {
+  if (S.ch > 1) return two.goal();
   if (inChurch()) { const q = stage(), l = left(q); return q === 'goodbye' ? l.map(b => b.todo).join(' ') : q === 'voice' && l.length === 1 ? X.GOAL['voice_' + l[0].id] : X.GOAL[q] || l[0]?.todo || ''; }
   const k = CHECKS[S.check][3]; if (k === 't1' && S.handle) return X.GOAL.t1b;
   if (S.check === 3 && S.met.vista && P.z < 58 || S.check === 4) return S.met.officer ? X.GOAL.gap : P.x < 34 && P.z > 53 ? X.GOAL.quay : X.GOAL.officer; return X.GOAL[k];
@@ -196,41 +218,42 @@ function goalNow() {
 // ---------- his own eyes. Drag, or use the keys, to turn your head; tap, or press the button, to step back
 let eyes = null;
 function gaze(g) {
+  if (g.area) { g = { ...g, keep: { area: view.area(), sea: S.sea } }; view.setArea(g.area); S.room = g.area; g.before?.(); }
   if (g.stage) { const o = p => p.map((v, i) => v + ORIGIN[i]); g = { ...g, eye: o(g.eye), at: o(g.at), keep: { area: view.area(), sea: S.sea } }; view.setArea('@' + g.stage); S.sea = g.sea; }
   const d = Math.hypot(g.at[0] - g.eye[0], g.at[2] - g.eye[2]); eyes = { ...g, t: 0, yaw: Math.atan2(g.at[0] - g.eye[0], g.at[2] - g.eye[2]), pitch: Math.atan2(g.at[1] - g.eye[1], d), y: 0, p: 0 };
-  S.mode = 'gaze'; queue = []; hold = 0; after = null; $('narr').classList.remove('on'); $('goal').hidden = true; $('menuB').hidden = true; $('act').hidden = false; $('act').textContent = 'Step back'; document.body.classList.toggle('scope', !!g.round); S.fade = 0; set = { hide: 1, ...(g.stage ? { stage: g.stage, t: 0 } : {}) }; if (g.stage) cam.set(g.eye[0], 1, g.eye[2] - 24); gazing(0); if (g.lines) say(g.lines);
+  S.mode = 'gaze'; queue = []; hold = 0; after = null; $('narr').classList.remove('on'); $('goal').hidden = true; $('menuB').hidden = true; $('act').hidden = false; $('act').textContent = 'Step back'; document.body.classList.toggle('scope', !!g.round); S.fade = 0; set = { hide: 1, ...(g.stage ? { stage: g.stage, t: 0, v: g.v } : {}) }; if (g.stage) cam.set(g.eye[0], 1, g.eye[2] - 24); gazing(0); if (g.lines) say(g.lines);
 }
 function gazing(dt) {
-  const e = eyes; e.t += dt; if (e.stage) { set.t = e.t; S.sea = e.sea + Math.sin(e.t * .7) * .05; if ((e.gust = (e.gust || 0) - dt) < 0) { e.gust = 9 + Math.random() * 6; fx.play('crash', Math.random() - .5, .16); } } const x = stick.x + (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0), y = stick.y + (keys.KeyS || keys.ArrowDown ? 1 : 0) - (keys.KeyW || keys.ArrowUp ? 1 : 0), w = e.fov / 60;
+  const e = eyes; e.t += dt; e.tick?.(e.t, set); if (e.stage) { set.t = e.t; S.sea = e.sea + Math.sin(e.t * .7) * .05; if ((e.gust = (e.gust || 0) - dt) < 0) { e.gust = 9 + Math.random() * 6; fx.play('crash', Math.random() - .5, .16); } } const x = stick.x + (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0), y = stick.y + (keys.KeyS || keys.ArrowDown ? 1 : 0) - (keys.KeyW || keys.ArrowUp ? 1 : 0), w = e.fov / 60;
   const l = Math.min(1, dt * 3.2); e.y += (Math.max(-1, Math.min(1, x)) * .62 * w * (e.wide || 1) - e.y) * l; e.p += (Math.max(-1, Math.min(1, -y)) * .4 * w - e.p) * l;
   const a = e.yaw - e.y + Math.sin(e.t * .43) * .012 * w, b = e.pitch + e.p + Math.sin(e.t * .61) * .008 * w, Y = e.eye[1] + Math.sin(e.t * 1.5) * .018; lens = { p: [e.eye[0], Y, e.eye[2]], t: [e.eye[0] + Math.sin(a) * Math.cos(b) * 9, Y + Math.sin(b) * 9, e.eye[2] + Math.cos(a) * Math.cos(b) * 9], fov: e.fov * (innerWidth > innerHeight ? .82 : 1) };
 }
-function stepBack() { if (!eyes || eyes.t < .4) return; const k = eyes.then, { keep, back } = eyes; eyes = lens = set = null; if (keep) { view.setArea(keep.area); S.sea = keep.sea; queue = []; hold = 0; $('narr').classList.remove('on'); } back?.(); S.mode = 'play'; S.fade = 0; document.body.classList.remove('scope'); $('goal').hidden = $('menuB').hidden = false; stick.x = stick.y = 0; snap(); if (k && !S.met['saw' + k]) { S.met['saw' + k] = 1; say(X.LOOK[k]); save(); } }
+function stepBack() { if (!eyes || eyes.t < .4) return; const k = eyes.then, { keep, back } = eyes; eyes = lens = set = null; S.room = ''; if (keep) { view.setArea(keep.area); S.sea = keep.sea; queue = []; hold = 0; $('narr').classList.remove('on'); } back?.(); S.mode = 'play'; S.fade = 0; document.body.classList.remove('scope'); $('goal').hidden = $('menuB').hidden = false; stick.x = stick.y = 0; snap(); if (k && !S.met['saw' + k]) { S.met['saw' + k] = 1; say(X.LOOK[k]); save(); } }
 // ---------- the camera leaves the priest for a moment
 let shot = null;
 function scene(list, then) { shot = { list, i: -1, then }; S.mode = 'scene'; $('hud').hidden = true; $('skip').hidden = false; shotNext(); }
 function shotNext() { const s = shot; s.i++; const a = s.list[s.i]; if (!a) { endShot(); return; } a.do?.(); s.cam = a.cam; s.l = 0; s.wait = a.pause ?? 1.3; $('narr').classList.remove('on'); }
 // In films and cutscenes the words arrive whole. Only what he says to himself is typed
-function plain(el, t) { ink = null; el.textContent = t; el.classList.remove('done'); } const LONG = t => 2.4 + t.length * .056;
-function shotLine() { const s = shot, a = s.list[s.i], q = a.lines?.[s.l++], l = q?.t || q; if (!l) { shotNext(); return; } plain($('narr'), l); $('narr').classList.add('on'); s.wait = LONG(l); audio.voice(q.v); fx.cue(l, 0); }
+function plain(el, t) { ink = null; const s = document.createElement('span'); s.append(...t.split('**').map((p, i) => { if (!(i % 2)) return p; const b = document.createElement('b'); b.textContent = p; return b; })); el.replaceChildren(s); el.classList.remove('done'); } const LONG = t => 2.4 + t.length * .056;
+function shotLine() { const s = shot, a = s.list[s.i], q = a.lines?.[s.l++], l = q?.t || q; if (!l) { shotNext(); return; } $('narr').dataset.who = ''; plain($('narr'), l); $('narr').classList.add('on'); s.wait = LONG(l); audio.voice(q.v); fx.cue(l, 0); }
 function endShot(jump) { const s = shot; if (jump) s.list.slice(s.i + 1).forEach(a => a.do?.()); shot = null; $('narr').classList.remove('on'); $('skip').hidden = true; $('hud').hidden = false; S.mode = 'play'; S.surge = 0; s.then?.(); }
 // ---------- filmed interludes: the camera comes down off its crane and stands in the street
 let reel = null; const mixv = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
 function filmed(list, then, dark) { reel = { list, i: -1, then, dark, keep: { area: view.area(), at: [P.x, P.z], y: P.y, face: P.face, sea: S.sea, tide: S.tide, fade: S.fade } }; if (view.thomas) view.thomas.visible = false; $('black').style.opacity = 1; reelNext(); }
 function reelNext() {
   const r = reel, e = r.list[++r.i]; if (!e) { reelEnd(); return; }
-  const s = r.s = SHOTS[e.shot]; r.lines = e.lines; r.l = 0; r.t = 0; r.next = .9; r.len = 1.5 + (e.hold || 0) + e.lines.reduce((n, l) => n + LONG(l.t || l), 0); if (e.hold && !e.lines.length) r.next = r.len - .1; for (const [t, ...q] of e.fx || []) wait((t < 0 ? r.len + t : t) * 1000, () => reel === r && r.s === s && fx.play(...q)); r.over = 0;
+  const s = r.s = SHOTS[e.shot]; document.body.classList.add('oil'); r.lines = e.lines; r.l = 0; r.t = 0; r.next = .9; r.len = 1.5 + (e.hold || 0) + e.lines.reduce((n, l) => n + LONG(l.t || l), 0); if (e.hold && !e.lines.length) r.next = r.len - .1; for (const [t, ...q] of e.fx || []) wait((t < 0 ? r.len + t : t) * 1000, () => reel === r && r.s === s && fx.play(...q)); r.over = 0;
   S.mode = 'reel'; S.busy = false; queue = []; hold = 0; $('narr').classList.remove('on'); $('hud').hidden = true; $('skip').hidden = $('cap').hidden = false; $('cap').textContent = ''; $('black').style.opacity = 1; audio.hush();
-  view.setArea(s.area); S.sea = s.sea ? s.sea[0] : 0; S.wave = null; S.surge = 0; if (s.area === 'mole') mole.drift(.016); if (s.at) place(s.at, s.face ?? 0); S.fade = 1; lens = s.a; set = s.set ? { ...s.set } : {}; if (s.set?.key) set.key = s.set.key; s.look ? cam.set(...s.look) : cam.set(P.x, P.y, P.z);
+  view.setArea(s.area); S.sea = s.sea ? s.sea[0] : 0; S.wave = null; S.surge = 0; if (s.area === 'mole') mole.drift(.016); if (s.at) place(s.at, s.face ?? 0); S.fade = 1; lens = s.a; set = s.set ? { ...s.set } : {}; if (s.set?.key) set.key = s.set.key; s.look ? cam.set(...s.look) : cam.set(P.x, P.y, P.z); if (s.prep || two.C.film) two.prep(s.prep ? e.shot : ''); if (s.mood) view.setMood(s.mood); if (s.horn !== undefined) view.horn.visible = s.horn; view.setCandles(s.candles ?? (S.ch > 1 ? 0 : S.done.candles ? 0 : 10));
 }
 function reelEnd() {
-  const r = reel, k = r.keep; reel = lens = set = null; $('cap').hidden = $('skip').hidden = true; $('cap').textContent = ''; audio.hush(); S.mode = 'play';
+  const r = reel, k = r.keep; reel = lens = set = null; document.body.classList.remove('oil'); if (two.C.film) two.prep(''); $('cap').hidden = $('skip').hidden = true; $('cap').textContent = ''; audio.hush(); S.mode = 'play';
   if (!r.dark) { view.setArea(k.area); S.tide = k.tide; S.sea = k.sea; place(k.at, k.face); P.y = k.y; S.fade = 0; $('hud').hidden = false; $('black').style.opacity = 0; if (view.thomas) view.thomas.visible = true; snap(); } r.then?.();
 }
 function reeling(dt) {
   const r = reel, s = r.s; r.t += dt; const k = Math.min(1, r.t / r.len), e = k * k * (3 - 2 * k) * .6 + k * .4; lens = { p: mixv(s.a.p, s.b.p, e), t: mixv(s.a.t, s.b.t, e), fov: s.a.fov + ((s.b.fov || s.a.fov) - s.a.fov) * e };
   if (s.sea) { S.sea = s.sea[0] + (s.sea[1] - s.sea[0]) * k; if (s.area === 'mole') mole.drift(dt); }
-  if (s.stage) set.t = r.t; if (s.move) for (const n in s.move) set[n] = s.move[n][0] + (s.move[n][1] - s.move[n][0]) * k;
+  if (s.stage) set.t = r.t; if (s.move) for (const n in s.move) set[n] = s.move[n][0] + (s.move[n][1] - s.move[n][0]) * (s.fall ? k ** 3.2 : k);
   if (r.t >= r.next) { const l = r.lines[r.l]; if (l && r.l < r.lines.length) { const t = l.t || l; r.l++; plain($('cap'), t); r.next = r.t + LONG(t); audio.voice(l.v); fx.cue(t, 0); } else if (audio.reading()) r.next = r.t + .25; else r.over += dt; }
   $('black').style.opacity = Math.max(0, 1 - r.t / .6, r.over / .45); if (r.over >= .45) reelNext();
 }
@@ -239,6 +262,7 @@ function reeling(dt) {
 let exit = null, wasOut = false; const onDeck = () => P.z > 175 && P.z < 198 && P.x > 25 && Math.hypot(P.x - 36.5, P.z - 186.5) > 6.9;
 const WAY = [[32.2, 187.4], [34.2, 190.7], [36.5, 191.9], [36.5, 194.3], [34.8, 195], [31.8, 194.1], [29.4, 191.4]];
 function walkOut(then) { const g = view.thomas; exit = { then, i: 0, x: g.position.x, z: g.position.z, ph: 0, end: 0 }; S.mode = 'exit'; $('talk').hidden = true; }
+let framed = false; // the gold frame stays up while a film waits for you to press something
 function leaving(dt) {
   const e = exit, g = view.thomas, w = WAY[e.i]; if (!w || e.skip) { g.visible = false; if ((e.end += dt) > .7 || e.skip) { exit = null; S.mode = 'talk'; e.then(); } return; }
   const dx = w[0] - e.x, dz = w[1] - e.z, L = Math.hypot(dx, dz), v = Math.min(L, dt * 1.7); if (L < .08) { e.i++; return; } e.x += dx / L * v; e.z += dz / L * v; const was = Math.floor(e.ph / Math.PI); e.ph += v * Math.PI / .62; if (Math.floor(e.ph / Math.PI) !== was) fx.step(e.i > 3 ? 'deck' : 'floor', false, e.i > 4 ? .35 : .8);
@@ -250,45 +274,46 @@ function hatch(dt) { // the door out to the deck: it opens for whoever is going 
 }
 let still = null;
 function backdrop(n) {
-  if (!n) { if (!still) return; const k = still.keep; still = lens = set = null; view.setArea(k.area); S.sea = k.sea; S.fade = 0; snap(); return; }
-  const s = SHOTS[n]; still = { s, t: 0, keep: still?.keep || { area: view.area(), sea: S.sea } }; view.setArea(s.area); set = { ...s.set, t: 0 }; cam.set(...s.look); S.fade = 0; backdropping(0);
+  if (!n) { if (!still) return; const k = still.keep; still = lens = set = null; document.body.classList.remove('oil'); view.setArea(k.area); S.sea = k.sea; S.fade = 0; snap(); return; }
+  const s = SHOTS[n]; still = { s, t: 0, keep: still?.keep || { area: view.area(), sea: S.sea } }; view.setArea(s.area); set = { ...s.set, t: 0 }; cam.set(...s.look); S.fade = 0; document.body.classList.add('oil'); backdropping(0);
 }
 function backdropping(dt) { const { s } = still, t = still.t += dt, k = 1 - Math.exp(-t / (s.len * .45)); lens = { p: mixv(s.a.p, s.b.p, k), t: mixv(s.a.t, s.b.t, k), fov: s.a.fov + (s.b.fov - s.a.fov) * k, up: Math.min(.75, 1 - $('say').getBoundingClientRect().top / innerHeight) }; set.t = t; S.sea = s.sea[0] + (s.sea[1] - s.sea[0]) * k; }
 function skipLine() { if (reel) { const r = reel; if (r.l < r.lines.length && r.l) r.next = r.t; else reelNext(); return; } if (shot) tap(); }
-$('skip').onclick = e => { e.stopPropagation(); if (reel) reelEnd(); else if (shot) endShot(true); };
-$('cap').addEventListener('click', skipLine); $('narr').addEventListener('click', tap); $('view').addEventListener('click', () => { if (S.mode === 'reel') skipLine(); else if (exit) exit.skip = 1; }); $('pad').addEventListener('click', () => { if (S.mode === 'reel') skipLine(); else if (exit) exit.skip = 1; });
+$('skip').onclick = e => { e.stopPropagation(); if (reel) reelEnd(); else if (shot) endShot(true); else two.skip?.(); };
+$('cap').addEventListener('click', skipLine); $('narr').addEventListener('click', () => S.mode === 'read' ? readOn() : tap()); $('view').addEventListener('click', () => { if (S.mode === 'read') readOn(); else if (S.mode === 'reel') skipLine(); else if (exit) exit.skip = 1; }); $('pad').addEventListener('click', () => { if (S.mode === 'read') readOn(); else if (S.mode === 'reel') skipLine(); else if (exit) exit.skip = 1; });
 
 // ---------- talking heads
 let T = null;
-function talk(id, then) { S.mode = 'talk'; queue = []; hold = 0; after = null; S.busy = false; $('narr').classList.remove('on'); T = { s: X.TALK[id], i: -1, then, chars: 0, text: '', hard: [], rate: 36 }; $('faceR').innerHTML = ''; $('faceL').innerHTML = portrait('priest'); $('talk').classList.remove('over'); $('talk').hidden = false; $('hud').hidden = true; advance(); }
+function talk(id, then) { S.mode = 'talk'; queue = []; hold = 0; after = null; S.busy = false; $('narr').classList.remove('on'); T = { id, s: X.TALK[id], i: -1, then, chars: 0, text: '', hard: [], rate: 36 }; $('faceR').innerHTML = ''; $('faceL').innerHTML = portrait(S.face || S.as || 'priest'); $('talk').classList.remove('over'); $('talk').hidden = false; $('hud').hidden = true; if (MUMBLE.on) new Set(T.s.map(e => e[0])).forEach(audio.murmur.ready); advance(); }
 function advance() {
-  if (!T || $('choices').children.length) return;
-  if (T.chars < T.text.length) { T.chars = T.text.length; T.rest = 0; shown(); return; }
+  if (!T || T.hold > 0 || $('choices').children.length) return;
+  if (T.chars < T.text.length) { T.chars = T.text.length; T.rest = 0; shown(); audio.murmur.skip(); return; }
   for (; ;) {
     const e = T.s[++T.i];
     if (!e) { const f = T.then; T = null; audio.hush(); $('talk').hidden = true; backdrop(null); $('talk').classList.remove('over'); S.mode = 'play'; $('hud').hidden = false; f?.(); return; }
-    if (e.goto) { T.i = T.s.findIndex(k => k.label === e.goto); continue; }
-    if (e.label) continue; if (e.slow) { T.rate = 15; continue; }
+    if (e.if && !S.met[e.if] || e.unless && S.met[e.unless]) continue; if (e.goto) { T.i = T.s.findIndex(k => k.label === e.goto); continue; }
+    if (e.label) continue; if (e.tag) { S.met[e.tag] = 1; continue; } if (e.wait) { T.hold = e.wait; T.text = ''; T.chars = 0; T.hard = []; $('line').textContent = ''; $('name').textContent = ''; $('talk').dataset.who = 'i'; $('more').hidden = true; audio.hush(); return; } if (e.slow) { T.rate = 15; continue; }
     if ('show' in e) { backdrop(e.show); if (e.show) $('talk').classList.add('over'); else $('talk').classList.remove('over'); continue; }
     if (e.leave) { T.gone = true; $('faceR').innerHTML = ''; walkOut(() => { $('talk').hidden = false; advance(); }); return; }
-    if (e.choices) { $('more').hidden = true; $('choices').replaceChildren(...e.choices.map(([t, to, tag]) => { const b = document.createElement('button'); b.textContent = t; b.onclick = ev => { ev.stopPropagation(); $('choices').replaceChildren(); T.i = T.s.findIndex(k => k.label === to); if (/^(Say nothing|Bless)/.test(t)) { T.chars = T.text.length; advance(); } else line('priest', t); }; return b; })); speaker('priest'); return; }
+    if (e.choices) { $('more').hidden = true; $('choices').replaceChildren(...e.choices.filter(q => !q[3] || S.met[q[3]]).map(([t, to, tag]) => { const b = document.createElement('button'); b.textContent = t; b.onclick = ev => { ev.stopPropagation(); $('choices').replaceChildren(); said.note(T.id, t); T.i = T.s.findIndex(k => k.label === to); T.chars = T.text.length; advance(); }; return b; })); speaker(S.as || 'priest'); return; }
     line(...e); return;
   }
 }
 // Six frames to a head: mouth shut, a little open, open; and the same again with the eyes closed.
+const BREATH = { '.': .24, '?': .28, '!': .24, ',': .1, ';': .16, ':': .16, '…': .3 }; // where somebody talking would stop for a moment
 const FACE = { L: { blink: 2, m: 0 }, R: { blink: 3.4, m: 0 } }; let beatM = 0;
 const VOWEL = /[aeiouyAEIOUY0-9]/, SHUT = /[mbpMBP\s.,?!:;…’]/;
 function faces(dt) { // they blink when they like. The one speaking moves his mouth with the letters, and shuts it at a stop
-  const who = $('talk').dataset.who, busy = T.chars < T.text.length || audio.reading(); beatM -= dt; const step = beatM <= 0; if (step) beatM = .085 + Math.random() * .035;
+  const who = $('talk').dataset.who, busy = T.chars < T.text.length && !(T.rest > .05 && !audio.murmur.busy()) || audio.reading() || audio.murmur.busy(); beatM -= dt; const step = beatM <= 0; if (step) beatM = .085 + Math.random() * .035;
   for (const k of ['L', 'R']) { const h = $('face' + k).firstElementChild, f = FACE[k]; if (!h) continue; f.blink -= dt; if (f.blink < -.13) f.blink = Math.random() < .14 ? .16 : 2 + Math.random() * 4;
     if (who !== k.toLowerCase() || !busy) f.m = 0; else if (step) { const c = T.text[Math.min(T.text.length - 1, T.chars | 0)]; f.m = T.chars < T.text.length ? (SHUT.test(c) ? 0 : VOWEL.test(c) ? (Math.random() < .6 ? 2 : 1) : 1) : [0, 1, 2, 1][Math.random() * 4 | 0]; }
     const n = f.m + (f.blink < 0 ? 3 : 0); if (h.n !== n) { h.n = n; h.style.backgroundPositionX = n * 20 + '%'; } }
 }
-function speaker(w) { const me = w === 'priest', inner = w === 'inner'; $('talk').dataset.who = me ? 'l' : inner ? 'i' : 'r'; $('name').textContent = X.NAMES[w]; if (!me && !inner && !T.gone) { const f = $('faceR'); if (f.dataset.w !== w || !f.firstElementChild) { f.dataset.w = w; f.innerHTML = portrait(w); } } }
+function speaker(w) { const me = w === (S.as || 'priest'), inner = w === 'inner'; $('talk').dataset.who = me ? 'l' : inner ? 'i' : 'r'; $('name').textContent = X.NAMES[w]; if (!me && !inner && !T.gone && !$('talk').classList.contains('over')) { const f = $('faceR'); if (f.dataset.w !== w || !f.firstElementChild) { f.dataset.w = w; f.innerHTML = portrait(w); } } }
 // **word** in the script is said harder: brighter, and he takes a breath after it
 function stress(t) { let out = '', at; const hard = []; t.split('**').forEach((p, i) => { at = out.length; out += p; if (i % 2) hard.push([at, out.length]); }); return [out, hard]; }
 function shown() { const n = T.chars | 0, el = $('line'), bits = []; let at = 0; for (const [a, b] of T.hard) { if (a >= n) break; bits.push(T.text.slice(at, a)); const e = document.createElement('b'); e.textContent = T.text.slice(a, Math.min(b, n)); bits.push(e); at = Math.min(b, n); } bits.push(T.text.slice(at, n)); el.replaceChildren(...bits); }
-function line(w, t, v) { speaker(w); [t, T.hard] = stress(t); T.rest = 0; T.text = t; T.chars = 0; $('line').textContent = ''; $('more').hidden = false; audio.voice(v); fx.cue(t, t.length / T.rate); }
+function line(w, t, v) { speaker(w); [t, T.hard] = stress(t); T.rest = 0; T.text = t; T.chars = 0; $('line').textContent = ''; $('more').hidden = false; audio.voice(v); if (!v && MUMBLE.on) audio.murmur.start(w, t, T.rate); fx.cue(t, t.length / T.rate); }
 $('talk').addEventListener('click', advance);
 
 // ---------- hiding from the light
@@ -313,14 +338,14 @@ function dying(dt) {
 
 // ---------- acting
 let near = null;
-function act() { if (S.mode === 'gaze') { stepBack(); return; } if (S.mode !== 'play') return; if (S.busy) { tap(); return; } near?.go(); }
+function act() { if (S.mode === 'read') { two.stop(); return; } if (S.mode === 'gaze') { stepBack(); return; } if (S.mode !== 'play') return; if (S.busy) { tap(); return; } near?.go(); }
 $('act').addEventListener('pointerdown', e => { if (near?.push) { holding = true; act(); } }); addEventListener('pointerup', () => { holding = false; }); addEventListener('pointercancel', () => { holding = false; });
 $('act').addEventListener('click', e => { if (near?.push && e.detail) return; if (P.carry && e.detail) return; act(); });
 function beatSpots() { if (view.area() !== 'church') return []; const q = stage(), l = left(q), s = (q === 'leave' ? l.slice(0, 1) : l).map(b => ({ x: b.at[0], z: b.at[1], r: b.r || 1.8, label: b.label, go: () => runBeat(b) })); if (q !== 'door') X.BEATS.filter(b => !b.quest && !has(b.id)).forEach(b => s.push({ x: b.at[0], z: b.at[1], r: b.r || 1.8, label: b.label, go: () => runBeat(b) })); if (q === 'goodbye' || q === 'voice') s.push({ x: 30.6, z: 133.6, r: 1.4, label: 'The door', go: () => say(X.NOTYET) }); return s; }
 function runBeat(b) { say(b.lines, () => { S.done[b.id] = 1; if (b.id === 'leave') { travel(1, null); return; } if (b.id === 'radio' || b.id === 'tv') fx.play('click', -.3, 1.8); quest(); save(); }, true); }
 function findNear() {
   near = null; const a = $('act'); let t = '';
-  const pu = pushable(), hp = nearPillar(); if (S.busy) t = 'Next'; else if (pu) { near = { push: 1, go: () => push(pu) }; t = 'Push'; } else if (hp >= 0) { near = { go: () => hide(hp) }; t = 'Hide'; } else { let b = 1.9; for (const s of [...beatSpots(), ...SPOTS]) { if (!s || s.when && !s.when()) continue; const l = typeof s.label === 'function' ? s.label() : s.label; if (!l) continue; const d = Math.hypot(P.x - s.x, P.z - s.z) * 1.5 / (s.r || 1.5); if (d < b) { b = d; near = s; t = l; } } }
+  const pu = pushable(), hp = nearPillar(); if (S.busy) t = 'Next'; else if (pu) { near = { push: 1, go: () => push(pu) }; t = 'Push'; } else if (hp >= 0) { near = { go: () => hide(hp) }; t = 'Hide'; } else { let b = 1.9; for (const s of S.ch > 1 ? two.spots() : [...beatSpots(), ...SPOTS]) { if (!s || s.when && !s.when()) continue; const l = typeof s.label === 'function' ? s.label() : s.label; if (!l) continue; const d = Math.hypot(P.x - s.x, P.z - s.z) * 1.5 / (s.r || 1.5); if (d < b) { b = d; near = s; t = l; } } }
   a.hidden = !t; if (t && a.textContent !== t) a.textContent = t;
 }
 // through a door or up a stair
@@ -330,9 +355,11 @@ function arrive(i, c, lines) { S.check = Math.max(S.check, i); view.setArea(area
 function step2(a, at, face, then) { S.mode = 'fade'; S.dark = 1; audio.steps(false); wait(800, () => { view.setArea(a); audio.place(a); place(at, face); snap(); S.dark = 0; S.mode = 'play'; then(); }); }
 
 // ---------- saving
-function save() { try { localStorage.setItem(KEY, JSON.stringify({ check: S.check, done: S.done, met: S.met, heard: S.heard, dockOn: S.dockOn, mole: S.mole, arm: S.arm, handle: S.handle, a: S.a, h: S.h, crates: crates.map(c => c.lost || /well|shaft|shade/.test(c.set) ? [c.home.x, c.home.z] : [c.x, c.z]) })); } catch { } }
-function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }
+const KEYS = { 1: KEY, 2: 'gotf-fan-ch2', 3: 'gotf-fan-ch3', 4: 'gotf-fan-ch4', 5: 'gotf-fan-ch5', 6: 'gotf-fan-ch6', 7: 'gotf-fan-ch7' };
+function save() { if (S.ch > 1) { try { if (two.C.check < (S.ch === 4 ? 11 : S.ch >= 5 ? 10 : 7)) localStorage.setItem(KEYS[S.ch], JSON.stringify({ ...two.data(), at: Date.now() })); } catch { } return; } try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), check: S.check, done: S.done, met: S.met, heard: S.heard, dockOn: S.dockOn, mole: S.mole, arm: S.arm, handle: S.handle, a: S.a, h: S.h, crates: crates.map(c => c.lost || /well|shaft|shade/.test(c.set) ? [c.home.x, c.home.z] : [c.x, c.z]) })); } catch { } }
+function load() { try { return Object.values(KEYS).map(k => JSON.parse(localStorage.getItem(k))).filter(Boolean).sort((a, b) => (b.at || 0) - (a.at || 0))[0] || null; } catch { return null; } }
 function restore(d) {
+  S.ch = d.ch || 1; two = CH[S.ch] || CH[2]; for (const n in CH) if (+n !== S.ch) { CH[n].C.film = ''; CH[n].frame(0, 0); } fx.engine(0, 1); if (S.ch > 1) { Object.assign(S, { met: d.met || {}, heard: d.heard || {}, epi: 0, hide: -1 }); P.carry = P.glide = null; view.fall(true); two.restore(S.ch === 4 && d.at && d.v !== 2 ? { ...d, old: 1 } : d); return; }
   S.hide = -1; S.safe = 0; S.sweep = -1.2; S.brake = false; S.pan = 0; S.wellOn = false; P.carry = P.glide = null; exit = null; view.setCandles(d.done?.candles ? 0 : 10); goIn(!!d.met?.visitor);
   Object.assign(S, { check: Math.min(CHECKS.length - 1, d.check | 0), done: d.done || {}, met: d.met || {}, heard: d.heard || {}, dockOn: !!d.dockOn, mole: d.mole | 0, epi: 0, arm: d.arm | 0, handle: !!d.handle, a: d.a | 0, h: d.h | 0 }); S.dock = S.dockOn ? 0 : -2;
   if (S.met.officer) openRoad(); else closeRoad(); view.fall(!!S.met.vista); view.horn.visible = !!S.met.horn; setArm(); view.arm.rotation.y = S.arm * Math.PI / 2;
@@ -345,15 +372,15 @@ const cam = new Vector3(15, 3, 9), want = new Vector3(); let washed = 0, dazed =
 const snap = () => { cam.set(P.x - .5, P.y, P.z - .5); };
 const vista = () => { const V = X.VISTA; S.met.vista = 1; scene([{ cam: [40, 2, 61], lines: V.crowd }, { cam: [45, 1, 51], pause: 3.4, lines: V.waves, do: () => { S.surge = 1; fx.play("crash", .3, .7); } }, { cam: [44, 3, 26], lines: V.cliff, do: () => { S.surge = .4; } }, { cam: [42.5, 2.5, 25], pause: 6.8, lines: V.fall, do: () => { view.fall(); fx.play('collapse', .3, 1); setTimeout(() => { quake = .5; }, 2950); } }, { cam: [14, 8, 5], pause: 2.4, lines: V.light, do: () => { S.surge = 0; } }], () => { goal(goalNow()); save(); }); };
 function step(dt) {
-  const play = S.mode === 'play'; S.fade += ((S.mode === 'end' || S.dark ? 0 : 1) - S.fade) * Math.min(1, dt * (S.mode === 'end' ? 9 : S.dark ? 5 : 2.4)); let speed = 0; P.pushing = 0;
+  const play = S.mode === 'play'; S.fade += ((S.mode === 'end' && !S.oil || S.dark ? 0 : 1) - S.fade) * Math.min(1, dt * (S.mode === 'end' ? 9 : S.dark ? 5 : 2.4)); let speed = 0; P.pushing = 0;
   if (play) {
-    if (P.carry) { const c = P.carry; c.t = Math.min(1, c.t + dt / .3); P.x = c.x + c.ax * c.t; P.z = c.z + c.az * c.t; P.y = surface(P.x, P.z); speed = .75; P.pushing = 1; if (c.t >= 1) { P.carry = null; const q = (holding || keys.KeyE) && pushable(); if (q) push(q); } }
+    if (S.ch > 1 && two.locked() && !P.glide) { const m = 0; speed = m; } else if (P.carry) { const c = P.carry; c.t = Math.min(1, c.t + dt / .3); P.x = c.x + c.ax * c.t; P.z = c.z + c.az * c.t; P.y = surface(P.x, P.z); speed = .75; P.pushing = 1; if (c.t >= 1) { P.carry = null; const q = (holding || keys.KeyE) && pushable(); if (q) push(q); } }
     else if (P.glide) { const g = P.glide; g.t = Math.min(1, g.t + dt / .24); P.x = g.x + (g.tx - g.x) * g.t; P.z = g.z + (g.tz - g.z) * g.t; P.y = surface(P.x, P.z); speed = .5; if (g.t >= 1) P.glide = null; }
     else {
       const area0 = view.area(), [dx, dz, m] = input(); if (S.hide >= 0 && m > .45) { S.hide = -1; goal(goalNow()); }
       P.stun = Math.max(0, (P.stun || 0) - dt); if (m && S.hide < 0 && !P.stun) {
         const w = Math.atan2(dx, dz); let da = w - P.face; da = Math.atan2(Math.sin(da), Math.cos(da)); P.face += da * Math.min(1, dt * 12);
-        const v = SPEED * (S.fast ? 2 : 1) * m * dt * (waterAt(P.x | 0, P.z | 0) > P.y + .03 ? .65 : 1); let ok = 0;
+        const v = SPEED * (S.fast ? 2 : 1) * (P.sack ? .74 : 1) * (S.ch > 1 && two.pace ? two.pace() : 1) * m * dt * (waterAt(P.x | 0, P.z | 0) > P.y + .03 ? .65 : 1); let ok = 0;
         if (canStand(P.x + dx * v, P.z + dz * v)) { P.x += dx * v; P.z += dz * v; ok = 1; } else if (canStand(P.x + dx * v, P.z)) { P.x += dx * v; ok = Math.abs(dx); } else if (canStand(P.x, P.z + dz * v)) { P.z += dz * v; ok = Math.abs(dz); } else if (area0 === 'mole') { const hx = P.x | 0, hz = P.z | 0, r = mole.raftAt(P.x, P.z), cx = r ? (r.k === 'car' && Math.abs(P.x - r.x) > .74 ? r.x + Math.sign(P.x - r.x) * 1.05 : r.x) : hx + .5, cz = r ? r.z : hz + .5; P.x += (cx - P.x) * Math.min(1, dt * 5); P.z += (cz - P.z) * Math.min(1, dt * 5); }
         if (ok < .35) for (const [px, pz] of Math.abs(dx) > Math.abs(dz) ? [[0, 1], [0, -1]] : [[1, 0], [-1, 0]]) { // caught on a corner: slip round it
           const ux = Math.abs(dx) > Math.abs(dz) ? Math.sign(dx) : 0, uz = ux ? 0 : Math.sign(dz); if (canStand(P.x + px * .3 + ux * .12, P.z + pz * .3 + uz * .12) && canStand(P.x + px * v, P.z + pz * v)) { P.x += px * v * .8; P.z += pz * v * .8; ok = .7; break; } }
@@ -363,7 +390,7 @@ function step(dt) {
     const area = view.area();
     if (area === 'church' && !S.done.door && !S.busy && (knock -= dt) < 0) { knock = 5.5; audio.knock(); }
     // the sea draws back, then comes all at once
-    if (area === 'mole') mole.update(dt); else { S.sea += (0 - S.sea) * Math.min(1, dt * 3); S.surge = 0; S.wave = null; }
+    if (S.ch > 1) two.step(dt); else if (area === 'mole') mole.update(dt); else { S.sea += (0 - S.sea) * Math.min(1, dt * 3); S.surge = 0; S.wave = null; }
     audio.surge(S.surge);
     // the foot of the tower fills
     if (S.wellOn) { S.wellT += dt; if (S.wellT > 3) S.well = Math.min(5.6, S.well + dt * .42); if (area === 'tower' && inWell(P.x, P.z) && S.well - P.y > .95) die('sea', () => { S.wellOn = false; S.well = 3.9; crates.filter(c => c.set === 'well').forEach(c => { c.y = cell(c.x, c.z).h; }); place(CHECKS[FOOT]); }, X.TOWER.well); }
@@ -376,34 +403,36 @@ function step(dt) {
     }
     if (area === 'out' && (S.check === 3 || S.check === 4)) goal(goalNow());
     if (saveSoon && (saveSoon -= dt) <= 0) { saveSoon = 0; save(); }
-    for (let i = S.check + 1; i < 8; i++) if (Math.hypot(P.x - CHECKS[i][0], P.z - CHECKS[i][1]) < CHECKS[i][2] && i <= S.check + 2) { if (i === 5 && !S.met.officer) continue; S.check = i; goal(goalNow()); save(); if (i === 7 && !S.met.seven) { S.met.seven = 1; say([]); filmed(X.SEVEN, () => { goal(goalNow()); save(); }); } }
+    if (S.ch === 1) for (let i = S.check + 1; i < 8; i++) if (Math.hypot(P.x - CHECKS[i][0], P.z - CHECKS[i][1]) < CHECKS[i][2] && i <= S.check + 2) { if (i === 5 && !S.met.officer) continue; S.check = i; goal(goalNow()); save(); if (i === 7 && !S.met.seven) { S.met.seven = 1; say([]); filmed(X.SEVEN, () => { goal(goalNow()); save(); }); } }
     if (area === 'out') { if (!S.met.vista && P.z < 63.9 && P.z > 58.9 && P.x > 33) vista(); if (P.z > 93 && P.x > 24.9 && P.x < 41 && S.check < 2) goal(X.GOAL[P.z > 94.9 ? 'tow' : 'tank']); else if (P.x > 29 && P.x < 35 && P.z > 87 && S.check < 2) goal(X.GOAL.tank); else if (P.x > 41.9 && P.z > 74 && P.z < 80) goal(X.GOAL.cart); }
-    if (S.mode === 'play' && !S.busy) for (const n of X.NARRATION) if (!S.heard[n.id]) { const [a, b, c, d] = n.zone; if (P.x >= a && P.x < c + .01 && P.z >= b && P.z < d + .01) { if (hold > .6) break; S.heard[n.id] = 1; say(n.lines); break; } }
+    if (S.mode === 'play' && !S.busy) for (const n of S.ch > 1 ? two.story.NARRATION : X.NARRATION) if (!S.heard[n.id]) { const [a, b, c, d] = n.zone; if (P.x >= a && P.x < c + .01 && P.z >= b && P.z < d + .01) { if (hold > .6) break; S.heard[n.id] = 1; say(n.lines); break; } }
     findNear();
   }
+  if (S.mode === 'play' && S.ch > 1 && !play) findNear();
   if (reel && S.mode === 'reel') { const w = reel.s.walk; if (w) { P.x += w[0] * dt; P.z += w[1] * dt; P.y = surface(P.x, P.z); P.face = Math.atan2(w[0], w[1]); speed = .62; } reeling(dt); }
+  if (S.mode === 'read') two.reading(dt);
   if (S.mode === 'dead') dying(dt); else if (S.dead) { S.dead = 0; $('black').style.opacity = 0; }
   balance(dt);
-  if (S.mode === 'title') looking(dt); writing(dt); shaking(dt); if (exit) leaving(dt); if (eyes) gazing(dt); if (still) backdropping(dt); if (shot && (shot.wait -= dt) <= 0) { if (audio.reading()) shot.wait = .25; else shotLine(); }
+  if (S.mode === 'title') looking(dt); { const f = S.mode === 'read' && !!lens && !!set?.stage; if (f !== framed) { framed = f; document.body.classList.toggle('oil', f || S.mode === 'reel' || S.mode === 'end' && !!S.oil); } } writing(dt); shaking(dt); if (exit) leaving(dt); if (eyes) gazing(dt); if (still) backdropping(dt); if (shot && (shot.wait -= dt) <= 0) { if (audio.reading()) shot.wait = .25; else shotLine(); }
   S.dock += ((S.dockOn ? 0 : -2) - S.dock) * Math.min(1, dt * 1.1); if (S.dockOn && S.dock > -.01) S.dock = 0;
   moveCrates(dt); if ((S.mode === 'play' || S.mode === 'gaze') && hold > 0 && (hold -= dt) <= 0) { if (audio.reading()) hold = .25; else nextLine(); }
-  if (T && T.chars < T.text.length && (T.rest = (T.rest || 0) - dt) <= 0) { const was = T.chars | 0; T.chars = Math.min(T.text.length, T.chars + dt * T.rate); for (const [, b] of T.hard) if (was < b && T.chars >= b) { T.chars = b; T.rest = b < T.text.length ? .42 : 0; } shown(); } if (T) faces(dt);
+  if (T && T.chars < T.text.length && (T.rest = (T.rest || 0) - dt) <= 0) { const was = T.chars | 0; T.chars = Math.min(T.text.length, T.chars + dt * T.rate); for (const [, b] of T.hard) if (was < b && T.chars >= b) { T.chars = b; T.rest = b < T.text.length ? .42 : 0; } for (let i = was; i < (T.chars | 0); i++) { const c = BREATH[T.text[i]]; if (c && /[ ”’]/.test(T.text[i + 1] || '')) { T.chars = i + 1; T.rest = Math.max(T.rest, c); break; } } shown(); audio.murmur.follow(T.chars); } if (T?.hold > 0 && (T.hold -= dt) <= 0) { T.hold = 0; advance(); } if (T) faces(dt);
   S.flash = Math.max(0, (S.flash || 0) - dt * 1.4); $('flash').style.opacity = S.flash;
   view.arm.rotation.y += (S.arm * Math.PI / 2 - view.arm.rotation.y) * Math.min(1, dt * 3);
   // body
-  P.moving += (speed - P.moving) * Math.min(1, dt * 10); P.walk += dt * 9.4 * Math.max(speed, P.moving * .4); const now = performance.now() / 1000, hid = S.hide >= 0 && !P.glide ? 1 : 0; P.crouch = (P.crouch || 0) + (hid - (P.crouch || 0)) * Math.min(1, dt * 9);
+  P.moving += (speed - P.moving) * Math.min(1, dt * 10); P.walk += dt * 9.4 * Math.max(speed, P.moving * .4); const now = performance.now() / 1000, hid = S.hide >= 0 && !P.glide || two.low?.() ? 1 : 0; P.crouch = (P.crouch || 0) + (hid - (P.crouch || 0)) * Math.min(1, dt * 9);
   hero.visible = S.mode !== 'title' && !set?.hide; hero.position.x = P.x; hero.position.z = P.z; hero.position.y += (P.y - hero.position.y) * Math.min(1, dt * 14);
   let turn = P.face - hero.rotation.y; turn = Math.atan2(Math.sin(turn), Math.cos(turn)); hero.rotation.y += turn * Math.min(1, dt * 16);
   if (near && near.x !== undefined && P.moving < .2) { let a = Math.atan2(near.x - P.x, near.z - P.z) - P.face; a = Math.atan2(Math.sin(a), Math.cos(a)); P.want = Math.abs(a) < 1.7 ? Math.max(-1, Math.min(1, a)) : 0; } else P.want = P.moving > .2 ? 0 : hid ? Math.sin(now * .9) * .9 : Math.sin(now * .37) * Math.max(0, Math.sin(now * .61)) * .8;
   const beat = Math.floor(P.walk / Math.PI); if (beat !== P.beat) { if (P.beat !== undefined && P.moving > .3 && speed > .2 && (S.mode === 'play' || S.mode === 'scene')) { const f = P.z > 200 && mole.raftAt(P.x, P.z), c = cell(P.x | 0, P.z | 0); fx.step(f ? (f.k === 'car' ? 'tin' : 'wood') : crateAt(P.x | 0, P.z | 0) || roomOf(P.x, P.z) === 'keeper' ? 'wood' : roomOf(P.x, P.z) === 'gallery' ? 'metal' : c.t, !f && waterAt(P.x | 0, P.z | 0) > P.y + .03 || c.t === 'road', .8 * Math.min(1, P.moving + .2)); } P.beat = beat; }
-  { const L = LIGHTS[view.area()]; fx.update(dt, { area: S.mode === 'title' ? 'out' : wasOut ? 'gallery' : view.area(), room: wasOut ? 'gallery' : roomOf(P.x, P.z), x: S.mode === 'title' || shot ? cam.x : P.x, z: S.mode === 'title' || shot ? cam.z : P.z, well: S.well, filling: S.wellOn && S.well < 5.58 && S.wellT > 1, radioOff: S.done.radio, tvOff: S.done.tv, stopped: S.epi > 0 && S.epi < 6, hush: S.mode === 'menu' || S.mode === 'dead' || S.mode === 'end', beam: L && S.mode === 'play' ? (L.beams > 1 ? ((S.sweep - Math.atan2(P.z - L.z, P.x - L.x)) * 2) / 2 % Math.PI : S.sweep - Math.atan2(P.z - L.z, P.x - L.x)) : undefined }); }
-  P.look = (P.look || 0) + (P.want - (P.look || 0)) * Math.min(1, dt * 5); gait(hero, P.walk, P.moving, now, P.look, P.pushing, P.crouch); swing(dt, now);
+  { const L = LIGHTS[view.area()]; fx.update(dt, { area: S.mode === 'title' ? 'out' : wasOut ? 'gallery' : view.area(), room: wasOut ? 'gallery' : roomOf(P.x, P.z), x: S.mode === 'title' || shot ? cam.x : P.x, z: S.mode === 'title' || shot ? cam.z : P.z, well: S.well, filling: S.wellOn && S.well < 5.58 && S.wellT > 1, radioOff: S.done.radio, tvOff: S.done.tv, stopped: S.epi > 0 && S.epi < 6, leaks: S.ch > 1 && S.mode === 'play' ? two.C.leaks || 0 : 0, hush: S.mode === 'menu' || S.mode === 'dead' || S.mode === 'end', beam: L && S.mode === 'play' ? (L.beams > 1 ? ((S.sweep - Math.atan2(P.z - L.z, P.x - L.x)) * 2) / 2 % Math.PI : S.sweep - Math.atan2(P.z - L.z, P.x - L.x)) : undefined }); }
+  P.look = (P.look || 0) + (P.want - (P.look || 0)) * Math.min(1, dt * 5); gait(hero, P.walk, P.moving, now, P.look, P.pushing, P.crouch); swing(dt, now); two.frame(dt, now);
   if (view.area() === 'out') { cast.forEach((c, i) => { if (c.gone) { c.g.visible = false; return; } if (c.go) { const [x, z] = c.go[0], dx = x - c.x, dz = z - c.z, L = Math.hypot(dx, dz), v = Math.min(L, dt * 1.15); solid.delete(key(14.7, 95.4)); if (L < .06) { c.go.shift(); if (!c.go.length) { c.go = null; c.gone = 1; fx.play('door', -.3, .8); } } else { c.x += dx / L * v; c.z += dz / L * v; c.ph += v * Math.PI / .57; let a = Math.atan2(dx, dz) - c.g.rotation.y; a = Math.atan2(Math.sin(a), Math.cos(a)); c.g.rotation.y += a * Math.min(1, dt * 6); c.g.position.set(c.x, 3, c.z); gait(c.g, c.ph, .55, now, 0, 0, 0); } c.g.visible = !set?.alone; return; } const d = Math.hypot(P.x - c.x, P.z - c.z); if (!(c.g.visible = d < 16 && !set?.alone)) return; let a = Math.atan2(P.x - c.x, P.z - c.z) - c.r; a = Math.atan2(Math.sin(a), Math.cos(a)); const w = d < 4 && Math.abs(a) < 1.9 ? Math.max(-1.1, Math.min(1.1, a)) : Math.sin(now * .4 + i * 2) * .5; c.look += (w - c.look) * Math.min(1, dt * 3.5); gait(c.g, 0, 0, now + i * 1.7, c.look, 0, 0); });
     for (const w of walkers) stroll(w, dt, now); } else { cast.forEach(c => { c.g.visible = false; }); walkers.forEach(w => { w.g.visible = false; }); }
   if (view.area() === 'lamp') { hatch(dt); const g = view.thomas; if (!exit) gait(g, 0, 0, now + 4, Math.sin(now * .3) * .35, 0, 0); g.arms[0].rotation.x = -.1; }
   view.valve.wheel.rotation.y += ((S.wellOn ? 9 : 0) - view.valve.wheel.rotation.y) * Math.min(1, dt * .9);
   view.wheel.rotation.y += ((S.dockOn ? 5 : 0) - view.wheel.rotation.y) * Math.min(1, dt * 1.5);
-  if (S.mode === 'title') want.copy(cam); else if (still || set?.stage) want.copy(cam); else if (shot) want.set(...shot.cam); else if (exit) want.set(34.9, 16, 190.2); else { const up = S.mode === 'talk' ? (innerHeight > innerWidth ? -1.6 : -.6) : areaAt(P.x, P.z) === 'lamp' ? (onDeck() ? .2 : 1.2) : view.area() === 'mole' && P.z < 214 && P.x < 26 ? 2.6 : .5; want.set(P.x - up, P.y, P.z - up); if (view.area() === 'gallery') want.set(52.5 + (P.x - 53.5) * .5, 16, 334.5 + (P.z - 331.5) * .5); }
+  if (S.mode === 'title') want.copy(cam); else if (still || set?.stage || S.mode === 'read') want.copy(cam); else if (shot) want.set(...shot.cam); else if (exit) want.set(34.9, 16, 190.2); else { const up = S.mode === 'talk' ? (innerHeight > innerWidth ? -1.6 : -.6) : areaAt(P.x, P.z) === 'lamp' ? (onDeck() ? .2 : 1.2) : view.area() === 'gold' ? 2.9 : view.area() === 'mole' && P.z < 214 && P.x < 26 ? 2.6 : .5; want.set(P.x - up, P.y, P.z - up); if (view.area() === 'gallery') want.set(52.5 + (P.x - 53.5) * .5, 16, 334.5 + (P.z - 331.5) * .5); }
   const k = Math.min(1, dt * (shot ? 1.1 : 5)); cam.x += (want.x - cam.x) * k; cam.z += (want.z - cam.z) * k; cam.y += (want.y - cam.y) * Math.min(1, dt * (shot ? 1.1 : 4));
 }
 // ---------- how bodies move. Each foot is planted and stays planted while the body passes over it.
@@ -414,17 +443,18 @@ function gait(g, ph, mv, t, look, pushing, crouch) {
   for (const i of [0, 1]) { const [f, h] = foot(ph + i * Math.PI); leg(g, i, f + (i ? .05 : -.04) * (1 - mv) + crouch * .3 - pushing * .16 * (i ? 1 : -.4), h, hip); }
   const s = Math.cos(ph) * mv; g.body.position.y = hip - 1; g.body.position.x = shift * .03 + Math.sin(ph) * .016 * mv; g.body.rotation.set(pushing ? .34 : mv * .05 - crouch * .1, -s * .13, shift * .028 - Math.sin(ph) * .02 * mv); g.body.scale.y = 1 + br * .009 * (1 - mv);
   g.head.rotation.set(crouch * -.06 + br * .012 - (pushing ? .2 : 0), look + s * .13, 0);
-  const w = Math.min(1, mv * 2), H = HOLD[k] || HOLD.officer, free = k === 'woman' || k === 'soldier' ? w : 0; // people walk with their arms down
+  const w = Math.min(1, mv * 2), R0 = resting(g, t), H = R0 || HOLD[k] || HOLD.officer, free = R0 || k === 'woman' || k === 'soldier' ? w : 0; // people walk with their arms down
   const arm = (i, a, e, y = 0) => { g.arms[i].rotation.set(a, y, (i ? 1 : -1) * -.045); g.elbows[i].rotation.x = e; };
   if (pushing) { arm(0, -1.15, -.5); arm(1, -1.15, -.5); }
   else if (k === 'priest') { arm(0, -s * .55 - crouch * .3, -.18 - Math.max(0, -s) * .5 - crouch * .9); arm(1, -.12 + s * .16 - crouch * .1, -.75 + s * .08); }
   else for (const i of [0, 1]) { const sw = (i ? 1 : -1) * s * .5; arm(i, H[i * 3] * (1 - free) + (k === 'man' && i ? 0 : sw) + br * .012, H[i * 3 + 1] * (1 - free) - .2 * free - Math.max(0, sw) * .3, H[i * 3 + 2] * (1 - free)); }
-  g.tails.forEach((q, i) => { const lf = i ? foot(ph + Math.PI)[0] : foot(ph)[0]; q.position.y = .98 + hip - 1; q.rotation.x = Math.max(-.12, -lf * .7) + mv * .14 - crouch * .5 + Math.sin(t * 2.1 + i) * .025; });
+  g.tails.forEach((q, i) => { const lf = i ? foot(ph + Math.PI)[0] : foot(ph)[0]; q.position.y = .98 + hip - 1; q.rotation.x = Math.max(-.12, -lf * .7) + mv * .14 - crouch * .5 + Math.sin(t * 2.1 + i) * .025; }); if (g.scarfBits && g !== hero) trail(g, mv, t);
 }
+const trail = (g, mv, t) => { const bent = Math.max(0, g.body.rotation.x - .06); g.scarfBits.forEach((q, i) => { q.rotation.x = (i ? 0 : -Math.min(bent, .1 + mv * .6)) + .14 + mv * (i ? .16 : .75) + Math.sin(t * 3.8 - i * 1.1) * (.07 + mv * .16); q.rotation.z = Math.sin(t * 2.9 - i * .9) * .08; }); }; // the scarf
 const lag = { a: 0, v: 0, y: 0 };
 function swing(dt, t) { // the lantern hangs, and is late for everything
   const drive = Math.sin(P.walk) * .3 * P.moving; dt = Math.min(dt, .03); lag.v += ((drive - lag.a) * 46 - lag.v * 5) * dt; lag.a += lag.v * dt; const e = hero.elbows[1].rotation.x + hero.arms[1].rotation.x; hero.lamp.rotation.x = -e + lag.a; hero.lamp.rotation.z = lag.a * .4 + Math.sin(t * 1.3) * .03;
-  hero.scarfBits.forEach((q, i) => { q.rotation.x = .14 + P.moving * (i ? .16 : .75) + Math.sin(t * 3.8 - i * 1.1) * (.07 + P.moving * .16); q.rotation.z = Math.sin(t * 2.9 - i * .9) * .08; });
+  trail(hero, P.moving, t);
 }
 function stroll(w, dt, t) {
   const d = Math.hypot(P.x - w.x, P.z - w.z), g = w.g; if (!(g.visible = d < 17 && !set?.alone)) return; const [tx, tz] = w.to ? w.b : w.a, dx = tx - w.x, dz = tz - w.z, L = Math.hypot(dx, dz); let go = 0, face = w.face;
@@ -433,7 +463,19 @@ function stroll(w, dt, t) {
 }
 const dry = [...cast, ...walkers].map(c => c.g);
 const eye = new Vector3(); let lens = null, set = null;
-const draw = dt => { quake = Math.max(0, quake - dt * .7); eye.copy(cam); if (quake > 0) { const n = performance.now() / 30; eye.x += Math.sin(n) * quake * .5; eye.y += Math.sin(n * 1.7) * quake * .4; } view.frame(dt, { cine: lens, set, focus: eye, wave: S.wave, thunder: () => setTimeout(() => audio.thunder(), 900), player: hero.position, lamp: hero.lamp, sea: S.sea, dock: S.dock, well: S.well, sweep: S.sweep, room: S.mode === 'title' || shot && shot.cam && S.mode === 'scene' && P.z < 118 ? 'out' : roomOf(P.x, P.z), dry, surge: S.surge, fade: S.fade }); };
+const draw = dt => { quake = Math.max(0, quake - dt * .7); eye.copy(cam); if (quake > 0) { const n = performance.now() / 30; eye.x += Math.sin(n) * quake * .5; eye.y += Math.sin(n * 1.7) * quake * .4; } view.frame(dt, { cine: lens, set, focus: eye, keep: two.keep(), inner: two.inner(), beam: S.ch > 1 ? two.beam?.() : null, wave: S.wave, thunder: () => setTimeout(() => audio.thunder(), 900), player: hero.position, lamp: hero.lamp, sea: S.sea, dock: S.dock, well: S.well, sweep: S.sweep, room: S.room ? S.room : S.mode === 'title' || shot && shot.cam && S.mode === 'scene' && P.z < 118 ? 'out' : reel?.s && !reel.s.at && !reel.s.stage && reel.s.look ? roomOf(reel.s.look[0], reel.s.look[2]) : roomOf(P.x, P.z), dry: S.ch === 4 ? two.dry() : dry, surge: S.surge, fade: S.fade }); };
+kit.gait = gait; Object.assign(X.TALK, Y.TALK); Object.assign(X.NAMES, Y.NAMES);
+Object.assign(X.TALK, Z.TALK, V4.TALK, V5.TALK, V6.TALK, V7.TALK); Object.assign(X.NAMES, Z.NAMES, V4.NAMES, V5.NAMES, V6.NAMES, V7.NAMES);
+// The player's first name: whatever they typed when they began. It is kept on this device and goes nowhere
+const ME = 'gotf-fan-me', first = n => { const w = String(n).normalize('NFC').trim().split(/\s+/).filter(x => x.length > 1 && /^[\p{L}’'-]+$/u.test(x))[0] || '', t = w === w.toLowerCase() || w.length > 2 && w === w.toUpperCase() ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : w; return t.slice(0, 14); };
+let known = ''; const typed = v => { try { if (v === undefined) return localStorage.getItem(ME) || ''; v ? localStorage.setItem(ME, v) : localStorage.removeItem(ME); } catch { } known = v || ''; }; known = typed();
+// one button, in the middle of nothing
+function big(t, then) { const b = $('big'); b.textContent = t; b.hidden = false; b.onclick = ev => { ev.stopPropagation(); b.hidden = true; b.onclick = null; then(); }; }
+// two buttons and not much time. then(0) or then(1); if he does nothing, whatever's happening goes on happening, and that's 1 as well
+let pairT = 0; function pair(a, b, s, then) { const g = $('pair'); clearTimeout(pairT); g.hidden = true; g.replaceChildren(); if (!a) return; const done = v => { clearTimeout(pairT); g.hidden = true; g.replaceChildren(); then(v); }; [a, b].forEach((t, i) => { const e = document.createElement('button'); e.textContent = t; e.onclick = ev => { ev.stopPropagation(); done(i); }; g.append(e); }); const bar = document.createElement('i'); bar.style.animationDuration = s + 's'; g.append(bar); g.hidden = false; pairT = setTimeout(() => done(1), s * 1000); }
+const give = { pair, who: () => known, S, P, view, audio, fx, hero, say, talk, filmed, gaze, scene, wait, quest, place, snap, save, gait, input, finish: () => finishCh(), shake: v => { quake = Math.max(quake, v); }, die, black: v => { $('black').style.opacity = v; if (S.mode === 'play') $('hud').hidden = v > .5; }, setSet: q => { set = q; }, setLens: q => { if (!q) { lens = null; return; } if (q.p) { lens = q; if (q.cam) cam.set(...q.cam); return; } const s = Math.sin(q.a), c = Math.cos(q.a), [x, , z] = ORIGIN, w = set.wall; lens = { p: [x + s * 1.3, 1.6 + q.h, z + c * 1.3], t: [x + s * 5.4, 1.78 + q.h, z + c * 5.4], fov: innerWidth > innerHeight ? 46 : 60 }; set.key = [x + s * 3.4 - c * .5, 1.2 + q.h, z + c * 3.4 + s * .5, 8.5 * w.dim, 7, 0xffcf96]; cam.set(x, 1 + q.h, z); },
+  writeWall: (t, wall, size, label = 'Stop reading') => { const n = $('narr'), on = t !== null; $('goal').hidden = $('menuB').hidden = on; queue = []; hold = 0; after = null; S.busy = false; n.style.fontSize = ''; n.classList.toggle('wall', !!wall); if (!t) { n.classList.remove('on'); ink = null; } else { if (size < 1) n.style.fontSize = 28 * size + 'px'; write(n, t); n.classList.add('on'); } $('act').hidden = !on || !label; $('act').textContent = label; } };
+const CH = { 2: chapter2(give), 3: chapter3(give), 4: chapter4({ ...give, hud: v => { $('hud').hidden = !v; } }), 5: chapter5({ ...give, hud: v => { $('hud').hidden = !v; }, skipper: v => { $('skip').hidden = !v; } }), 6: chapter6({ ...give, hud: v => { $('hud').hidden = !v; } }), 7: chapter7({ ...give, ask: big, hud: v => { $('hud').hidden = !v; } }) }; two = CH[2]; const readOn = () => { if (!written()) settleInk(ink.t.length); else two.follow(); };
 let last = 0, slow = 0, q = 1, raf;
 function loop(t) { raf = requestAnimationFrame(loop); const dt = Math.min(.05, (t - last) / 1000 || .016); last = t; step(dt); draw(dt); if (S.mode === 'play') { slow = slow * .97 + (dt > .034 ? .03 : 0); if (slow > .6 && q > .55) { q -= .2; slow = 0; view.size(q); draw(0); } } }
 
@@ -441,27 +483,36 @@ function loop(t) { raf = requestAnimationFrame(loop); const dt = Math.min(.05, (
 // The title: the town as it is seen from the light, turning slowly, for as long as nobody touches anything
 const VIEW = [0, 11.35, -1.7], at0 = VIEW.map((v, i) => v + ORIGIN[i]); let gaze0 = 0;
 function looking(dt) { gaze0 += dt; const tall = innerHeight > innerWidth, a = Math.PI + Math.sin(gaze0 * .055) * (tall ? .5 : .26), b = (tall ? -.17 : -.05) + Math.sin(gaze0 * .21) * .012, y = at0[1] + Math.sin(gaze0 * .5) * .03; S.sea = .3 + Math.sin(gaze0 * .7) * .05; set.t = gaze0; lens = { p: [at0[0], y, at0[2]], t: [at0[0] + Math.sin(a) * Math.cos(b) * 9, y + Math.sin(b) * 9, at0[2] + Math.cos(a) * Math.cos(b) * 9], fov: tall ? 66 : 50 }; }
-function home() { S.mode = 'title'; view.setArea('@lookout'); set = { hide: 1, stage: 'lookout', t: gaze0 }; cam.set(at0[0], 1, at0[2] - 24); S.fade = 0; looking(0); const d = load(); $('cont').hidden = !d; $('new').className = d ? '' : 'main'; $('where').textContent = d ? place0(d) : ''; $('title').classList.remove('off'); $('title').hidden = false; $('hud').hidden = true; }
+function home() { S.oil = 0; S.mode = 'title'; document.body.classList.remove('oil'); view.setArea('@lookout'); set = { hide: 1, stage: 'lookout', t: gaze0 }; cam.set(at0[0], 1, at0[2] - 24); S.fade = 0; looking(0); const d = load(); $('cont').hidden = !d; $('new').className = d ? '' : 'main'; $('where').textContent = d ? place0(d) : ''; { const f = finished(); $('sub').textContent = TITLES[d ? d.ch || 1 : f.six && !f.seven ? 7 : f.five && !f.six ? 6 : f.four && !f.five ? 5 : f.three && !f.four ? 4 : f.two && !f.three ? 3 : f.one && !f.two ? 2 : 1]; } $('title').classList.remove('off'); $('title').hidden = false; $('hud').hidden = true; }
 // The parts of the chapter. Finishing it opens them all; while ADMIN is on they are always open
 const FIN = 'gotf-fan-done', finished = () => { try { return JSON.parse(localStorage.getItem(FIN)) || {}; } catch { return {}; } };
 const PARTS = [['church', 'The church', 0], ['town', 'The town', 1], ['harbour', 'The harbour', 3], ['breakwater', 'The breakwater', 8], ['tower', 'The lighthouse', FOOT], ['lamp', 'Thomas', LAMP]];
-const place0 = d => PARTS.reduce((n, p) => (d.check | 0) >= p[2] ? p[1] : n, '');
+const TITLES = { 1: 'Chapter one: Thomas', 2: 'Chapter two: Jacob', 3: 'Chapter three: Bartholomew', 4: 'Chapter four: Simon', 5: 'Chapter five: Matthew', 6: 'Chapter six: John', 7: 'Chapter seven: Everybody' }, PARTS3 = [['lane', 'The road down', 0], ['fords', 'The river', 2], ['village', 'The village', 5], ['gold', 'The church', 6]], PARTS7 = [['ark', 'Monday', 0], ['crane', 'Tuesday', 1], ['evenings', 'Wednesday', 2], ['tent', 'The last tent', 3], ['wire', 'Thursday', 4], ['friday', 'Friday', 5], ['said', 'What he said', 6], ['door', 'The door', 7], ['rain', 'Bartholomew', 7.5]], PARTS6 = [['block', 'The block', 0], ['hatch', 'The hatch', 2], ['chain', 'Five on a chain', 3], ['supper', 'Supper', 4], ['told', 'As he told it', 5], ['plank', 'The first day', 7], ['was', 'As it was', 8]], PARTS5 = [['wing', 'Day one', 0], ['harbourst', 'Harbour Street', 1], ['day2', 'Day two', 3], ['house', 'Her things', 4], ['day3', 'Day three', 6], ['shop', 'Do the shop', 7], ['day4', 'Day four', 9]], PARTS4 = [['hall', 'The long hall', 0], ['library', 'The library', 2], ['lift', 'The lift shaft', 3], ['lab', 'The science floor', 4], ['uflats', 'The student flats', 6], ['landing', 'The last landing', 7], ['roof', 'The roof', 8], ['simon', 'Simon', 10]];
+const PARTS2 = [['streets', 'The empty streets', 0], ['underpass', 'The underpass', 1], ['round', 'Round by the school', 1.5], ['flats', 'The flats', 2], ['wall', 'The wall', 4], ['jacob', 'Jacob', 5]];
+const place0 = d => d.ch > 1 ? ({ 2: PARTS2, 3: PARTS3, 4: PARTS4, 5: PARTS5, 6: PARTS6, 7: PARTS7 }[d.ch]).reduce((n, p) => (d.check | 0) >= p[2] ? p[1] : n, '') : PARTS.reduce((n, p) => (d.check | 0) >= p[2] ? p[1] : n, '');
 const START = { church: () => PLACES[0][1][0][1], town: () => ({ check: 1 }), harbour: () => ({ check: 3, at: [44.5, 64.6] }), breakwater: () => ({ check: 8, mole: 0 }), tower: () => ({ check: FOOT }), lamp: () => ({ check: LAMP }) };
 function chapters() {
-  const open = ADMIN || finished().one, list = $('list'), el = (t, x) => { const e = document.createElement(t); e.textContent = x; return e; }, box = document.createElement('div'); box.className = 'parts';
-  for (const [id, name] of PARTS) { const b = document.createElement('button'), im = new Image(); im.src = `img/parts/${id}.png`; im.alt = ''; b.append(im, el('span', name)); b.disabled = !open; b.onclick = () => { $('chapters').hidden = true; S.met = {}; jump(START[id]()); }; box.append(b); }
-  list.replaceChildren(el('h3', 'Chapter one: Thomas'), el('p', open ? 'Start from any part.' : 'Finish the chapter once to open its parts.'), box, el('h3', 'Chapter two'), el('p', 'Not made yet.')); $('title').classList.add('off'); $('chapters').hidden = false; $('chapters').scrollTop = 0;
+  const f = finished(), list = $('list'), el = (t, x) => { const e = document.createElement(t); e.textContent = x; return e; }, grid = (parts, open, go) => { const box = document.createElement('div'); box.className = 'parts'; for (const [id, name, at] of parts) { const b = document.createElement('button'), im = new Image(); im.src = `img/parts/${id}.png`; im.alt = ''; b.append(im, el('span', name)); b.disabled = !open(at); b.onclick = () => { $('chapters').hidden = true; S.met = {}; go(id, at); }; box.append(b); } return box; };
+  const one = ADMIN || f.one, two2 = ADMIN || f.two, say2 = two2 ? 'Start from any part.' : one ? 'Finish the chapter once to open the rest of its parts.' : 'Finish chapter one first.';
+  list.replaceChildren(el('h3', 'Chapter one: Thomas'), el('p', one ? 'Start from any part.' : 'Finish the chapter once to open its parts.'), grid(PARTS, () => one, id => jump(START[id]())), el('h3', 'Chapter two: Jacob'), el('p', say2), grid(PARTS2, at => two2 || one && !at, (id, at) => jump({ two: at })), el('h3', TITLES[3]), el('p', ADMIN || f.three ? 'Start from any part.' : two2 ? 'Finish the chapter once to open the rest of its parts.' : 'Finish chapter two first.'), grid(PARTS3, at => ADMIN || f.three || two2 && !at, (id, at) => jump({ two: at, ch: 3 })), el('h3', TITLES[4]), el('p', ADMIN || f.four ? 'Start from any part.' : ADMIN || f.three ? 'Finish the chapter once to open the rest of its parts.' : 'Finish chapter three first.'), grid(PARTS4, at => ADMIN || f.four || f.three && !at, (id, at) => jump({ two: at, ch: 4 })), el('h3', TITLES[5]), el('p', ADMIN || f.five ? 'Start from any part.' : f.four ? 'Finish the chapter once to open the rest of its parts.' : 'Finish chapter four first.'), grid(PARTS5, at => ADMIN || f.five || f.four && !at, (id, at) => jump({ two: at, ch: 5 })), el('h3', TITLES[6]), el('p', ADMIN || f.six ? 'Start from any part.' : f.five ? 'Finish the chapter once to open the rest of its parts.' : 'Finish chapter five first.'), grid(PARTS6, at => ADMIN || f.six || f.five && !at, (id, at) => jump({ two: at, ch: 6 })), el('h3', TITLES[7]), el('p', ADMIN || f.seven ? 'Start from any part.' : f.six ? 'Finish the chapter once to open the rest of its parts.' : 'Finish chapter six first.'), grid(PARTS7, at => ADMIN || f.seven || f.six && !at, (id, at) => jump(at === 7.5 ? LASTLY(7) : { two: at, ch: 7 }))); $('title').classList.add('off'); $('chapters').hidden = false; $('chapters').scrollTop = 0;
 }
 function goHome() { tidy(); audio.cut(); audio.place('gallery'); home(); }
 function begin(d) {
-  audio.start(); audio.beds(); $('title').hidden = true; lens = set = null; S.sea = 0; if (d) { restore(d); $('hud').hidden = false; S.mode = 'play'; audio.place(view.area()); snap(); return; }
+  audio.start(); audio.beds(); $('title').hidden = true; lens = set = null; S.sea = 0; if (d) { S.mode = 'play'; restore(d); $('hud').hidden = false; if (S.mode !== 'scene') S.mode = 'play'; audio.place(view.area()); snap(); if (d.ch > 1) two.after(); return; }
   view.setArea('church'); place(CHECKS[0], 1.57); setArm(); snap(); S.fade = 0; audio.place('church'); filmed(X.INTRO, () => { S.fade = 0; knock = 1.2; quest(); save(); });
 }
-$('cont').onclick = () => begin(load()); $('new').onclick = () => { try { localStorage.removeItem(KEY); } catch { } tidy(); jump(START.church()); }; $('pick').onclick = chapters; $('more1').onclick = () => { goHome(); chapters(); }; $('about').onclick = () => { $('title').classList.add('off'); $('info').hidden = false; }; document.querySelectorAll('.sheet .back').forEach(b => { b.onclick = () => { b.parentElement.hidden = true; $('title').classList.remove('off'); }; });
+$('cont').onclick = () => begin(load()); const fresh = () => { try { localStorage.removeItem(KEY); for (const n in KEYS) localStorage.removeItem(KEYS[n]); } catch { } said.forget(); tidy(); jump(START.church()); };
+// New game asks for a first name
+let then = fresh; function askName(f = fresh) { then = f; $('title').classList.add('off'); $('begin').hidden = false; $('fname').value = typed(); }
+$('new').onclick = () => askName();
+$('begin').onsubmit = e => e.preventDefault(); $('fname').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('go').onclick(); } };
+$('go').onclick = () => { if ($('begin').hidden) return; $('fname').blur(); typed(first($('fname').value)); $('begin').hidden = true; $('title').classList.remove('off'); then(); };
+$('pick').onclick = chapters; $('more1').onclick = () => { goHome(); chapters(); }; $('about').onclick = () => { $('title').classList.add('off'); $('info').hidden = false; }; document.querySelectorAll('.sheet .back').forEach(b => { b.onclick = () => { b.parentElement.hidden = true; $('title').classList.remove('off'); }; });
 $('leave').onclick = () => { save(); goHome(); };
 $('menuB').onclick = () => { S.mode = 'menu'; $('reset').hidden = !puzzleHere(); $('menu').hidden = false; $('resume').focus(); }; $('resume').onclick = () => { $('menu').hidden = true; S.mode = 'play'; };
 $('reset').onclick = () => { resetPuzzle(); save(); $('resume').onclick(); };
-$('again').onclick = goHome; $('restart').onclick = () => { try { localStorage.removeItem(KEY); } catch { } location.reload(); };
+$('again').onclick = goHome; $('restart').onclick = () => { try { localStorage.removeItem(S.ch > 1 ? KEYS[S.ch] : KEY); } catch { } if (S.ch > 1) { S.met = {}; jump({ two: 0, ch: S.ch }); } else location.reload(); };
+{ const b = $('mumble'), say1 = () => { b.textContent = 'Voices: ' + (MUMBLE.on ? 'on' : 'off'); b.setAttribute('aria-pressed', MUMBLE.on); }; say1(); b.onclick = () => { MUMBLE.on = !MUMBLE.on; if (!MUMBLE.on) audio.murmur.stop(); try { localStorage.setItem('gotf-fan-mumble', MUMBLE.on ? 'on' : 'off'); } catch { } say1(); }; }
 $('sound').onclick = e => { const v = e.target.getAttribute('aria-pressed') !== 'true'; e.target.setAttribute('aria-pressed', v); e.target.textContent = 'Sound: ' + (v ? 'on' : 'off'); audio.setSound(v); };
 // ---------- after Thomas. The controls come back, and there is nobody to talk to.
 function shutBehind() { quake = .3; audio.rumble(); scene([{ cam: [27, 1, 206.5], pause: 2, lines: X.AFTER.shut }], () => { goal(goalNow()); save(); }); }
@@ -472,29 +523,57 @@ function shudder(v) { quake = v; audio.rumble(); fx.play(Math.random() < .5 ? 'g
 function going() { shudder(.5); wait(700, () => { quake = .6; }); say(X.AFTER.shake, () => { S.epi = 7; quaking = { t: 1.4, n: 0 }; }, true); }
 function shaking(dt) { if (S.epi !== 7 || S.mode !== 'play') return; if ((quaking.t -= dt) <= 0) { quaking.n++; shudder(Math.min(.95, .4 + quaking.n * .07)); quaking.t = Math.max(1.5, 2.4 - quaking.n * .1); } if (Math.hypot(P.x - TRAP[0], P.z - TRAP[1]) < .95) down(); }
 function down() { if (S.epi !== 7) return; S.epi = 8; quaking = null; S.mode = 'fade'; S.dark = 1; shudder(.7); audio.steps(false); wait(1300, () => { S.dark = 0; filmed(X.ENDING, finale, true); }); }
-function finale() { S.mode = 'end'; $('hud').hidden = true; $('talk').hidden = true; audio.cut(); try { localStorage.removeItem(KEY); localStorage.setItem(FIN, JSON.stringify({ ...finished(), one: 1 })); } catch { } wait(1700, () => { $('goal').hidden = false; $('end').hidden = false; }); }
+const ENDS = { 1: [$('endsub').textContent, $('endtext').firstChild.textContent], 2: [Y.END.sub, Y.END.text], 3: [Z.END.sub, Z.END.text], 4: [V4.END.sub, V4.END.text], 5: [V5.END.sub, V5.END.text], 6: [V6.END.sub, V6.END.text], 7: [V7.END.sub, V7.END.text] };
+function finishCh() { const n = S.ch; S.mode = 'end'; $('hud').hidden = $('talk').hidden = true; audio.cut(); try { localStorage.removeItem(KEYS[n]); localStorage.setItem(FIN, JSON.stringify({ ...finished(), one: 1, two: 1, ...(n > 2 ? { three: 1 } : {}), ...(n > 3 ? { four: 1 } : {}), ...(n > 4 ? { five: 1 } : {}), ...(n > 5 ? { six: 1 } : {}), ...(n > 6 ? { seven: 1 } : {}) })); } catch { } wait(2600, () => { card(n); }); }
+// the last picture of whichever ending it was, with the end of it written over the top
+function painted(id) { const s = SHOTS[id]; view.setArea(s.area); S.sea = s.sea[0]; set = { ...s.set, t: 0 }; lens = { ...s.a, up: innerHeight > innerWidth ? .24 : .1 }; cam.set(...s.look); S.dark = 0; $('hud').hidden = true; $('narr').classList.remove('on'); S.fade = 1; $('black').style.opacity = 0; document.body.classList.add('oil'); S.oil = 1; two.C.sway = 0; view.S.rotation.z = view.S.position.y = 0; $('endsub').textContent = V7.FIN[id]; $('endlast').textContent = V7.LAST[id]; $('endlast').hidden = false; }
+function card(n) { $('endlast').hidden = true; const fin = n === 7 && S.fin; $('end').classList.toggle('fin', !!fin); $('endh').textContent = fin ? 'The End' : 'Drowning Deacon Simulator'; $('endsub').textContent = ENDS[n][0]; $('endtext').firstChild.textContent = fin ? V7.END.short : ENDS[n][1]; $('onward').hidden = false; $('endhelp').hidden = n !== 4 && !(n === 7 && S.fin === 'p_under'); $('onward').textContent = TITLES[n + 1]; $('onward').onclick = () => jump({ two: 0, ch: n + 1 }); $('onward').className = n < 7 ? 'main' : ''; if (n === 7) { const met = { ...S.met, all7: 1 }; for (const k of ['path7', 'did_go', 'did_leave', 'did_open', 'tip_c', 'tip_h']) delete met[k]; $('onward').textContent = V7.BACK; $('onward').onclick = () => jump({ two: 7, ch: 7, met }); } $('again').className = n < 7 ? '' : 'main'; $('goal').hidden = false; if (fin) painted(fin); $('end').hidden = false; }
+function finale() { S.mode = 'end'; $('hud').hidden = true; $('talk').hidden = true; audio.cut(); try { localStorage.removeItem(KEY); localStorage.setItem(FIN, JSON.stringify({ ...finished(), one: 1 })); } catch { } wait(1700, () => card(1)); }
 // ---------- for checking things: go anywhere, in the state you would have been in had you walked there
 function tidy() { // drop whatever is going on, wherever it had got to
-  gen++; audio.hush(); audio.under(false); audio.whole(); queue = []; hold = 0; after = null; shot = T = near = reel = still = eyes = lens = set = null; document.body.classList.remove('scope'); $('menuB').hidden = false; $('talk').className = ''; $('choices').replaceChildren(); for (const id of ['title', 'menu', 'end', 'talk', 'cap', 'skip']) $(id).hidden = true; $('hud').hidden = $('goal').hidden = false; $('narr').classList.remove('on'); $('black').style.opacity = 0;
-  Object.assign(S, { mode: 'play', busy: false, dead: 0, died: null, dark: 0, fade: 0, flash: 0, surge: 0, sea: 0, wave: null, epi: 0, hide: -1 }); P.stun = 0; hero.rotation.z = 0; quake = 0; if (view.thomas) { view.thomas.visible = true; view.thomas.position.set(32.6, 16, 184.1); view.thomas.rotation.y = -2.4; } exit = null; S.hatch = false; view.hatch.rotation.y = 0; wasOut = false;
+  document.body.classList.remove('walls'); $('narr').className = ''; $('narr').style.fontSize = ''; fx.engine(0, 1);
+  gen++; $('big').hidden = true; pair(); audio.hush(); audio.under(false); audio.whole(); queue = []; hold = 0; after = null; shot = T = near = reel = still = eyes = lens = set = null; document.body.classList.remove('scope', 'oil'); S.fin = ''; S.oil = 0; $('menuB').hidden = false; $('talk').className = ''; $('choices').replaceChildren(); for (const id of ['title', 'menu', 'end', 'note',  'talk', 'cap', 'skip']) $(id).hidden = true; $('hud').hidden = $('goal').hidden = false; $('narr').classList.remove('on'); $('black').style.opacity = 0;
+  Object.assign(S, { room: '', mode: 'play', busy: false, dead: 0, died: null, dark: 0, fade: 0, flash: 0, surge: 0, sea: 0, wave: null, epi: 0, hide: -1 }); P.stun = 0; hero.rotation.z = 0; quake = 0; if (view.thomas) { view.thomas.visible = true; view.thomas.position.set(32.6, 16, 184.1); view.thomas.rotation.y = -2.4; } exit = null; S.hatch = false; view.hatch.rotation.y = 0; wasOut = false;
 }
 const ALL = Object.fromEntries(X.BEATS.map(b => [b.id, 1])), but = (...no) => { const d = { ...ALL }; no.forEach(k => delete d[k]); return d; }, HOME = crates.map(c => [c.home.x, c.home.z]), MOVED = HOME.map((h, i) => i ? h : [11, 125]);
-function jump({ check = 0, mole: stop = 0, done = check ? ALL : {}, met = {}, crates: at = check ? MOVED : HOME, at: spot, face, then }) {
+// which things have happened by the time you get to each part of chapter two
+const TWO = [{}, { cleaner: 1 }, { cleaner: 1, kids: 1, over: 1 }, { cleaner: 1, kids: 1, over: 1, pell: 1, nan: 1, rail: 1 }];
+const THREE = [{}, { farmer: 1 }, { farmer: 1, mum: 1 }, { farmer: 1, mum: 1, harold: 1 }, { farmer: 1, mum: 1, harold: 1, pc: 1, barth: 1 }];
+const FOUR4 = n => Object.assign({}, ...[{}, {}, { scarf: 1, case0: 1, case1: 1 }, UP4(6), {}, { chook: 1 }, { ward: 1, kkey: 1, kdoor: 1, code: 1 }, { book: 1 }, { josie: 1 }, { duffel: 1, ma: 1, okma: 1, daniel: 1, okdaniel: 1, walter: 1, suit: 1, oksuit: 1, priya: 1, okpriya: 1, nurse: 1, oknurse: 1, fiddle: 1, joan: 1 }].slice(0, n));
+const SEVEN = n => Object.assign({}, ...[{ mon7: 1, terry1: 1 }, { tue7: 1, kit1: 1 }, { posh1: 1, names7: 1, box7: 1, key1: 1 }, { news: 1, barth7: 1 }, { thu7: 1, guns1: 1, lamps7: 1, jacob7: 1 }, { matt8: 1 }, { coats: 1 }, {}].slice(0, n));
+const SIX = n => Object.assign({}, ...[{ wake6: 1, keys: 1 }, { dennis1: 1, tiny1: 1, lad: 1 }, { stores6: 1 }, { clip1: 1, arm6: 1 }, { soup1: 1, matt6: 1 }, {}, { silence: 1, friend: 1 }, { work1: 1, john2: 1 }, {}].slice(0, n));
+const FIVE = n => { const d1 = { pryce1: 1, old1: 1, lad1: 1, went: 1, cook1: 1, matt1: 1 }, L = { mary1: 1, mary2: 1, collar: 1 }, d2 = { count2: 1, pryce2: 1, lad2: 1, cook2: 1, matt2: 1 }, H = { bcoat: 1, bglasses: 1, btea: 1, bbook: 1, blist: 1, rang: 1, bell: 1, rcoat: 1, rbook: 1, rglasses: 1, rtea: 1, done2: 1 }, d3 = { pryce3: 1, bread3: 1, lad3: 1, matt3: 1 }, G = { sbread: 1, scandles: 1, stuna: 1, snice: 1, still: 1 }; return Object.assign({}, ...[d1, L, {}, d2, H, {}, d3, G, {}].slice(0, n)); };
+// chapter four asks first
+function note(d) { const N = V4.NOTE, box = $('note'), p = t => { const e = document.createElement('p'); e.textContent = t; return e; }, b = (t, c, f) => { const e = document.createElement('button'); e.textContent = t; e.className = c; e.onclick = () => { box.hidden = true; f(); }; return e; }, h = document.createElement('h2'), a = document.createElement('a'), help = p(N.help); h.textContent = N.title; a.href = 'https://findahelpline.com/'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'findahelpline.com'; help.append(a, '.'); box.replaceChildren(h, ...N.lines.map(p), help, b(N.go, 'main', () => jump2(d.two, d.met, null, 4)), b(N.no, 'back', () => { if ($('end').hidden) goHome(); })); box.hidden = false; box.scrollTop = 0; }
+function jump2(n, met = {}, then, ch = 2) { audio.start(); tidy(); restore({ ch, check: n, met: { ...(ch === 7 ? SEVEN(n) : ch === 6 ? SIX(n) : ch === 5 ? FIVE(n) : ch === 4 ? FOUR4(n) : ch === 3 ? THREE[Math.min(4, n)] : TWO[Math.min(3, n)]), ...met }, heard: {} }); audio.place(view.area()); audio.beds(); snap(); save(); if (then) then(); else if (n === 0) opening2(); else two.after(); }
+function opening2() { const s = two.story, on = () => { S.fade = 0; quest(); say(s.OFF); save(); }; if (two.joke) filmed(s.INTRO.slice(0, 2), () => two.joke(() => filmed(s.INTRO.slice(3), on))); else filmed(s.INTRO, on); }
+function jump(d) { if (d.two === 1.5) d = { two: 1, met: { kids: 1 }, then: () => two.afloat() }; if (d.ch === 4 && !d.two && !d.then && !d.sure) note(d); else if (d.two !== undefined) jump2(d.two, d.met, d.then, d.ch); else jump1(d); }
+function jump1({ check = 0, mole: stop = 0, done = check ? ALL : {}, met = {}, crates: at = check ? MOVED : HOME, at: spot, face, then }) {
   audio.start(); tidy(); const m = { qdoor: 1, qgoodbye: 1, qvoice: 1, qleave: 1 }; if (check > 1) m.qsea = 1; if (check > 3) m.vista = 1; if (check > 4) m.officer = m.qthomas = 1; if (check > 6) m.seven = 1; if (check > 9 && check !== ROCK || stop > 10) m.shut = 1; if (S.met.horn) m.horn = 1;
   restore({ check, mole: stop, done, met: { ...m, ...met }, heard: {}, dockOn: check > 6, arm: check > GEAR ? 1 : 0, handle: check > GEAR, crates: at }); if (spot) place(spot, face); knock = 1.2; audio.place(view.area()); snap(); save(); audio.beds(); then?.();
 }
 const lampRoom = (epi, at, face) => () => { S.epi = epi; view.thomas.visible = false; $('goal').hidden = true; place(at, face); snap(); };
-const PLACES = [
+// straight to the last night of chapter seven, with the path already decided if there is one
+const LASTLY = (n, p, bail) => ({ two: Math.floor(n), ch: 7, met: { all7: 1, ...(p ? { path7: p } : {}) }, then: () => { if (bail) two.skipTo(); } });
+const UP4 = n => Object.fromEntries(['lon', 'ldoor', 'lturn,lshut', 'lbrake,lmat,lhatch', 'lplank,lbig', 'lcar'].slice(0, n).join().split(',').map(k => [k, 1])), HELD = { photo: 1, map: 1, gloves: 1, keys: 1 }, PLACES = [
   ['The church', [['Opening film', { then: () => { S.fade = 0; filmed(X.INTRO, () => { S.fade = 0; knock = 1.2; quest(); save(); }); } }], ['The knock', {}], ['Crate and vestry', { done: { door: 1, candles: 1, pew: 1, box: 1 }, at: [11.5, 129.6], face: Math.PI }], ['Leaving', { done: but('altar', 'leave'), crates: MOVED, at: [14.5, 133.9], face: -1.57 }]]],
   ['The town', [['The square', { check: 1 }], ['The towpath', { check: 1, at: [27, 98] }], ['The carts', { check: 2 }], ['The cliff falls', { check: 3, at: [44.5, 64.6] }], ['The harbour', { check: 3, met: { vista: 1 }, at: [39.5, 55.5] }], ['The policeman', { check: 4 }], ['The gap', { check: 5 }], ['The dock', { check: 6 }], ['Seven waves film', { check: 7, met: { seven: 1 }, then: () => filmed(X.SEVEN, () => { goal(goalNow()); }) }], ['The gate', { check: 7, at: [12.5, 30.4], face: -1.57 }]]],
   ['The breakwater', ['The start', 'Broken stones', 'The ford', 'Riding the deck', 'The rooftops', 'The alley', 'The drowned street', 'Under the belfry', 'The long road', 'The boat', 'The last stretch', 'The door'].map((t, i) => [t, { check: i > 10 ? ROCK : i > 7 ? 9 : 8, mole: i, ...(i > 10 ? { at: STOPS[11] } : {}) }])],
   ['The lighthouse', [['The flooded foot', { check: FOOT }], ['The weights', { check: SHAFT }], ['The clockwork', { check: GEAR }], ['Keeper’s room', { check: KEEPER }], ['The light', { check: LENS }], ['Two lights', { check: SHADE }]]],
+  ['Chapter two: the walk', [['Opening film', { two: 0 }], ['The empty streets', { two: 0, then: () => { quest(); } }], ['The cleaner', { two: 1, met: { cleaner: 0 } }], ['The raft', { two: 1, then: () => { place([39.4, 378.4], 0); snap(); } }], ['Round by the school', { two: 1.5 }], ['The school', { two: 1, met: { kids: 1 }, then: () => two.afloat([47.3, 1462, 0]) }], ['The forty-one', { two: 1, met: { kids: 1, school: 1 }, then: () => two.afloat([47.5, 1468.4, 0]) }], ['Mr Pell', { two: 2 }], ['The third floor', { two: 2, then: () => { place([18.75, 412.4], Math.PI); snap(); } }], ['Down to Jacob', { two: 3 }]]],
+  ['Chapter two: the wall', [['First tide', { two: 4, met: { k: 1 } }], ['Second tide', { two: 4, met: { k: 2 } }], ['Third tide', { two: 4, met: { k: 3 } }], ['The hours, and after', { two: 5 }], ['The steps', { two: 5, then: () => { two.C.check = 5; two.steps(); } }], ['The end', { two: 6 }]]],
+  ['Chapter three', [['Opening film', { two: 0, ch: 3 }], ['The road down', { two: 0, ch: 3, then: () => quest() }], ['The river', { two: 1, ch: 3 }], ['After the woman', { two: 2, ch: 3 }], ['Somebody on the road', { two: 3, ch: 3 }], ['After the constable', { two: 4, ch: 3 }], ['The village', { two: 5, ch: 3 }], ['The church', { two: 6, ch: 3 }], ['After the candles', { two: 6, ch: 3, met: { gold: 1, gone: 1 } }], ['The walls', { two: 6, ch: 3, met: { gold: 1, gone: 1 }, then: () => two.read() }], ['Getting out', { two: 6, ch: 3, met: { gold: 1, read: 1 } }], ['Last film', { two: 6, ch: 3, met: { gold: 1, read: 1 }, then: () => filmed(Z.ENDING, () => two.bed(), true) }]]],
+  ['Chapter four', [['Opening film', { two: 0, ch: 4 }], ['The windows', { two: 0, ch: 4, then: () => quest() }], ['Four in a row', { two: 1, ch: 4 }], ['The library', { two: 2, ch: 4 }], ['The lift shaft', { two: 3, ch: 4 }], ['Second floor', { two: 3, ch: 4, met: UP4(1) }], ['Third floor', { two: 3, ch: 4, met: UP4(2) }], ['Fourth floor', { two: 3, ch: 4, met: UP4(3) }], ['Fifth floor', { two: 3, ch: 4, met: UP4(4) }], ['Sixth floor', { two: 3, ch: 4, met: UP4(5) }], ['The power', { two: 4, ch: 4 }], ['In time', { two: 5, ch: 4 }], ['The cable', { two: 5, ch: 4, then: () => { place([11.5, 1579.4], Math.PI); snap(); } }], ['The flats', { two: 6, ch: 4 }], ['The kitchen', { two: 6, ch: 4, met: { ward: 1, kkey: 1, kdoor: 1 }, then: () => { place([19.5, 1641.6], Math.PI); snap(); } }], ['The book', { two: 7, ch: 4 }], ['The window', { two: 7, ch: 4, met: { book: 1 }, then: () => { place([9.4, 851.6], -1.57); snap(); } }], ['Simon at the door', { two: 8, ch: 4, met: HELD }], ['The ring', { two: 9, ch: 4, met: HELD }], ['One left to find', { two: 9, ch: 4, met: { ...HELD, duffel: 1, ma: 1, okma: 1, daniel: 1, okdaniel: 1, walter: 1, okwalter: 1, priya: 1, okpriya: 1, nurse: 1, fiddle: 1, joan: 1, okjoan: 1 } }], ['With the nurse', { two: 9, ch: 4, met: { ...HELD, nurse: 1, oknurse: 1 } }], ['Simon', { two: 10, ch: 4 }], ['He takes your hand', { two: 10, ch: 4, then: () => filmed(V4.TAKE4, () => two.dark(), true) }], ['Last film', { two: 10, ch: 4, then: () => filmed(V4.ending({ okdaniel: 1 }), () => finishCh(), true) }]]],
+  ['Chapter five', [['Opening film', { two: 0, ch: 5 }], ['Day one', { two: 0, ch: 5, then: () => quest() }], ['The yard', { two: 0, ch: 5, met: { pryce1: 1, old1: 1 }, then: () => quest() }], ['The old man', { two: 0, ch: 5, met: { pryce1: 1, old1: 1, lad1: 1, went: 1 }, then: () => quest() }], ['Harbour Street', { two: 1, ch: 5 }], ['First evening', { two: 0, ch: 5, then: () => two.evening(2) }], ['First dream', { two: 2, ch: 5 }], ['Day two', { two: 3, ch: 5 }], ['The bread round', { two: 3, ch: 5, met: { count2: 1, pryce2: 1, cook2: 1 }, then: () => quest() }], ['Her things', { two: 4, ch: 5 }], ['Putting it back', { two: 4, ch: 5, met: { bcoat: 1, bglasses: 1, btea: 1, bbook: 1, blist: 1, rang: 1, bell: 1 } }], ['Second evening', { two: 3, ch: 5, then: () => two.evening(5) }], ['Second dream', { two: 5, ch: 5 }], ['Day three', { two: 6, ch: 5 }], ['The hall floods', { two: 6, ch: 5, met: { pryce3: 1 }, then: () => { place([13.4, 938.6], -1.6); snap(); quest(); } }], ['The shop', { two: 7, ch: 5 }], ['Third evening', { two: 6, ch: 5, then: () => two.evening(8) }], ['Third dream', { two: 8, ch: 5 }], ['Day four', { two: 9, ch: 5 }], ['Last film', { two: 9, ch: 5, met: { matt4: 1 }, then: () => filmed(V5.ENDING, () => finishCh(), true) }]]],
+  ['Chapter six', [['Opening film', { two: 0, ch: 6 }], ['The cell', { two: 0, ch: 6, then: () => quest() }], ['The block', { two: 1, ch: 6 }], ['Getting back', { two: 1, ch: 6, then: () => two.escape() }], ['The hatch', { two: 2, ch: 6, met: { lad: 1 } }], ['The hatch, without the lad', { two: 2, ch: 6, met: { lad: 0, late: 1 } }], ['Five on a chain', { two: 3, ch: 6 }], ['Supper', { two: 4, ch: 6 }], ['Supper, without the lad', { two: 4, ch: 6, met: { lad: 0 } }], ['As he told it', { two: 5, ch: 6 }], ['The silence', { two: 6, ch: 6 }], ['The first day', { two: 7, ch: 6 }], ['As it was', { two: 8, ch: 6 }], ['The question', { two: 9, ch: 6 }], ['The question, from Norman', { two: 9, ch: 6, met: { lad: 0 } }], ['Last film', { two: 9, ch: 6, then: () => filmed(V6.ENDING, () => finishCh(), true) }]]],
+  ['Chapter seven', [['Opening film', { two: 0, ch: 7 }], ['Monday', { two: 0, ch: 7, then: () => two.after() }], ['Tuesday', { two: 1, ch: 7 }], ['Tuesday, after helping Terry', { two: 1, ch: 7, met: { w_terry: 1 } }], ['Wednesday', { two: 2, ch: 7 }], ['Wednesday evening', { two: 3, ch: 7 }], ['Thursday', { two: 4, ch: 7 }], ['Friday', { two: 5, ch: 7 }], ['Go down to them', { two: 6, ch: 7 }], ['The door', { two: 7, ch: 7 }], ['The door, after helping everybody', { two: 7, ch: 7, met: { w_terry: 1, w_kit: 1, w_key: 1, w_guns: 1 } }], ['Bartholomew (what to do)', LASTLY(7)], ...[['Go and get him', 8], ['Leave him', 9], ['Keep it open', 10]].flatMap(([t, n]) => [[t + ': comforting', LASTLY(n, 'c')], [t + ': honest', LASTLY(n, 'h')]]), ['The pump', LASTLY(10, 'h', 1)]]],
   ['The top', [['The lamp room', { check: LAMP }], ['Talk to Thomas', { check: LAMP, at: [34.5, 187.2], then: () => talk('thomas', alone) }], ['After he goes', { check: LAMP, at: [34.5, 187.2], then: () => alone() }], ['The rail', { check: LAMP, then: lampRoom(3, [35.6, 194.9], 0) }], ['Winding the lamp', { check: LAMP, then: lampRoom(4, [36.5, 191.6], Math.PI) }], ['Last pictures', { check: LAMP, then: () => filmed(X.ENDING, finale, true) }]]],
 ];
 // stand somewhere the thing can be reached from
 function standBy(s) { for (let r = .5; r < (s.r || 1.5) * 1.1; r += .15) for (let a = 0; a < 6.28; a += .26) { const x = s.x + Math.cos(a) * r, z = s.z + Math.sin(a) * r; P.x = x; P.z = z; P.y = surface(x, z); if (!inRect(x, z) && canStand(x, z) && (!s.when || s.when())) { place([x, z], Math.atan2(s.x - x, s.z - z)); return true; } } return false; }
 const climb = (x, z) => standBy(SPOTS.find(s => s.x === x && s.z === z));
 function solve() { // finish the room you are in and stand at the way on
+  if (S.ch > 1) { tidy(); $('hud').hidden = false; S.sea = 0; two.solve(); return; }
   const r = roomOf(P.x, P.z), epi = S.epi, was = S.hide, sp = { ...P }; tidy(); S.fade = 1; P.carry = P.glide = null; const on = o => jump({ ...o, met: { horn: S.met.horn } });
   if (r !== 'lamp' && r !== 'gallery') { // already standing at the way on: take it
     if (r === 'lens' && was === 6) { travel(SHADE, X.TOWER.up5); return; } if (r === 'shade' && was === 4) { travel(LAMP, X.TOWER.up3); return; } if (r === 'church' && S.done.altar && P.x > 28.5) { travel(1, null); return; }
@@ -509,8 +588,8 @@ function solve() { // finish the room you are in and stand at the way on
   else { place([sp.x, sp.z], sp.face); if (epi === 0) { place([34.5, 187.2]); alone(); } else if (epi < 3) lampRoom(3, [35.6, 194.9], 0)(); else if (epi < 6) { view.setArea('lamp'); lampRoom(4, [36.5, 191.6], Math.PI)(); audio.place('lamp'); } }
   snap(); if (S.mode === 'play') quest(); if (r !== 'lamp' && r !== 'gallery') save();
 }
-if (ADMIN) admin({ places: PLACES, jump, solve, S, open: () => { const t = !$('title').hidden; return !t; }, close: () => { if (!$('menu').hidden) $('resume').onclick(); } });
-document.addEventListener('visibilitychange', () => { if (document.hidden) audio.hush(); });
+if (ADMIN) admin({ ask: () => { goHome(); askName(() => { }); }, places: PLACES, said, jump, solve, S, open: () => { const t = !$('title').hidden; return !t; }, close: () => { if (!$('menu').hidden) $('resume').onclick(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) audio.hush(); else audio.wake(); }); for (const e of ['pageshow', 'focus']) addEventListener(e, () => audio.wake()); for (const e of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(e, () => audio.wake(true), { capture: true, passive: true }); setInterval(() => { if (!document.hidden) audio.wake(); }, 2000);
 $('loading').remove(); $('new').hidden = $('pick').hidden = false; home();
 raf = requestAnimationFrame(loop);
-window.__game = { lens: q => { lens = q; }, set: q => { set = q; }, SHOTS, filmed, reel: () => reel, X, can: canStand, inRect, S, P, crates, step, draw, keys, place, begin, restore, travel, arrive, stop: () => cancelAnimationFrame(raf), advance, act, cam, near: () => near, view, CHECKS, pushable, quest, goalNow, walkers, hide, mole, STOPS, LIGHTS, areaAt, die, step2, covers, skip: () => $('skip').click(), backdrop, shot: () => shot, snap, SPOTS, jump, solve, PLACES, tidy };
+window.__game = { card7: i => { S.fin = i; card(7); }, audio, hero, get two() { return two; }, readOn, jump2, lens: q => { lens = q; }, set: q => { set = q; }, SHOTS, filmed, reel: () => reel, X, can: canStand, inRect, S, P, crates, step, draw, keys, place, begin, restore, travel, arrive, stop: () => cancelAnimationFrame(raf), advance, act, cam, near: () => near, view, CHECKS, pushable, quest, goalNow, walkers, hide, mole, STOPS, LIGHTS, areaAt, die, step2, covers, skip: () => $('skip').click(), backdrop, shot: () => shot, snap, SPOTS, jump, solve, PLACES, tidy };

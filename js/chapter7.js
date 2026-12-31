@@ -1,11 +1,11 @@
 // Chapter seven: everybody. Five days' work, and somebody who needs him to stop on every one of them. Words in story7.js, places in last.js.
-import * as Y from './story7.js?v=20261231c';
-import { cell, MOUND, TENTS, LASTTENT, GAP6, BOARDS6 } from './level.js?v=20261231c';
-import { person, extra, pose, kneel, lying, AREAS, REST, kit } from './scene.js?v=20261231c';
-import { SHOTS } from './films.js?v=20261231c';
-import * as M from './path.js?v=20261231c';
-import { drowned } from './paintings.js?v=20261231c';
-import { pump7, stoop } from './pump.js?v=20261231c';
+import * as Y from './story7.js?v=20261231d';
+import { cell, MOUND, TENTS, LASTTENT, GAP6, BOARDS6 } from './level.js?v=20261231d';
+import { person, extra, pose, kneel, lying, AREAS, REST, kit } from './scene.js?v=20261231d';
+import { SHOTS } from './films.js?v=20261231d';
+import * as M from './path.js?v=20261231d';
+import { drowned } from './paintings.js?v=20261231d';
+import { pump7, stoop } from './pump.js?v=20261231d';
 import { Group, TorusGeometry } from '../vendor/three.min.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), hi = (x, z) => cell(clamp(x, 1, 62) | 0, z | 0).h;

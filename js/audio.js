@@ -1,6 +1,6 @@
 // The weather and the music are synthesised here. Recorded voices, when there are some, are played from here too.
-import * as fx from './foley.js?v=20261231c';
-import * as murmur from './mumble.js?v=20261231c';
+import * as fx from './foley.js?v=20261231d';
+import * as murmur from './mumble.js?v=20261231d';
 export { murmur };
 let ac, master, mend, things, bedLevel = 1, bed, voiceOut, sea, seaF, rainG, base = .3, tune, where = 'out', on = true;
 function noise(sec) {

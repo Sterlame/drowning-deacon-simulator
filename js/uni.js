@@ -1,7 +1,7 @@
 // Chapter four: the hall, the library, the foot of the stairs, and the roof. Its own dice, like estate.js.
 import * as T from '../vendor/three.min.js';
-import { cell, PANES, CASES, RINGAT } from './level.js?v=20261231c';
-import { climb } from './climb.js?v=20261231c';
+import { cell, PANES, CASES, RINGAT } from './level.js?v=20261231d';
+import { climb } from './climb.js?v=20261231d';
 
 // the colours that come in with the water. Nothing else in the building has any
 export const SILK = [0xe8c020, 0xd83028, 0x28a060, 0xe86a9c, 0x3a8ae0, 0xf08a28, 0x9a50d0, 0x30c0b8];

@@ -1,6 +1,6 @@
 // What joins one place to the next: the bit of corridor, stair, road or ladder you came by, so nowhere starts in the middle of nothing
 import * as T from '../vendor/three.min.js';
-import { cell } from './level.js?v=20261231c';
+import { cell } from './level.js?v=20261231d';
 
 // where he walks in from, when it isn't simply the way he's facing: [x, z he ends at, x, z he starts at, how far below]
 const FROM = [

@@ -17,7 +17,7 @@ export const OFF = ['Mr Pell had lent me his car. He wrote it down in the book. 
 export const BARTH = {
   call: ['I shouted his name. He looked up. He didn’t look at me. He looked **up**.'],
   horn: ['I sounded the horn. He looked up, as if that was where it had come from.'],
-  still: ['I didn’t move. I told myself that it was a sheep. But a sheep doesn’t stop in your headlights and look **up**.'],
+  still: ['I didn’t move. I told myself it was a sheep. But a sheep doesn’t stop in your headlights and look **up**.'],
   after: ['When he’d gone, I locked the doors. I’ve told that story a good many times, and I’ve always left that out.'],
 };
 // the ends of the wrong turnings
@@ -79,7 +79,7 @@ export const TALK = {
     ['pc', 'They sent four of us to arrest him. The other three have got children, so I said they could go.'], ['pc', 'He’s gone up the hill. We could hear him for about an hour, shouting.'], ['priest', 'At you?'], ['pc', 'No, sir. At the sky.'],
     { choices: [['What was he shouting?', 'a'], ['Are you going after him?', 'b'], ['You should go home.', 'c']] },
     { label: 'a' }, ['pc', '“Ask somebody else.” He just kept on saying it. “Please. Ask somebody else.”'], { goto: 'z' },
-    { label: 'b' }, ['pc', 'On my own? I’m twenty-two, sir. I’ve got a torch and a whistle.'], ['pc', 'I keep telling myself that I’ll go in a minute.'], { goto: 'z' },
+    { label: 'b' }, ['pc', 'On my own? I’m twenty-two, sir. I’ve got a torch and a whistle.'], ['pc', 'I keep telling myself I’ll go in a minute.'], { goto: 'z' },
     { label: 'c' }, ['pc', 'I am at home. I live there, the one with the light on. My mum’s gone to my auntie’s. She left me a dinner in the oven.'],
     { label: 'z' }, ['pc', 'I went into the church, to see if he was in there.'], ['priest', 'And was he?'], ['pc', 'No. But he’s painted it. All of it.'], ['pc', 'I’m not religious, sir.'], { wait: 2 }, ['pc', 'I took my hat off. I don’t know where I put it.'], ['pc', 'I’ve got to write down what I saw. I’ve been sitting here for half an hour. So far I’ve put “painted”.'], ['inner', 'I had been about to turn the car round. After that, I couldn’t.'],
   ],
@@ -121,8 +121,8 @@ export const WALLS = [
 ];
 export const STOPPED = ['There was more. I didn’t read it.'];
 // with the constable, or without him
-export const CAR = ['The car started first time. I’ve never understood that.', 'There was one light still on in the village. I told myself that he’d have gone up the hill.'];
-export const CAR2 = ['The car started first time. I’ve never understood that.', 'The constable sat in the back, like a child. He didn’t say anything until we got to the top. Then he said, “I’m going to say I never went in, sir. Is that all right?”'];
+export const CAR = ['The car started first time. I’ve never understood that.', 'Somebody had pushed a notebook in through the window, and it had landed on the seat. “Painted,” it said, at the top. Underneath, he’d managed three more words. “Some people died.”', 'I put it in the glove box, and I shut it.', 'There was one light still on in the village. I told myself he’d have gone up the hill.'];
+export const CAR2 = ['The car started first time. I’ve never understood that.', 'The constable sat in the back, like a child. He didn’t say anything until we got to the top.', '“Some people died, sir,” he said. “I’ll leave it at that, if you don’t mind.”', 'I said I didn’t mind. I could have asked him how many.', '“I’m going to put that I never went in,” he said. “Is that all right?”'];
 export const ENDING = [
   { shot: 'leaving', lines: ['Suppose it was true, what he’d written up there. Then God had told it to the one man who couldn’t bear to hear it. And suppose it wasn’t. Then Bartholomew had been shut up in there with it for ten years, all on his own.', 'I tried to work out which was worse.'] },
   { shot: 'still', lines: ['By the morning, the whole valley was under water. It was so beautiful that you’d have wanted to paint it.'], hold: 2 },

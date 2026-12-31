@@ -1,7 +1,7 @@
 // Everybody's face, built the way it is when they talk to you. The portraits are taken from these (tools/heads.js), and so are the faces in the paintings.
 // bust(who, eyes shut, how far open the mouth is: 0, 1 or 2). The head is the first child, with the middle of the eyes at nought; the rest of it is shoulders
 import * as T from '../vendor/three.min.js';
-import { COATS } from './places.js?v=20261231c';
+import { COATS } from './places.js?v=20261231d';
 
 // people who are only ever seen in the films. Same head, with what they've got on top of it: hair, a hat, a beard, spectacles, or a veil
 const SAME = { mum: 'mum7', pc: 'pc2', sleeves: 'jacob', cleaner2: 'cleaner', matty2: 'widower', matty3: 'widower', shield: 'riot', crew1: 'herald', con0: 'b2', con1: 'b5', con2: 'b1', con3: 'b3', sign: 'protester', sitter: 'man2', duffel7: 'duffel' };

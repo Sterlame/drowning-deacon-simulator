@@ -55,7 +55,7 @@ export const TALK = {
   ],
   // ---------- the evening
   news: [
-    ['matt', 'I’ve seen **Bartholomew**.'], { wait: 1.4 }, ['priest', 'Where?'], ['matt', 'Here. He’s been here the whole time. He paints the tar on, up at the front. I said hello, and he went and hid behind a barrel.'], ['priest', 'How did he look?'], ['matt', 'Old. He looks like me. He said he was sorry, and I didn’t know what for, so I told him it was all right.'],
+    ['matt', 'I’ve seen **Bartholomew**.'], { wait: 1.4 }, ['priest', 'Where?'], ['matt', 'Here. He’s been here the whole time. He paints the tar on, up at the front. I said hello, and he went and hid behind a barrel.'], ['priest', 'How did he look?'], ['matt', 'Old. He looks like me. He said he was sorry, and I didn’t know what for, so I told him it was all right.'], ['inner', 'I knew what for. Some of it. I didn’t say.'],
     ['priest', 'I went to his church. He’d written all over the walls. He’d written that the water could be **stopped**, and that somebody had told him how to do it.'], ['matt', 'And you believe that?'], ['priest', 'I don’t know. But I read as much of it as I could stand, and I don’t think he was making it up.'], ['matt', 'Then go and ask him. He’s in the last tent, right down at the far end. Nobody’s put theirs next to it.'],
   ],
   tiny7arm: [

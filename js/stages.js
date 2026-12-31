@@ -2,9 +2,9 @@
 // Each stands on its own far out past the edge of the map, and is built the first time it is wanted.
 // Measurements in films.js are from the middle of the set; ORIGIN is where that is in the world.
 import * as T from '../vendor/three.min.js';
-import { insides } from './insides.js?v=20261231f';
-import { leaf } from './valley.js?v=20261231f';
-import { PAINTED, paintings } from './paintings.js?v=20261231f';
+import { insides } from './insides.js?v=20261231g';
+import { leaf } from './valley.js?v=20261231g';
+import { PAINTED, paintings } from './paintings.js?v=20261231g';
 
 export const ORIGIN = [-150, 0, 176];
 // what each one shows, and the mood it is lit with (moods are in scene.js)

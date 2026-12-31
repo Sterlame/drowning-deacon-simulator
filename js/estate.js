@@ -1,7 +1,7 @@
 // Chapter two: the poor district, and Jacob's church. Its own dice, so nothing in chapter one moves when this changes.
 import * as T from '../vendor/three.min.js';
-import { insides } from './insides.js?v=20261231f';
-import { cell } from './level.js?v=20261231f';
+import { insides } from './insides.js?v=20261231g';
+import { cell } from './level.js?v=20261231g';
 
 export function estate(kit) {
   const inside = insides(kit);

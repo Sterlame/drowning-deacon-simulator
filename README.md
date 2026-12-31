@@ -30,8 +30,6 @@ An unofficial fan game, inspired by the audio drama [Gospels of the Flood](https
 
 There is nothing to build. From this folder: `python3 -m http.server 8000`, then open `localhost:8000`.
 
-Add `?admin` to the address to get a panel that jumps to any room, solves puzzles and unlocks every part.
-
 | File | What it holds |
 | --- | --- |
 | `js/story.js` to `js/story7.js` | Every line, one file for each chapter: films, quests, conversations, goals |
@@ -45,7 +43,7 @@ Add `?admin` to the address to get a panel that jumps to any room, solves puzzle
 | `js/breakwater.js` | The way out to the light: the tide's rhythm, the drowned street, the last run |
 | `js/audio.js` | Synthesised sound and music, and the player for recorded lines |
 | `js/foley.js` | Footsteps, timber, waves, machinery, crowds, and the sounds timed to particular words. `tools/loudness.py` sets the levels |
-| `js/admin.js` | The checking panel, shown with `?admin` |
+| `js/admin.js` | The checking panel. Players don't see it |
 | `js/films.js` | The filmed cutscenes: where each shot stands and how it moves |
 | `img/heads/` | The talking heads |
 | `js/paintings.js` | The revolt, as still pictures laid out like altarpieces, and the seven endings, which move a little |
@@ -71,7 +69,7 @@ The murmuring voices in `audio/mumble/` were made with Piper (`en_GB-vctk-medium
 - `**word**` in a conversation is said harder: brighter, with a short breath after it.
 - Once the lamp is wound the tower shakes until he reaches the trapdoor. That is `shaking()` in `js/main.js`.
 - The title screen stands on the lighthouse and looks at the town (`home()` and `looking()` in `js/main.js`). `PARTS` and `START` are the chapter list; the pictures come from `tools/parts.py`.
-- A part opens once you've got to it. The ones that aren't open yet are greyed out and don't say what they're called. With `?admin` it is always open.
+- A part opens once you've got to it. The ones that aren't open yet are greyed out and don't say what they're called.
 
 ## Publishing a new version
 

@@ -1,7 +1,7 @@
 // Chapter five: the prison, the yard, the dream, and the three places Matthew remembers. Its own dice, like estate.js.
 import * as T from '../vendor/three.min.js';
-import { insides } from './insides.js?v=20261231f';
-import { cell, CELLS, AISLES, ROWS } from './level.js?v=20261231f';
+import { insides } from './insides.js?v=20261231g';
+import { cell, CELLS, AISLES, ROWS } from './level.js?v=20261231g';
 
 export function gaol(kit) {
   const inside = insides(kit);

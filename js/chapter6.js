@@ -1,8 +1,8 @@
 // Chapter six: John. A corridor filling up, a hatch, five men on a chain, some soup, a bridge, and a road, twice.
 // Words in story6.js, places in ark.js.
-import * as Y from './story6.js?v=20261231f';
-import { cell, DOORS6, SHUTTER, TRAIL, GAP6, BOARDS6 } from './level.js?v=20261231f';
-import { person, extra, pose, AREAS, REST, kit } from './scene.js?v=20261231f';
+import * as Y from './story6.js?v=20261231g';
+import { cell, DOORS6, SHUTTER, TRAIL, GAP6, BOARDS6 } from './level.js?v=20261231g';
+import { person, extra, pose, AREAS, REST, kit } from './scene.js?v=20261231g';
 import { Object3D } from '../vendor/three.min.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a));

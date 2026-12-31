@@ -1,8 +1,8 @@
 // Chapter seven: the ark with its paint on, and everybody. Its own dice, like gaol.js.
 import * as T from '../vendor/three.min.js';
-import { insides } from './insides.js?v=20261231f';
-import { outdoors } from './outdoors.js?v=20261231f';
-import { TENTS, LASTTENT, MOUND } from './level.js?v=20261231f';
+import { insides } from './insides.js?v=20261231g';
+import { outdoors } from './outdoors.js?v=20261231g';
+import { TENTS, LASTTENT, MOUND } from './level.js?v=20261231g';
 
 export function last(kit) {
   const inside = insides(kit);

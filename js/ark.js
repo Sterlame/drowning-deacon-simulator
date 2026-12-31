@@ -1,7 +1,7 @@
 // Chapter six: the block, the mountain with the ark on it, the supper, and John's road. Its own dice, like gaol.js.
 import * as T from '../vendor/three.min.js';
-import { insides } from './insides.js?v=20261231f';
-import { DOORS6, SHUTTER, GAP6 } from './level.js?v=20261231f';
+import { insides } from './insides.js?v=20261231g';
+import { DOORS6, SHUTTER, GAP6 } from './level.js?v=20261231g';
 
 export function ark(kit) {
   const inside = insides(kit);

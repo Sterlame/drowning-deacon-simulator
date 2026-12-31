@@ -1,7 +1,7 @@
 // The rest of the building: the lift shaft, the science floor, the student flats, the window on the last landing,
 // and everything that has to be a long way below the roof. Rooms are laid out in level.js, and worked from chapter4.js.
 import * as T from '../vendor/three.min.js';
-import { WET, SHUT } from './level.js?v=20261231f';
+import { WET, SHUT } from './level.js?v=20261231g';
 
 export function climb(kit, SILK, scarf) {
   const { mesh, box, cyl, ball, K, LAMPS, bake, time, NOISE } = kit, PI = Math.PI, IRON = 0x2c3440, OAK = 0x4a3226; let seed = 7717; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, pick = a => a[rnd() * a.length | 0];

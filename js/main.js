@@ -1,33 +1,33 @@
-import { ORIGIN } from './stages.js?v=20261231f';
-import { SHOTS } from './films.js?v=20261231f';
-import { FOLK, createScene, crateMesh, person, HOLD, resting, extra, kit } from './scene.js?v=20261231f';
-import { wayIn } from './joins.js?v=20261231f';
-import { cell, fill, LEVEL, STOPS, LIGHTS, PANS, roomOf } from './level.js?v=20261231f';
-import { breakwater } from './breakwater.js?v=20261231f';
-import { chapter2 } from './chapter2.js?v=20261231f';
-import { chapter3 } from './chapter3.js?v=20261231f';
-import { chapter4 } from './chapter4.js?v=20261231f';
-import { chapter5 } from './chapter5.js?v=20261231f';
-import * as V5 from './story5.js?v=20261231f';
-import { chapter6 } from './chapter6.js?v=20261231f';
-import * as V6 from './story6.js?v=20261231f';
-import { chapter7 } from './chapter7.js?v=20261231f';
-import * as V7 from './story7.js?v=20261231f';
-import * as Z from './story3.js?v=20261231f';
-import * as V4 from './story4.js?v=20261231f';
-import * as X from './story.js?v=20261231f';
-import * as Y from './story2.js?v=20261231f';
-import { whose } from './heard.js?v=20261231f'
-import * as audio from './audio.js?v=20261231f';
-import * as fx from './foley.js?v=20261231f';
-import { admin } from './admin.js?v=20261231f';
-import { mouse, menuKey, open as buttons } from './computer.js?v=20261231f';
-import * as said from './path.js?v=20261231f';
+import { ORIGIN } from './stages.js?v=20261231g';
+import { SHOTS } from './films.js?v=20261231g';
+import { FOLK, createScene, crateMesh, person, HOLD, resting, extra, kit } from './scene.js?v=20261231g';
+import { wayIn } from './joins.js?v=20261231g';
+import { cell, fill, LEVEL, STOPS, LIGHTS, PANS, roomOf } from './level.js?v=20261231g';
+import { breakwater } from './breakwater.js?v=20261231g';
+import { chapter2 } from './chapter2.js?v=20261231g';
+import { chapter3 } from './chapter3.js?v=20261231g';
+import { chapter4 } from './chapter4.js?v=20261231g';
+import { chapter5 } from './chapter5.js?v=20261231g';
+import * as V5 from './story5.js?v=20261231g';
+import { chapter6 } from './chapter6.js?v=20261231g';
+import * as V6 from './story6.js?v=20261231g';
+import { chapter7 } from './chapter7.js?v=20261231g';
+import * as V7 from './story7.js?v=20261231g';
+import * as Z from './story3.js?v=20261231g';
+import * as V4 from './story4.js?v=20261231g';
+import * as X from './story.js?v=20261231g';
+import * as Y from './story2.js?v=20261231g';
+import { whose } from './heard.js?v=20261231g'
+import * as audio from './audio.js?v=20261231g';
+import * as fx from './foley.js?v=20261231g';
+import { admin } from './admin.js?v=20261231g';
+import { mouse, menuKey, open as buttons } from './computer.js?v=20261231g';
+import * as said from './path.js?v=20261231g';
 import { Vector3, Group } from '../vendor/three.min.js';
 
 const $ = id => document.getElementById(id), KEY = 'gotf-fan-ch1f', portrait = who => `<i class="head" style="background-image:url(img/heads/${who}.png)"></i>`;
-// the checking panel. Players on GitHub Pages never see it, unless the address ends in ?admin
-const ADMIN = !/github\.io$/.test(location.hostname) || /[?&]admin\b/.test(location.search);
+// the checking panel. Players never see it. It's there if the address ends in ?admin, and away from GitHub Pages (where an address can't always carry that) if you tap the title seven times
+let ADMIN = /[?&#]admin\b/.test(location.search + location.hash); const PRIVATE = !/github\.io$/.test(location.hostname); try { if (PRIVATE && localStorage.getItem('gotf-fan-admin')) ADMIN = true; } catch { }
 const STEP = .55, SPEED = 3.3, R = .26, view = createScene($('view'));
 
 // ---------- state
@@ -646,7 +646,8 @@ function solve() { // finish the room you are in and stand at the way on
   else { place([sp.x, sp.z], sp.face); if (epi === 0) { place([34.5, 187.2]); alone(); } else if (epi < 3) lampRoom(3, [35.6, 194.9], 0)(); else if (epi < 6) { view.setArea('lamp'); lampRoom(4, [36.5, 191.6], Math.PI)(); audio.place('lamp'); } }
   snap(); if (S.mode === 'play') quest(); if (r !== 'lamp' && r !== 'gallery') save();
 }
-if (ADMIN) admin({ ask: () => { goHome(); askName(() => { }); }, places: PLACES, said, jump, solve, S, open: () => { const t = !$('title').hidden; return !t; }, close: () => { if (!$('menu').hidden) $('resume').onclick(); } });
+const panel = () => admin({ ask: () => { goHome(); askName(() => { }); }, places: PLACES, said, jump, solve, S, open: () => { const t = !$('title').hidden; return !t; }, close: () => { if (!$('menu').hidden) $('resume').onclick(); } });
+if (ADMIN) panel(); else if (PRIVATE) { let n = 0, last = 0; document.querySelector('#title h1').addEventListener('click', () => { const t = performance.now(); n = t - last < 700 ? n + 1 : 1; last = t; if (n === 7 && !ADMIN) { ADMIN = true; try { localStorage.setItem('gotf-fan-admin', '1'); } catch { } panel(); } }); }
 document.addEventListener('visibilitychange', () => { if (document.hidden) { audio.hush(); audio.away(); } else audio.wake(); }); for (const e of ['pagehide', 'freeze']) addEventListener(e, () => audio.away()); navigator.mediaDevices?.addEventListener?.('devicechange', () => audio.away()); for (const e of ['pageshow', 'focus']) addEventListener(e, () => audio.wake()); for (const e of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(e, () => audio.wake(true), { capture: true, passive: true }); setInterval(() => { if (!document.hidden) audio.wake(); }, 2000);
 $('loading').remove(); $('new').hidden = $('pick').hidden = false; home();
 raf = requestAnimationFrame(loop);

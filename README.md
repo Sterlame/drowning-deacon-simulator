@@ -4,7 +4,11 @@
 
 A priest loses his faith on the day the land starts to go under. There were seven of them once, who trained together. He goes to find the others.
 
-An isometric story and puzzle game in the browser. All seven chapters can be played from beginning to end, and the last one finishes in one of seven ways, depending on what you do and what you have told people. Drag anywhere to walk and use the red button to act, or WASD and E on a keyboard. 
+An isometric story and puzzle game in the browser. All seven chapters can be played from beginning to end, and the last one finishes in one of seven ways, depending on what you do and what you have told people. 
+
+**On a phone:** drag anywhere to walk, and use the red button to act.
+
+**On a computer:** click where you want to walk, or on a person or a thing to go up to it and use it. Hold the button down to steer, which is also how the raft and the car work. On the keys, WASD or the arrows walk, E or Space acts, and Escape opens the menu. Choices can be clicked, or picked with the arrows or the number keys.
 
 **Before you play:** it deals with lost faith, disaster, death, despair and suicide. Chapter four is about suicide, and says so first. If you would like to talk to somebody, [findahelpline.com](https://findahelpline.com/) lists people to call wherever you are.
 
@@ -36,6 +40,7 @@ Add `?admin` to the address to get a panel that jumps to any room, solves puzzle
 | `js/level.js` | The ground plan as data: heights, crates, people, lamps, buildings |
 | `js/places.js` | The sets for chapter one, and what everybody wears |
 | `js/scene.js` | Rendering: materials, water, light, moods, figures |
+| `js/computer.js` | Mouse and keyboard: finding the way, what's under the pointer, and the menus |
 | `js/main.js` | Movement, puzzles, cutscenes, saving |
 | `js/breakwater.js` | The way out to the light: the tide's rhythm, the drowned street, the last run |
 | `js/audio.js` | Synthesised sound and music, and the player for recorded lines |

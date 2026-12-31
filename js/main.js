@@ -19,6 +19,7 @@ import * as Y from './story2.js';
 import * as audio from './audio.js';
 import * as fx from './foley.js';
 import { admin } from './admin.js';
+import { mouse, menuKey, open as buttons } from './computer.js';
 import * as said from './path.js';
 import { Vector3, Group } from '../vendor/three.min.js';
 
@@ -163,20 +164,26 @@ function place([x, z], face) { hero.rotation.z = 0; P.x = x; P.z = z; P.y = surf
 const keys = {}, stick = { id: null, x: 0, y: 0, ox: 0, oy: 0 };
 addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') return;
-  if (e.target.closest?.('button') && (e.code === 'Enter' || e.code === 'Space')) return;
-  keys[e.code] = 1; if (/Arrow|Space/.test(e.code)) e.preventDefault(); if (e.repeat) return;
-  if (S.mode === 'talk' && /^Digit[1-4]$/.test(e.code)) $('choices').children[+e.code[5] - 1]?.click();
-  else if (/Space|Enter|KeyE/.test(e.code)) S.mode === 'talk' ? advance() : S.mode === 'read' ? readOn() : S.mode === 'reel' || S.mode === 'scene' ? skipLine() : act();
+  if (e.ctrlKey || e.metaKey || e.altKey || !$('admin').hidden) return; if (/^(Arrow|Space|Enter|NumpadEnter)/.test(e.code)) e.preventDefault(); if (!/^(Shift|Tab)/.test(e.code)) by('keys');
+  if (e.code === 'Escape') { if (!e.repeat) back0(); return; } if (buttons()) { if (!e.repeat || e.code in { ArrowUp: 1, ArrowDown: 1 }) menuKey(e.code); return; }
+  keys[e.code] = 1; if (e.repeat) return; document.activeElement?.blur?.(); if (/^(Arrow|Key[WASD]$)/.test(e.code)) M.stop();
+  const go = /^(Space|Enter|NumpadEnter|KeyE)$/.test(e.code); if (!go) return;
+  if (S.mode === 'talk') advance(); else if (S.mode === 'read') { if (e.code === 'KeyE' && !$('act').hidden && !$('act').classList.contains('self')) act(); else readOn(); } else if (S.mode === 'reel' || S.mode === 'scene') skipLine(); else act();
 });
-addEventListener('keyup', e => { keys[e.code] = 0; }); addEventListener('blur', () => { for (const k in keys) keys[k] = 0; });
+// Escape: out of whatever this is
+function back0() { const v = id => !$(id).hidden; if (v('menu')) $('resume').onclick(); else if (['chapters', 'info', 'begin'].some(v)) document.querySelector('.sheet:not([hidden]) .back')?.click(); else if (S.mode === 'gaze') stepBack(); else if (v('skip')) $('skip').click(); else if (S.mode === 'play' && !$('hud').hidden && !$('menuB').hidden) $('menuB').onclick(); }
+// what he's being played with, so that the words on the screen can match
+const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches; let hand = ''; function by(k) { if (hand === k) return; hand = k; document.body.dataset.with = k; $('more').textContent = { touch: 'Tap', mouse: 'Click', keys: 'Space' }[k] + ' to continue'; } if (FINE) document.body.classList.add('pc');
+addEventListener('pointerdown', e => by(e.pointerType === 'mouse' ? 'mouse' : 'touch'), true);
+addEventListener('keyup', e => { keys[e.code] = 0; }); addEventListener('blur', () => { for (const k in keys) keys[k] = 0; M.up(); });
 const pad = $('pad');
-pad.addEventListener('pointerdown', e => { if (stick.id !== null) return; stick.id = e.pointerId; try { pad.setPointerCapture(e.pointerId); } catch { } stick.ox = e.clientX; stick.oy = e.clientY; stick.x = stick.y = 0; const s = $('stick'); s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px'; s.classList.add('on'); s.firstElementChild.style.transform = ''; });
-pad.addEventListener('pointermove', e => { if (e.pointerId !== stick.id) return; let x = (e.clientX - stick.ox) / 46, y = (e.clientY - stick.oy) / 46; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } stick.x = x; stick.y = y; $('stick').firstElementChild.style.transform = `translate(${x * 40}px,${y * 40}px)`; });
-const lift = e => { if (e.pointerId === stick.id) { stick.id = null; stick.x = stick.y = 0; $('stick').classList.remove('on'); } };
+pad.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && S.mode === 'play') { if (e.button) return; try { pad.setPointerCapture(e.pointerId); } catch { } M.down(e); return; } if (stick.id !== null) return; stick.id = e.pointerId; try { pad.setPointerCapture(e.pointerId); } catch { } stick.ox = e.clientX; stick.oy = e.clientY; stick.x = stick.y = 0; const s = $('stick'); s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px'; s.classList.add('on'); s.firstElementChild.style.transform = ''; });
+pad.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') M.over(e); if (e.pointerId !== stick.id) return; let x = (e.clientX - stick.ox) / 46, y = (e.clientY - stick.oy) / 46; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } stick.x = x; stick.y = y; $('stick').firstElementChild.style.transform = `translate(${x * 40}px,${y * 40}px)`; });
+const lift = e => { if (e.pointerType === 'mouse') M.up(); if (e.pointerId === stick.id) { stick.id = null; stick.x = stick.y = 0; $('stick').classList.remove('on'); } };
 pad.addEventListener('pointerup', lift); pad.addEventListener('pointercancel', lift);
 function input() {
   let x = stick.x + (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0), y = stick.y + (keys.KeyS || keys.ArrowDown ? 1 : 0) - (keys.KeyW || keys.ArrowUp ? 1 : 0);
-  const l = Math.hypot(x, y); if (l < .18) return [0, 0, 0]; const m = Math.min(1, l); x /= l; y /= l; return [(x + y) * Math.SQRT1_2, (y - x) * Math.SQRT1_2, m];
+  const l = Math.hypot(x, y); if (l < .18) return M.way() || [0, 0, 0]; if (M.going()) M.stop(); const m = Math.min(1, l); x /= l; y /= l; return [(x + y) * Math.SQRT1_2, (y - x) * Math.SQRT1_2, m];
 }
 
 // ---------- a thought comes a letter at a time, resting at the stops, and stays until it is tapped away
@@ -343,9 +350,12 @@ $('act').addEventListener('pointerdown', e => { if (near?.push) { holding = true
 $('act').addEventListener('click', e => { if (near?.push && e.detail) return; if (P.carry && e.detail) return; act(); });
 function beatSpots() { if (view.area() !== 'church') return []; const q = stage(), l = left(q), s = (q === 'leave' ? l.slice(0, 1) : l).map(b => ({ x: b.at[0], z: b.at[1], r: b.r || 1.8, label: b.label, go: () => runBeat(b) })); if (q !== 'door') X.BEATS.filter(b => !b.quest && !has(b.id)).forEach(b => s.push({ x: b.at[0], z: b.at[1], r: b.r || 1.8, label: b.label, go: () => runBeat(b) })); if (q === 'goodbye' || q === 'voice') s.push({ x: 30.6, z: 133.6, r: 1.4, label: 'The door', go: () => say(X.NOTYET) }); return s; }
 function runBeat(b) { say(b.lines, () => { S.done[b.id] = 1; if (b.id === 'leave') { travel(1, null); return; } if (b.id === 'radio' || b.id === 'tv') fx.play('click', -.3, 1.8); quest(); save(); }, true); }
+// every pillar he could get behind, for the mouse
+const pillars = () => { const L = inLight(); return L ? covers(L).map((p, i) => { const n = p.crate ? CRATE : i, [x, z] = tuck(n); return { x, z, r: 1.3, label: 'Hide', when: () => S.hide !== n, go: () => hide(n) }; }) : []; }, inReach = () => S.ch > 1 ? two.spots() : [...beatSpots(), ...SPOTS];
+const M = mouse({ S, P, view, surface: (x, z) => surface(x, z), stand: canStand, crateAt, crates, pushable: () => pushable(), spots: () => [...inReach(), ...pillars()], folk: () => { const o = []; for (const g of FOLK) { if (g === hero || !g.parent || !inScene(g)) continue; const p = g.position, q = g.parent.position; if (Math.hypot(p.x + q.x - P.x, p.z + q.z - P.z) < 26) o.push({ x: p.x + q.x, y: p.y + q.y, z: p.z + q.z }); } return o; }, act: () => act(), near: () => near, holding: () => holding || !!P.carry || !!P.glide, tap, pad: $('pad'), locked: () => S.ch > 1 && !!two.locked() });
 function findNear() {
   near = null; const a = $('act'); let t = '';
-  const pu = pushable(), hp = nearPillar(); if (S.busy) t = 'Next'; else if (pu) { near = { push: 1, go: () => push(pu) }; t = 'Push'; } else if (hp >= 0) { near = { go: () => hide(hp) }; t = 'Hide'; } else { let b = 1.9; for (const s of S.ch > 1 ? two.spots() : [...beatSpots(), ...SPOTS]) { if (!s || s.when && !s.when()) continue; const l = typeof s.label === 'function' ? s.label() : s.label; if (!l) continue; const d = Math.hypot(P.x - s.x, P.z - s.z) * 1.5 / (s.r || 1.5); if (d < b) { b = d; near = s; t = l; } } }
+  const pu = pushable(), hp = nearPillar(); if (S.busy) t = 'Next'; else if (pu) { near = { push: 1, go: () => push(pu) }; t = 'Push'; } else if (hp >= 0) { near = { go: () => hide(hp) }; t = 'Hide'; } else { let b = 1.9; for (const s of inReach()) { if (!s || s.when && !s.when()) continue; const l = typeof s.label === 'function' ? s.label() : s.label; if (!l) continue; const d = Math.hypot(P.x - s.x, P.z - s.z) * 1.5 / (s.r || 1.5); if (d < b) { b = d; near = s; t = l; } } }
   a.hidden = !t; if (t && a.textContent !== t) a.textContent = t;
 }
 // through a door or up a stair
@@ -373,8 +383,8 @@ const snap = () => { cam.set(P.x - .5, P.y, P.z - .5); };
 const vista = () => { const V = X.VISTA; S.met.vista = 1; scene([{ cam: [40, 2, 61], lines: V.crowd }, { cam: [45, 1, 51], pause: 3.4, lines: V.waves, do: () => { S.surge = 1; fx.play("crash", .3, .7); } }, { cam: [44, 3, 26], lines: V.cliff, do: () => { S.surge = .4; } }, { cam: [42.5, 2.5, 25], pause: 6.8, lines: V.fall, do: () => { view.fall(); fx.play('collapse', .3, 1); setTimeout(() => { quake = .5; }, 2950); } }, { cam: [14, 8, 5], pause: 2.4, lines: V.light, do: () => { S.surge = 0; } }], () => { goal(goalNow()); save(); }); };
 function step(dt) {
   const play = S.mode === 'play'; S.fade += ((S.mode === 'end' && !S.oil || S.dark ? 0 : 1) - S.fade) * Math.min(1, dt * (S.mode === 'end' ? 9 : S.dark ? 5 : 2.4)); let speed = 0; P.pushing = 0;
-  if (play) {
-    if (S.ch > 1 && two.locked() && !P.glide) { const m = 0; speed = m; } else if (P.carry) { const c = P.carry; c.t = Math.min(1, c.t + dt / .3); P.x = c.x + c.ax * c.t; P.z = c.z + c.az * c.t; P.y = surface(P.x, P.z); speed = .75; P.pushing = 1; if (c.t >= 1) { P.carry = null; const q = (holding || keys.KeyE) && pushable(); if (q) push(q); } }
+  M.tick(dt); if (play) {
+    if (S.ch > 1 && two.locked() && !P.glide) { const m = 0; speed = m; } else if (P.carry) { const c = P.carry; c.t = Math.min(1, c.t + dt / .3); P.x = c.x + c.ax * c.t; P.z = c.z + c.az * c.t; P.y = surface(P.x, P.z); speed = .75; P.pushing = 1; if (c.t >= 1) { P.carry = null; const q = (holding || keys.KeyE || keys.Space || M.pushing()) && pushable(); if (q) push(q); } }
     else if (P.glide) { const g = P.glide; g.t = Math.min(1, g.t + dt / .24); P.x = g.x + (g.tx - g.x) * g.t; P.z = g.z + (g.tz - g.z) * g.t; P.y = surface(P.x, P.z); speed = .5; if (g.t >= 1) P.glide = null; }
     else {
       const area0 = view.area(), [dx, dz, m] = input(); if (S.hide >= 0 && m > .45) { S.hide = -1; goal(goalNow()); }
@@ -592,4 +602,4 @@ if (ADMIN) admin({ ask: () => { goHome(); askName(() => { }); }, places: PLACES,
 document.addEventListener('visibilitychange', () => { if (document.hidden) audio.hush(); else audio.wake(); }); for (const e of ['pageshow', 'focus']) addEventListener(e, () => audio.wake()); for (const e of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(e, () => audio.wake(true), { capture: true, passive: true }); setInterval(() => { if (!document.hidden) audio.wake(); }, 2000);
 $('loading').remove(); $('new').hidden = $('pick').hidden = false; home();
 raf = requestAnimationFrame(loop);
-window.__game = { card7: i => { S.fin = i; card(7); }, audio, hero, get two() { return two; }, readOn, jump2, lens: q => { lens = q; }, set: q => { set = q; }, SHOTS, filmed, reel: () => reel, X, can: canStand, inRect, S, P, crates, step, draw, keys, place, begin, restore, travel, arrive, stop: () => cancelAnimationFrame(raf), advance, act, cam, near: () => near, view, CHECKS, pushable, quest, goalNow, walkers, hide, mole, STOPS, LIGHTS, areaAt, die, step2, covers, skip: () => $('skip').click(), backdrop, shot: () => shot, snap, SPOTS, jump, solve, PLACES, tidy };
+window.__game = { card7: i => { S.fin = i; card(7); }, audio, hero, get two() { return two; }, readOn, jump2, lens: q => { lens = q; }, set: q => { set = q; }, SHOTS, filmed, reel: () => reel, X, can: canStand, inRect, S, P, crates, step, draw, keys, place, begin, restore, travel, arrive, stop: () => cancelAnimationFrame(raf), advance, act, cam, near: () => near, view, CHECKS, pushable, quest, goalNow, walkers, hide, mole, STOPS, LIGHTS, areaAt, die, step2, covers, M, skip: () => $('skip').click(), backdrop, shot: () => shot, snap, SPOTS, jump, solve, PLACES, tidy };

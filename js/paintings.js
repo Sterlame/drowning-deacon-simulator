@@ -1,7 +1,8 @@
 // The revolt, and the last picture of each ending. They're paintings: nobody in them moves, only the light does.
 // Each one is laid out the way an altarpiece is, tall, with one light on it, and everybody in it has the face they talk to you with.
 import * as T from '../vendor/three.min.js';
-import { faces } from './faces.js?v=20261231d';
+import { faces } from './faces.js?v=20261231e';
+import { outdoors } from './outdoors.js?v=20261231e';
 
 // what each is called, whether there's water in it, and the mood it's lit with
 export const PAINTED = { p_said: ['oil_day'], p_wave: ['oil_storm'], p_ramp: ['oil_gold'], p_taken: ['oil_dark'], p_carried: ['oil_door'], p_knock: ['oil_night', 1], p_socks: ['oil_dark'], p_wood: ['oil_candle'], p_push: ['oil_door', 1], p_tiny: ['oil_candle'], p_smile: ['oil_door', 1], p_under: ['oil_deep'], p_table: ['oil_sun'], p_late: ['oil_door', 1], p_sunk: ['oil_deep'], p_raft: ['oil_sea', 1, 1] };
@@ -11,6 +12,7 @@ const RED = 0xa82c22, BLUE = 0x24468c, OCHRE = 0xc48a30, GREEN = 0x2f6248, LINEN
 let wet = null; export const drowned = f => { wet ||= new Promise(ok => new T.TextureLoader().load('img/wall/deep.webp', x => { x.colorSpace = T.SRGBColorSpace; x.wrapS = T.MirroredRepeatWrapping; x.repeat.x = 3; x.offset.x = -1; ok(x); }, undefined, () => { wet = null; })); if (f) wet.then(f); };
 
 export function paintings({ kit, lamp, solid, cloud, halo }) {
+  const view = outdoors(kit);
   const { mesh, box, cyl, ball, slab, K } = kit, PI = Math.PI, F = faces(kit); let seed = 3571; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, pick = a => a[rnd() * a.length | 0], grp = (to, x = 0, y = 0, z = 0) => { const g = new T.Group(); g.position.set(x, y, z); to.add(g); return g; }, tint = (c, d, k) => new T.Color(c).lerp(new T.Color(d), k).getHex();
   // Nobody in the pictures at the very end goes anywhere, but they do breathe, and some of them are cold. Those ones are kept in pieces
   let alive = []; const T0 = () => performance.now() / 1000, pack = g => { const q = g.parent, k = [g.position.clone(), g.quaternion.clone(), g.scale.clone()]; if (q) q.remove(g); g.position.set(0, 0, 0); g.quaternion.identity(); g.scale.set(1, 1, 1); const m = kit.bake(g); g.clear(); g.add(m); g.position.copy(k[0]); g.quaternion.copy(k[1]); g.scale.copy(k[2]); if (q) q.add(g); return g; };
@@ -94,11 +96,11 @@ export function paintings({ kit, lamp, solid, cloud, halo }) {
 
   // ================= 5. Tiny, carrying him to the door
   P.p_carried = g => {
-    const o = new T.Group(); boards(o); wall(o, -3.4, 8, [-1.55, 1.55, 5]); mesh(box(3.2, 5, .1), 0x587488, K.glow, 0, 2.5, -4.2, o, .3); leaf(o, -1.6, -3.1, 1.6, 4.9, -1.9, 1); leaf(o, 1.6, -3.1, 1.6, 4.9, 1.9, -1);
+    const o = new T.Group(); boards(o); wall(o, -3.4, 8, [-1.55, 1.55, 5]); const V = view(g, { y: -.3, z: -3.7, jamb: 1.6 }); leaf(o, -1.6, -3.1, 1.6, 4.9, -1.9, 1); leaf(o, 1.6, -3.1, 1.6, 4.9, 1.9, -1);
     const both = grp(g), one = grp(g); for (const [to, n] of [[both, 2], [one, 1]]) { const q = new T.Group(); const t = fig(q, 'tiny', -.1, -.3, .18, { s: 1.24, a: n === 2 ? [1.05, .75, .1, .35] : [.1, 0, .2], b: [1.0, .85, .1, .4], head: [.42, .35, .1], shut: 0 }); if (n === 1) { t.elbows[0].clear(); mesh(slab(.17, .15, .24, .19, .17), 0xf4eee0, K.cloth, 0, -.34, 0, t.arms[0]); }
       fig(q, 'priest', n === 2 ? 1.05 : .98, .34, PI / 2 + .1, { lie: 0, tip: .34, y: n === 2 ? 1.62 : 1.74, a: [-.3, .2, .3], b: [.3, 1.2, 0, .7], shut: 1, lean: [.3, 0, 0], head: [-.75, .35, 0], legs: [[1, -.95, 1.25], [1, -.8, 1.1]] }); solid(q, to, 1); }
     fig(o, 'girl', -1.5, 1.05, .75, { a: [.6, 1.3, 0, .35], b: [.5, 1.2, 0, .3], head: [.25, 0, 0], shut: 1, mouth: 1 }); fig(o, 'boy', -1.12, 1.35, -1.0, { a: [1, 1.5, 0, .4], b: [1, 1.5, 0, .4], head: [.3, 0, 0], shut: 1, mouth: 2 }); fig(o, 'soup', 1.75, .75, -.9, { a: [1.15, 2.2, 0, .5], b: [1.15, 2.2, 0, .5], head: [.45, 0, 0], shut: 1, cloak: RED, hood: RED }); fig(o, 'josie', -1.95, .1, 1.1, { a: [.9, 2.1, 0, .4], b: [.9, .9, .05], lean: [.15, 0, 0], mouth: 1, cloak: BLUE });
-    solid(o, g, 1); { const h = halo(3, 0x88a8c0, .2); h.position.set(0, 3, -3.9); g.add(h); } lamp(-1.8, 3.6, 3.4, 13, 7, 0xffce90); lamp(0, 3.6, -2.4, 5, 5, 0x9ac0e0); return q => { both.visible = !q.one; one.visible = !!q.one; };
+    solid(o, g, 1); { const h = halo(3, 0x88a8c0, .2); h.position.set(0, 3, -3.9); g.add(h); } lamp(-1.8, 3.6, 3.4, 13, 7, 0xffce90); lamp(0, 3.6, -2.4, 5, 5, 0x9ac0e0); return (q, t = 0) => { V.frame(t, { out: true }); both.visible = !q.one; one.visible = !!q.one; };
   };
 
   // ================= the ends
@@ -135,11 +137,11 @@ export function paintings({ kit, lamp, solid, cloud, halo }) {
   };
   // It was a good door
   P.p_push = g => {
-    const o = new T.Group(); boards(o, -.3); wall(o, -3.2, 9, [-1.8, 1.8, 5.4]); mesh(box(3.8, 5.4, .1), 0x6a8898, K.glow, 0, 2.6, -4.4, o, .32); leaf(o, -1.8, -3, 1.8, 5.2, -1.15, 1); leaf(o, 1.8, -3, 1.8, 5.2, .55, -1);
+    const o = new T.Group(); boards(o, -.3); wall(o, -3.2, 9, [-1.8, 1.8, 5.4]); const V = view(g, { y: .04, z: -3.5, jamb: 1.85 }); leaf(o, -1.8, -3, 1.8, 5.2, -1.15, 1); leaf(o, 1.8, -3, 1.8, 5.2, .55, -1);
     for (let i = 0; i < 46; i++) { const u = rnd(), a = (rnd() - .5) * 1.1; mesh(slab(.2, .5 + rnd() * .5, .5 + rnd() * .7, .1, .2), pick([0xdce8ec, 0xa8c8d4, 0x7aa8b8]), K.cloth, a * (1 + u * 1.4), .5 + (1 - u) * 1.2 * rnd() + .1, -3 + u * 2.6, o).rotation.set(.9 + rnd() * .5, rnd() * .6 - .3, a); }
     const push = { a: [1.0, .85, .1, .05], b: [1.25, .5, .05, .1], step: .7 }; fig(o, 'tiny', .95, -1.15, PI - .35, { ...push, s: 1.22, lean: [.5, 0, 0], head: [-.35, -.9, 0], mouth: 2 }); fig(o, 'priest', .1, -.35, PI - .55, { ...push, lean: [.55, 0, 0], head: [-.3, -1.05, 0], mouth: 2 }); fig(o, 'norman', 1.75, -.35, PI - .1, { ...push, lean: [.5, 0, 0], head: [-.3, -.7, 0], mouth: 2 }); fig(o, 'josie', -.75, .35, PI - .95, { ...push, lean: [.52, 0, 0], head: [-.2, -.8, 0], mouth: 1, cloak: BLUE }); fig(o, 'clip', 1.0, .55, PI - .3, { ...push, lean: [.55, 0, 0], head: [-.25, -.85, 0], mouth: 1 });
     fig(o, 'mum7', -1.7, .95, .25, { a: [1.0, 1.5, 0, .5], b: [1.0, 1.5, 0, .5], head: [.2, .3, 0], cloak: PLUM, hood: PLUM }); fig(o, 'duffel', -1.55, 1.5, .1, { s: 1, a: [.3, .4, .1], b: [1.6, .8, 0], head: [-.1, .2, 0], mouth: 1 }); fig(o, 'boy', -2.05, 1.6, .5, { a: [1.2, 1.7, 0, .4], b: [1.2, 1.7, 0, .4], shut: 1, mouth: 2 });
-    solid(o, g, 1); { const h = halo(3, 0xa8c8d8, .2); h.position.set(-.2, 2.6, -3.6); g.add(h); } lamp(-.4, 3, -2, 8, 7, 0xb0d8ec); lamp(-2.2, 3.4, 3.2, 15, 7, 0xffc888);
+    solid(o, g, 1); { const h = halo(3, 0xa8c8d8, .2); h.position.set(-.2, 2.6, -3.6); g.add(h); } lamp(-.4, 3, -2, 8, 7, 0xb0d8ec); lamp(-2.2, 3.4, 3.2, 15, 7, 0xffc888); return (_, t = 0) => V.frame(t, { out: true });
   };
   // Tiny, on the inside of it, afterwards
   P.p_tiny = g => {
@@ -151,12 +153,12 @@ export function paintings({ kit, lamp, solid, cloud, halo }) {
   };
   // He came in by himself. He's only a man in a doorway, and he's very wet
   P.p_smile = g => {
-    const o = new T.Group(); boards(o, -.35); wall(o, -3.6, 9, [-1.75, 1.75, 5.6]); mesh(box(3.6, 5.6, .1), 0x6a7c84, K.glow, 0, 2.7, -4.6, o, .3); leaf(o, -1.75, -3.3, 1.7, 5.4, -1.9, 1); leaf(o, 1.75, -3.3, 1.7, 5.4, 1.9, -1);
+    const o = new T.Group(); boards(o, -.35); wall(o, -3.6, 9, [-1.75, 1.75, 5.6]); const V = view(g, { y: .04, z: -3.9, jamb: 1.8 }); leaf(o, -1.75, -3.3, 1.7, 5.4, -1.9, 1); leaf(o, 1.75, -3.3, 1.7, 5.4, 1.9, -1);
     const B = fig(o, 'barth', .28, -1.5, -.14, { y: .0, bare: 1, a: [.42, 1.35, 0, .8], b: [.36, 1.45, 0, .85], lean: [.1, 0, .02], head: [.06, 0, .03], legs: [[1, .02, .05], [1, -.1, .22]] }); { const q = grp(B.head, 0, .147, .15); mesh(box(.046, .01, .012), 0x5a2420, 0, 0, 0, 0, q); for (const e of [-1, 1]) mesh(box(.022, .01, .012), 0x5a2420, 0, e * .031, .006, -.002, q).rotation.z = e * .5; }
     // the end of the pump, with the two of them still holding on to it
     { const h = grp(o, 0, 0, 0); mesh(box(.26, .28, 3.4), 0x9a6c40, K.wood, -.62, .92, 1.5, h).rotation.x = .1; mesh(cyl(.045, .045, 1.7, 8).rotateZ(PI / 2), 0xb08a58, K.wood, -.62, 1.08, .1, h); }
     fig(o, 'priest', -.95, -.42, PI - 2.35, { a: [.5, .62, .1], b: [.25, .5, .05], lean: [.05, .1, 0], head: [0, .5, 0] }); fig(o, 'mum7', 1.35, .55, PI + .75, { a: [.5, .9, .1], b: [.1, .3, .05], ina: pan, head: [-.02, .7, 0], cloak: PLUM }); fig(o, 'norman', 1.75, -.7, -1.0, { a: [.35, 1.25, 0, .7], b: [.1, .3, .04], head: [.05, .1, 0] }); fig(o, 'josie', -1.85, -.95, .95, { a: [.8, 2.2, 0, .5], b: [.1, .3, .05], head: [0, 0, 0], cloak: BLUE }); fig(o, 'girl', -1.55, .95, PI - 1.2, { a: [.1, .3, .04], b: [.4, 1.7, 0, .5], head: [-.15, -.6, 0] }); fig(o, 'tiny', 2.2, -1.75, -.8, { s: 1.16, a: [.1, .3, .05], b: [.1, .3, .05], head: [.2, 0, 0] }); fig(o, 'soup', -2.3, -1.7, .8, { a: [.1, .3, .05], b: [.3, 1.3, 0, .8], head: [.05, 0, 0], cloak: RED });
-    solid(o, g, 1); lamp(-1.6, 3.4, 2.4, 14, 7.5, 0xffc480); lamp(.4, 2.8, -2.4, 4, 5, 0xb8d0d8); lamp(1.8, 2.4, 1.8, 5, 5, 0xffb870);
+    solid(o, g, 1); lamp(-1.6, 3.4, 2.4, 14, 7.5, 0xffc480); lamp(.4, 2.8, -2.4, 4, 5, 0xb8d0d8); lamp(1.8, 2.4, 1.8, 5, 5, 0xffb870); return (_, t = 0) => V.frame(t, { out: true });
   };
   // Room for one more. The bar on the ship, in the morning, and somebody's turn
   P.p_table = g => {

@@ -1,7 +1,7 @@
 // Chapter five: Matthew. Four days, three memories, three dreams. Words in story5.js, places in gaol.js.
-import * as Y from './story5.js?v=20261231d';
-import { cell, CELLS, AISLES, ROWS, DREAMED } from './level.js?v=20261231d';
-import { person, extra, pose, kit } from './scene.js?v=20261231d';
+import * as Y from './story5.js?v=20261231e';
+import { cell, CELLS, AISLES, ROWS, DREAMED } from './level.js?v=20261231e';
+import { person, extra, pose, kit } from './scene.js?v=20261231e';
 import { Group } from '../vendor/three.min.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a));

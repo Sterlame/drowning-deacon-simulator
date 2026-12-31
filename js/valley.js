@@ -1,6 +1,6 @@
 // Chapter three: the road down, the village, his cottage, and the church he painted. Its own dice, like estate.js.
 import * as T from '../vendor/three.min.js';
-import { cell, LANE, SPURS, TURNINGS, FORDS, STREWN } from './level.js?v=20261231d';
+import { cell, LANE, SPURS, TURNINGS, FORDS, STREWN } from './level.js?v=20261231e';
 
 // four candles: beside the door, on his scaffold, in the corner, and on the altar
 export const CANDLES = [[10.2, 4.62, 720.6], [9.2, 5.5, 714.6], [10.2, 4.62, 708.3], [14, 4.92, 707.3]];

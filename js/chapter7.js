@@ -1,11 +1,11 @@
 // Chapter seven: everybody. Five days' work, and somebody who needs him to stop on every one of them. Words in story7.js, places in last.js.
-import * as Y from './story7.js?v=20261231d';
-import { cell, MOUND, TENTS, LASTTENT, GAP6, BOARDS6 } from './level.js?v=20261231d';
-import { person, extra, pose, kneel, lying, AREAS, REST, kit } from './scene.js?v=20261231d';
-import { SHOTS } from './films.js?v=20261231d';
-import * as M from './path.js?v=20261231d';
-import { drowned } from './paintings.js?v=20261231d';
-import { pump7, stoop } from './pump.js?v=20261231d';
+import * as Y from './story7.js?v=20261231e';
+import { cell, MOUND, TENTS, LASTTENT, GAP6, BOARDS6 } from './level.js?v=20261231e';
+import { person, extra, pose, kneel, lying, AREAS, REST, kit } from './scene.js?v=20261231e';
+import { SHOTS } from './films.js?v=20261231e';
+import * as M from './path.js?v=20261231e';
+import { drowned } from './paintings.js?v=20261231e';
+import { pump7, stoop } from './pump.js?v=20261231e';
 import { Group, TorusGeometry } from '../vendor/three.min.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), hi = (x, z) => cell(clamp(x, 1, 62) | 0, z | 0).h;
@@ -256,7 +256,7 @@ export function chapter7({ ask, pair, setLens, setSet, S, P, view, audio, fx, he
   function pumping() {
     if (C.stroke < .82 || C.end || C.stage !== 4) return; C.stroke = 0; C.n++; const n = C.n, l = Y.FLOOD7.pump[n]; fx.play('creak', 0, .5, .85 + (n % 3) * .06); wait(330, () => fx.play('suck', .1, .55)); wait(560, () => fx.play('splash', .4, .3)); if (l) tell([l]);
     const d = DROP[n]; if (d) { const id = d === 1 ? Object.keys(folk).filter(k => folk[k].bails).sort((a, b) => folk[b].bails - folk[a].bails)[0] : d === 'lad' ? lad7() : d; const f = folk[id]; if (f?.on) { if (f.grip) f.to = [f.x + Math.sign(f.x - AT7[0]) * .9, f.z + f.grip * .4]; f.grip = f.bails = 0; f.tired = 1; } }
-    if (n === 30) { C.stage = 5; wait(1700, () => { tell(Y.FLOOD7.she); fx.swell('flood', .25, 1, 200, 2); }); put('barth', 20.2, 1322.4, 0, { y: 1, to: [20.3, 1325.3] }); wait(5400, () => { C.end = 1; S.fin = 'p_table'; S.mode = 'fade'; hud(false); black(1); say([]); setSet(null); setLens(null); fx.swell('flood', 0, .1, .1, 2); wait(900, () => filmed([{ shot: 'p_smile', lines: Y.FLOOD7.him, hold: 2.4 }], () => { finish(); [0, 1.5, 3, 4.5].forEach(t => { wait(1400 + t * 1000, () => fx.play('creak', 0, .3, .9)); wait(1800 + t * 1000, () => fx.play('suck', 0, .3)); }); }, true)); }); } quest();
+    if (n === 30) { C.stage = 5; wait(1700, () => { tell(Y.FLOOD7.she); fx.swell('flood', .25, 1, 200, 2); }); wait(5400, () => { C.end = 1; S.fin = 'p_table'; S.mode = 'fade'; hud(false); black(1); say([]); setSet(null); setLens(null); fx.swell('flood', 0, .1, .1, 2); wait(900, () => filmed([{ shot: 'p_smile', lines: Y.FLOOD7.him, hold: 2.4 }], () => { finish(); [0, 1.5, 3, 4.5].forEach(t => { wait(1400 + t * 1000, () => fx.play('creak', 0, .3, .9)); wait(1800 + t * 1000, () => fx.play('suck', 0, .3)); }); }, true)); }); } quest();
   }
   // it's always coming in faster than it's going out. For a bit, you wouldn't know
   function flooding(dt) { if (C.end) return; if (C.stage > 3 && C.eye) { const k = Math.min(1, (C.n + C.stroke) / 30), e = C.eye.p; for (const [i, a, b] of [[0, 20.7, 20.1], [1, 5.1, 4.1], [2, 1340.2, 1337.4]]) e[i] += (a + (b - a) * k - e[i]) * Math.min(1, dt * .8); } const n = C.n, to = C.stage < 3 ? .96 + n * .07 : C.stage === 3 ? Math.min(1.86, 1.52 + C.t * .0032) : n < 11 ? 1.62 - n * .055 : Math.min(1.98, 1.1 + (n - 10) * .048); S.sea += (Math.min(2.02, to) - S.sea) * Math.min(1, dt * .6); if (C.stage === 3) { const w = Y.FLOOD7.worry[C.worry]; if (w && C.t > w[2] && !S.busy && S.mode === 'play') { C.worry++; tell([w]); } if (C.fix === 3 || C.fix > 5) C.swing += dt * 4.2; } }
@@ -310,7 +310,7 @@ export function chapter7({ ask, pair, setLens, setSet, S, P, view, audio, fx, he
   }
   function frame(dt, t) {
     if (S.ch !== 7 && !C.film) { hidden(); return; } make(); const F = C.film, k = kind(), a = view.area(); view.stops.ring7.visible = false; CR.show(a === 'front' && (k === 'after' || k === 'thu' && (!C.night || C.seen > 0)) && !F || a === 'hold' && inside(k) && (k !== 'hold' || C.group + C.open > 0)); if (crowd.some(c => c.on)) people(dt, t); jobs(dt, t, F);
-    if (a === 'hold') { { const o = C.open ? 1 - C.force * .62 : 0; C.leaf += (o - C.leaf) * Math.min(1, dt * (C.force ? 9 : 3)); } T.leaf.forEach(l => { l.rotation.y = l.side * -C.leaf * 1.7; }); T.bar.position.y = 2.9 + Math.min(1, C.leaf * 6) * 1.7; T.bar.visible = inside(k) && C.leaf < .3 && !C.open; view.setMood('hold7', { open7: C.leaf * 1.4, job7: k === 'fri' ? 1 : .45 }); }
+    if (a === 'hold') { { const o = C.open ? 1 - C.force * .62 : 0; C.leaf += (o - C.leaf) * Math.min(1, dt * (C.force ? 9 : 3)); } T.leaf.forEach(l => { l.rotation.y = l.side * -C.leaf * 1.7; }); T.bar.position.y = 2.9 + Math.min(1, C.leaf * 6) * 1.7; T.bar.visible = inside(k) && C.leaf < .3 && !C.open; const up = k === 'hold' && C.group >= LASTS(); C.out = (C.out ?? 0) + ((up ? .74 : .02) - (C.out ?? 0)) * Math.min(1, dt * .8); T.out.frame(t, { on: C.leaf > .02, out: !!C.eye, mud: k === 'hold', level: k === 'hold' ? C.out : Math.max(.8, S.sea - .03) }); view.setMood('hold7', { open7: C.leaf * 1.4, job7: k === 'fri' ? 1 : .45 }); }
     if (a === 'front' && k === 'rain') L.tents.visible = false; N7.kids.visible = a === 'hold' && !!C.kids7 && !F; if (a === 'hold') { C.stroke = Math.min(1, (C.stroke ?? 1) + dt / 1.02); const fl = k === 'flood', want = !fl ? 0 : C.stage >= 4 ? Math.sin(C.stroke * Math.PI * 2) * .2 : C.fix === 3 || C.fix > 5 ? Math.sin(C.swing) * .17 : 0; C.beam = (C.beam || 0) + (want - (C.beam || 0)) * Math.min(1, dt * 16); }
     Q7.frame(dt, t, { on: a === 'hold' && !F, fix: k === 'flood' && C.stage >= 3 ? C.fix : -1, bar: k === 'flood' && C.stage < 4 && C.fix < 1 && C.open, beam: C.beam || 0, hits: C.hits, jolt: C.jolt, wheels: C.wheels, gush: C.gush && k === 'flood', sea: S.sea, P, face: hero.rotation.y });
     for (const id in folk) { const f = folk[id], g = f.g; g.visible = !!f.on && !F; if (f.gone) f.gone += dt; if (f.gone > .7) { g.visible = false; } if (!g.visible) continue;

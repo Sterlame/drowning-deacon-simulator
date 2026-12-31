@@ -1,10 +1,10 @@
 // Chapter three: Bartholomew. The drive, the four windows, the village, and the walls. Words in story3.js, places in valley.js.
-import * as Y from './story3.js?v=20261231d';
-import { cell, LANE, SPURS, TURNINGS, FORDS, STREWN } from './level.js?v=20261231d';
-import { CANDLES } from './valley.js?v=20261231d';
-import { SHOTS } from './films.js?v=20261231d';
-import { clock } from './ink.js?v=20261231d';
-import { person, pose, kit } from './scene.js?v=20261231d';
+import * as Y from './story3.js?v=20261231e';
+import { cell, LANE, SPURS, TURNINGS, FORDS, STREWN } from './level.js?v=20261231e';
+import { CANDLES } from './valley.js?v=20261231e';
+import { SHOTS } from './films.js?v=20261231e';
+import { clock } from './ink.js?v=20261231e';
+import { person, pose, kit } from './scene.js?v=20261231e';
 import { Group } from '../vendor/three.min.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
